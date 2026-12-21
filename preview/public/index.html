@@ -1,0 +1,1244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FarmFresh Direct — Fresh Fruits, Vegetables &amp; Ready to Cook</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c831f'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='28' fill='white'%3EFF%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --brand: #0c831f;
+      --brand-hover: #0a6b19;
+      --brand-soft: #eefbf0;
+      --rtc: #c2410c;
+      --rtc-soft: #fff7ed;
+      --ink: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --danger: #dc2626;
+      --amber: #b45309;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Kannada", sans-serif; background: var(--bg); color: var(--ink); }
+    img { display: block; object-fit: cover; }
+    .topbar { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 18px; background: #fff; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-mark { width: 36px; height: 36px; border-radius: 10px; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 16px; }
+    .brand-title { font-weight: 800; font-size: 15px; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+    .mode-switch { display: flex; gap: 4px; background: #f1f5f9; padding: 3px; border-radius: 10px; }
+    .mode-btn { border: none; background: transparent; padding: 7px 13px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; color: #475569; }
+    .mode-btn.active { background: #fff; color: var(--brand); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .layout { display: flex; min-height: calc(100vh - 58px); }
+    .sidebar { width: 232px; flex-shrink: 0; background: #fff; border-right: 1px solid var(--line); padding: 12px 10px; display: flex; flex-direction: column; gap: 2px; }
+    .nav-btn { width: 100%; border: none; background: transparent; text-align: left; padding: 9px 12px; border-radius: 8px; font-size: 13px; font-weight: 500; color: #4b5563; cursor: pointer; display: flex; align-items: center; justify-content: space-between; }
+    .nav-btn:hover { background: #f3f4f6; color: var(--ink); }
+    .nav-btn.active { background: var(--brand-soft); color: var(--brand); font-weight: 700; }
+    .nav-btn.rtc { color: var(--rtc); font-weight: 700; }
+    .nav-btn.rtc.active { background: var(--rtc-soft); }
+    .main { flex: 1; min-width: 0; padding: 18px; max-width: 1360px; margin: 0 auto; width: 100%; }
+    .h1 { margin: 0 0 2px; font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+    .sub { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.02); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 9px; border: 1px solid transparent; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-rtc { background: var(--rtc); color: #fff; }
+    .btn-secondary { background: #fff; border-color: #d1d5db; color: #1f2937; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .btn-outline-brand { background: #fff; border-color: var(--brand); color: var(--brand); }
+    .btn-outline-brand:hover { background: var(--brand-soft); }
+    input, select, textarea { width: 100%; padding: 8px 11px; border: 1px solid #d1d5db; border-radius: 9px; font-size: 13px; background: #fff; color: var(--ink); font-family: inherit; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(12,131,31,.2); border-color: var(--brand); }
+    label { display: block; font-size: 11px; font-weight: 700; color: #4b5563; margin-bottom: 4px; text-transform: uppercase; letter-spacing: .02em; }
+    .pill { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; text-transform: capitalize; background: #f3f4f6; color: #374151; }
+    .pill.green { background: #dcfce7; color: #166534; }
+    .pill.blue { background: #dbeafe; color: #1e40af; }
+    .pill.amber { background: #fef3c7; color: #92400e; }
+    .pill.orange { background: #ffedd5; color: #9a3412; }
+    .pill.red { background: #fee2e2; color: #991b1b; }
+    .between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .flex { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+    .scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: left; padding: 10px 12px; background: #f9fafb; border-bottom: 1px solid var(--line); font-size: 11px; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+    td { padding: 10px 12px; border-bottom: 1px solid #f3f4f6; vertical-align: top; }
+
+    /* Customer Storefront */
+    .store-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .search-wrap { position: relative; flex: 1; min-width: 220px; max-width: 480px; }
+    .search-box { padding-left: 34px; border-radius: 12px; height: 40px; }
+    .search-icon { position: absolute; left: 11px; top: 10px; color: var(--muted); pointer-events: none; font-size: 14px; }
+    .suggestions { position: absolute; top: 44px; left: 0; right: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 24px rgba(0,0,0,.1); z-index: 40; max-height: 260px; overflow-y: auto; }
+    .sug-row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; cursor: pointer; border-bottom: 1px solid #f3f4f6; font-size: 13px; }
+    .sug-row:hover { background: #f9fafb; }
+    .banner-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .banner-card { position: relative; height: 144px; border-radius: 16px; overflow: hidden; color: #fff; background: #14532d; }
+    .banner-card img { width: 100%; height: 100%; opacity: .72; }
+    .banner-overlay { position: absolute; inset: 0; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.74)); }
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .cat-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; cursor: pointer; transition: all .15s; display: flex; flex-direction: column; }
+    .cat-card:hover, .cat-card.active { border-color: var(--brand); box-shadow: 0 6px 16px rgba(12,131,31,.12); }
+    .cat-card.rtc-cat { border-color: #fdba74; }
+    .cat-img { width: 100%; aspect-ratio: 4 / 3; background: #f3f4f6; overflow: hidden; display: grid; place-items: center; font-size: 11px; color: var(--muted); }
+    .cat-img img { width: 100%; height: 100%; }
+    .cat-body { padding: 10px; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+    .cat-name { font-size: 13px; font-weight: 800; line-height: 1.2; }
+    .cat-desc { font-size: 11px; color: var(--muted); line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .cat-cnt { font-size: 11px; font-weight: 700; color: var(--brand); margin-top: auto; padding-top: 4px; }
+    .rtc-section { background: linear-gradient(135deg, #fff7ed 0%, #ffffff 65%); border: 1px solid #fed7aa; border-radius: 18px; padding: 18px; margin: 22px 0; }
+    .prod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .p-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .p-card:hover { box-shadow: 0 6px 16px rgba(15,23,42,.08); }
+    .p-img { position: relative; aspect-ratio: 4 / 3; background: #f3f4f6; cursor: pointer; overflow: hidden; display: grid; place-items: center; font-size: 11px; color: #6b7280; text-align: center; }
+    .p-img img { width: 100%; height: 100%; }
+    .p-badge { position: absolute; top: 8px; left: 8px; background: rgba(12,131,31,.92); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
+    .p-badge.rtc { background: rgba(194,65,12,.94); }
+    .p-disc { position: absolute; top: 8px; right: 8px; background: #1d4ed8; color: #fff; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
+    .p-body { padding: 10px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .p-title { font-size: 13px; font-weight: 700; line-height: 1.25; cursor: pointer; }
+    .p-kn { font-size: 11px; color: var(--muted); }
+    .p-meta { font-size: 10px; color: #0a6b19; font-weight: 600; }
+    .p-meta.rtc { color: #9a3412; }
+    .var-row { display: flex; gap: 4px; flex-wrap: wrap; margin: 3px 0; }
+    .var-chip { border: 1px solid #d1d5db; background: #fff; border-radius: 6px; padding: 2px 6px; font-size: 10px; font-weight: 600; cursor: pointer; }
+    .var-chip.active { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); }
+    .p-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-top: 6px; }
+    .price-now { font-size: 15px; font-weight: 800; }
+    .price-mrp { font-size: 11px; color: #9ca3af; text-decoration: line-through; margin-left: 3px; }
+    .qty-box { display: inline-flex; align-items: center; border-radius: 8px; background: var(--brand); color: #fff; overflow: hidden; }
+    .qty-box button { background: transparent; border: none; color: #fff; font-weight: 800; width: 26px; height: 28px; cursor: pointer; font-size: 15px; }
+    .qty-box span { font-size: 12px; font-weight: 700; padding: 0 5px; }
+    .sec-head { display: flex; justify-content: space-between; align-items: baseline; margin: 18px 0 10px; }
+    .sec-title { font-size: 17px; font-weight: 800; margin: 0; }
+    .sticky-cart { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--brand); color: #fff; padding: 12px 20px; border-radius: 14px; display: flex; align-items: center; gap: 22px; box-shadow: 0 10px 28px rgba(12,131,31,.35); z-index: 45; cursor: pointer; }
+    .pw-wrap { position: relative; }
+    .pw-toggle { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: none; background: transparent; cursor: pointer; font-size: 11px; font-weight: 700; color: #475569; }
+    .item-thumb { width: 42px; height: 42px; border-radius: 8px; background: #f3f4f6; flex-shrink: 0; }
+    .preview-img { width: 100%; max-height: 150px; border-radius: 10px; background: #f3f4f6; object-fit: cover; margin-top: 6px; border: 1px solid var(--line); }
+
+    /* BI & Decision Engine */
+    .decision-hero { background: #0f172a; color: #fff; border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 24px; font-weight: 800; margin: 6px 0 3px; }
+    .bar-chart { display: flex; align-items: flex-end; gap: 8px; height: 150px; padding-top: 12px; overflow-x: auto; }
+    .bar-col { flex: 1; min-width: 28px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .bar { width: 100%; background: var(--brand); border-radius: 6px 6px 0 0; min-height: 6px; }
+    .live-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .live-box { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+    .live-box strong { display: block; font-size: 20px; }
+    .live-box span { font-size: 11px; color: var(--muted); }
+    .rec-card { border-radius: 12px; padding: 14px; border: 1px solid; }
+    .rec-critical { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+    .rec-high { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+    .rec-medium { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+    .rec-low { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+
+    /* Rider View */
+    .rider-wrap { max-width: 720px; margin: 0 auto; }
+    .rider-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin-bottom: 14px; }
+    .rider-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: #f9fafb; border-bottom: 1px solid var(--line); flex-wrap: wrap; gap: 8px; }
+    .avatar { width: 44px; height: 44px; border-radius: 999px; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 15px; flex-shrink: 0; }
+    .item-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-bottom: 1px solid #f3f4f6; cursor: pointer; }
+    .item-row:last-child { border-bottom: none; }
+    .item-row.checked { background: #f0fdf4; text-decoration: line-through; color: #6b7280; }
+
+    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.55); display: grid; place-items: center; z-index: 80; padding: 16px; }
+    .modal { background: #fff; border-radius: 16px; max-width: 520px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 20px; }
+    .toast { position: fixed; bottom: 22px; right: 22px; z-index: 95; background: #111827; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; box-shadow: 0 8px 24px rgba(0,0,0,.22); }
+    .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .chip { padding: 6px 12px; border-radius: 999px; border: 1px solid #d1d5db; background: #fff; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .chip.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .err-box { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 8px 10px; border-radius: 8px; font-size: 12px; }
+    .ok-box { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; padding: 8px 10px; border-radius: 8px; font-size: 12px; }
+    .warn-box { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 10px 12px; border-radius: 10px; font-size: 12px; line-height: 1.45; }
+    .img-pending { width: 100%; height: 100%; min-height: 42px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; background: #f8fafc; border: 1px dashed #cbd5e1; color: #475569; padding: 8px; text-align: center; box-sizing: border-box; }
+    .img-pending .ip-title { font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #64748b; }
+    .img-pending .ip-sub { font-size: 9px; color: #94a3b8; }
+    .item-thumb .img-pending { padding: 2px; border-radius: 8px; }
+    .item-thumb .img-pending .ip-title { font-size: 7px; line-height: 1.1; }
+    .item-thumb .img-pending .ip-sub { display: none; }
+    .btn-paypal { background: #0070ba; color: #fff; }
+    .btn-paypal:hover { background: #005ea6; }
+    .pay-opt { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; cursor: pointer; background: #fff; font-size: 13px; }
+    .pay-opt.active { border-color: var(--brand); background: var(--brand-soft); }
+    .pay-opt input[type="radio"] { width: auto; margin-top: 2px; }
+    @media (max-width: 860px) {
+      .layout { flex-direction: column; }
+      .sidebar { width: 100%; flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--line); padding: 8px; }
+      .nav-btn { white-space: nowrap; width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" onclick="setMode('customer');S.custTab='home';render();">
+      <div class="brand-mark">FF</div>
+      <div>
+        <div class="brand-title">FarmFresh Direct</div>
+        <div class="brand-sub">100% Fresh Fruits, Vegetables &amp; Ready to Cook</div>
+      </div>
+    </div>
+    <div class="flex">
+      <div id="cust-auth-bar"></div>
+      <div class="mode-switch">
+        <button class="mode-btn active" onclick="setMode('customer')">Customer Store</button>
+        <button class="mode-btn" onclick="setMode('rider')">Rider View</button>
+        <button class="mode-btn" onclick="setMode('admin')">Admin &amp; BI</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar" style="display:none"></aside>
+    <main id="app" class="main">Loading FarmFresh Direct...</main>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast" class="toast" style="display:none"></div>
+
+  <script>
+    function safeJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        localStorage.removeItem(key);
+        return fallback;
+      }
+    }
+
+    const S = {
+      mode: 'customer',
+      custTab: 'home',
+      custToken: localStorage.getItem('ff_cust_tok') || '',
+      custAuthMode: 'login',
+      custAuthErr: '',
+      custAuthOk: '',
+      custDevOtp: '',
+      adminTab: 'bi',
+      adminToken: localStorage.getItem('ff_admin_tok') || '',
+      adminUser: safeJson('ff_admin_usr', null),
+      catId: '',
+      search: '',
+      organicOnly: false,
+      seasonalOnly: false,
+      variants: {},
+      recent: safeJson('ff_recent', []),
+      riderFilter: 'active',
+      riderChecked: {},
+      biRange: '30d',
+      boot: null,
+      bi: null,
+      ov: null,
+      imgAudit: null,
+      ppTxs: [],
+      payMethod: 'cod',
+      payCurrency: 'USD',
+      riderOrders: [],
+      reportType: 'sales',
+      reportData: { headers: [], rows: [] },
+      showSuggest: false,
+      newProdImg: '',
+      newCatImg: '',
+    };
+
+    const ADMIN_TABS = [
+      ['bi', 'BI & Decisions'],
+      ['orders', 'Orders'],
+      ['payments', 'PayPal Payments'],
+      ['fulfillment', 'Fulfillment'],
+      ['delivery', 'Delivery Ops'],
+      ['categories', 'Categories & Images'],
+      ['catalog', 'Products & Images'],
+      ['farmers', 'Farmers'],
+      ['procurement', 'Procurement & QC'],
+      ['inventory', 'Batches & Stock'],
+      ['promotions', 'Promotions'],
+      ['support', 'Support'],
+      ['reports', 'Reports & CSV'],
+      ['settings', 'Settings & Security'],
+    ];
+
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+    function inr(v) { return '₹' + Number(v || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.style.display = 'block';
+      clearTimeout(toast._t); toast._t = setTimeout(() => el.style.display = 'none', 2800);
+    }
+    function pill(st) {
+      const s = String(st || '').toLowerCase();
+      let c = '';
+      if (['delivered','paid','active','received','resolved','verified','online','completed'].includes(s)) c = 'green';
+      else if (['confirmed','picking','packed','ready_for_delivery','assigned','out_for_delivery','in_progress','created'].includes(s)) c = 'blue';
+      else if (['pending','pending_payment','ordered','arrived','open','partial','needs_review'].includes(s)) c = 'amber';
+      else if (['cancelled','refunded','failed','failed_delivery','expired','wastage'].includes(s)) c = 'red';
+      return `<span class="pill ${c}">${esc(s.replace(/_/g, ' '))}</span>`;
+    }
+    function initials(name) { return String(name || 'C').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase() || 'C'; }
+    function handleImgErr(el, cls) {
+      if (!el || !el.parentNode) return;
+      const box = document.createElement('div');
+      box.className = ('img-pending ' + (cls || '')).trim();
+      box.setAttribute('role', 'img');
+      box.innerHTML = '<span class="ip-title">Image Pending Review</span><span class="ip-sub">Photo unavailable</span>';
+      el.replaceWith(box);
+    }
+    function imgTag(url, alt, cls='') {
+      if (!url) return `<div class="img-pending ${esc(cls)}" role="img" aria-label="${esc(alt)} — Image Pending Review"><span class="ip-title">Image Pending Review</span><span class="ip-sub">Awaiting visual verification</span></div>`;
+      return `<img src="${esc(url)}" alt="${esc(alt)}" class="${esc(cls)}" loading="lazy" referrerpolicy="no-referrer" onerror="handleImgErr(this, this.className)" />`;
+    }
+    function copyText(txt) {
+      const value = String(txt || '');
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(value).then(() => toast('Phone copied')).catch(() => fallbackCopy(value));
+      } else {
+        fallbackCopy(value);
+      }
+    }
+    function fallbackCopy(value) {
+      const ta = document.createElement('textarea');
+      ta.value = value;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); toast('Phone copied'); }
+      catch { toast('Copy failed — ' + value); }
+      document.body.removeChild(ta);
+    }
+    function copyOrderPhone(orderId) {
+      const o = (S.riderOrders || []).find(x => x.id === orderId);
+      if (!o) return;
+      copyText((o.address && o.address.phone) || '');
+    }
+    function togglePw(id, btn) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.type = el.type === 'password' ? 'text' : 'password';
+      btn.textContent = el.type === 'password' ? 'Show' : 'Hide';
+    }
+    function readImageFile(input, targetKey, previewId) {
+      const file = input.files?.[0];
+      if (!file) return;
+      if (file.size > 1.5 * 1024 * 1024) { toast('Please pick an image under 1.5 MB'); input.value = ''; return; }
+      const r = new FileReader();
+      r.onload = () => {
+        S[targetKey] = r.result;
+        const prev = document.getElementById(previewId);
+        if (prev) { prev.src = r.result; prev.style.display = 'block'; }
+      };
+      r.readAsDataURL(file);
+    }
+
+    async function api(path, opts = {}, useAdmin = false) {
+      const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
+      const tok = useAdmin ? S.adminToken : S.custToken;
+      if (tok) headers.Authorization = 'Bearer ' + tok;
+      const res = await fetch('/api/v1' + path, { ...opts, headers });
+      const json = await res.json().catch(() => ({}));
+      if (res.status === 401 && useAdmin && path.startsWith('/admin/')) {
+        S.adminToken = ''; S.adminUser = null;
+        localStorage.removeItem('ff_admin_tok'); localStorage.removeItem('ff_admin_usr');
+      }
+      if (!res.ok) throw new Error(json.error?.message || `Error ${res.status}`);
+      return json.data;
+    }
+
+    async function loadBoot() {
+      try {
+        S.boot = await api('/bootstrap', {}, false);
+      } catch (err) {
+        if (S.custToken) {
+          S.custToken = '';
+          localStorage.removeItem('ff_cust_tok');
+          S.boot = await api('/bootstrap', {}, false);
+        } else {
+          throw err;
+        }
+      }
+      if (S.mode === 'rider') S.riderOrders = await api('/rider/orders', {}, false);
+    }
+    async function loadAdmin() {
+      if (!S.adminToken) return;
+      const [bi, ov, audit, ppTxs] = await Promise.all([
+        api('/admin/bi?range=' + S.biRange, {}, true),
+        api('/admin/overview', {}, true),
+        api('/admin/image-audit', {}, true),
+        api('/payments/paypal/transactions', {}, true).catch(() => []),
+      ]);
+      S.bi = bi; S.ov = ov; S.imgAudit = audit; S.ppTxs = Array.isArray(ppTxs) ? ppTxs : [];
+    }
+    async function setMode(m) {
+      try {
+        S.mode = m;
+        document.querySelectorAll('.mode-btn').forEach((b, i) => b.classList.toggle('active', ['customer','rider','admin'][i] === m));
+        if (m === 'rider') S.riderOrders = await api('/rider/orders', {}, false);
+        if (m === 'admin' && S.adminToken) await loadAdmin();
+        render();
+      } catch (err) {
+        toast(err.message || 'Failed to switch view');
+      }
+    }
+
+    function renderCustAuthBar() {
+      const bar = document.getElementById('cust-auth-bar');
+      if (S.mode !== 'customer') { bar.innerHTML = ''; return; }
+      const cu = S.boot?.customer;
+      if (cu) {
+        bar.innerHTML = `<div class="flex"><span style="font-size:12px;font-weight:700;color:#111827">Hi, ${esc(cu.name)}</span><button class="btn btn-secondary btn-sm" onclick="custLogout()">Logout</button></div>`;
+      } else {
+        bar.innerHTML = `<button class="btn btn-outline-brand btn-sm" onclick="openCustAuth('login')">Login / Register</button>`;
+      }
+    }
+
+    function renderSidebar() {
+      const sb = document.getElementById('sidebar');
+      if (S.mode === 'customer') {
+        sb.style.display = 'flex';
+        const cnt = S.boot?.cart?.items?.length || 0;
+        sb.innerHTML = [
+          ['home', 'Fresh Store', ''],
+          ['rtc', 'READY TO COOK', 'rtc'],
+          ['categories', 'All Categories (13)', ''],
+          ['cart', `Basket (${cnt})`, ''],
+          ['orders', 'My Orders', ''],
+          ['account', 'Account & Support', ''],
+        ].map(([id, lbl, cls]) => `<button class="nav-btn ${cls} ${S.custTab===id?'active':''}" onclick="navCustomer('${id}')">${lbl}</button>`).join('');
+      } else if (S.mode === 'admin' && S.adminToken) {
+        sb.style.display = 'flex';
+        sb.innerHTML = ADMIN_TABS.map(([id, lbl]) => `<button class="nav-btn ${S.adminTab===id?'active':''}" onclick="S.adminTab='${id}';if('${id}'==='reports')loadReport();render();">${lbl}</button>`).join('') +
+          `<div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:12px">
+            <div style="font-weight:700;padding:0 10px">${esc(S.adminUser?.name||'Admin')}</div>
+            <div style="color:var(--muted);padding:0 10px 8px;font-size:11px">${esc(S.adminUser?.email||'')}</div>
+            <button class="btn btn-secondary btn-sm" style="width:100%" onclick="adminLogout()">Sign out</button>
+          </div>`;
+      } else {
+        sb.style.display = 'none';
+      }
+    }
+
+    function navCustomer(tab) {
+      if (['cart', 'orders', 'account'].includes(tab) && !S.boot?.customer) {
+        S.custTab = tab;
+        openCustAuth('login');
+        return;
+      }
+      S.custTab = tab;
+      render();
+    }
+
+    function render() {
+      const activeEl = document.activeElement;
+      const keepSearch = activeEl && activeEl.id === 'store-search-input';
+      const selStart = keepSearch ? activeEl.selectionStart : null;
+      const selEnd = keepSearch ? activeEl.selectionEnd : null;
+      renderCustAuthBar();
+      renderSidebar();
+      const app = document.getElementById('app');
+      if (!S.boot) return;
+      if (S.mode === 'customer') app.innerHTML = renderCustomer();
+      else if (S.mode === 'rider') app.innerHTML = renderRider();
+      else if (!S.adminToken) app.innerHTML = renderAdminLogin();
+      else app.innerHTML = renderAdmin();
+      if (keepSearch) {
+        const nextEl = document.getElementById('store-search-input');
+        if (nextEl) {
+          nextEl.focus();
+          if (selStart !== null && selEnd !== null) {
+            try { nextEl.setSelectionRange(selStart, selEnd); } catch {}
+          }
+        }
+      }
+    }
+
+    /* ============ CUSTOMER AUTH MODAL (SEPARATE FROM ADMIN/RIDER) ============ */
+    function openCustAuth(mode = 'login') {
+      S.custAuthMode = mode;
+      S.custAuthErr = '';
+      S.custAuthOk = '';
+      drawCustAuthModal();
+    }
+    function closeModal() { document.getElementById('modal-root').innerHTML = ''; }
+    function drawCustAuthModal() {
+      const m = S.custAuthMode;
+      document.getElementById('modal-root').innerHTML = `<div class="modal-bg" onclick="if(event.target===this)closeModal()">
+        <div class="modal" style="max-width:440px">
+          <div class="between" style="margin-bottom:12px">
+            <div><h2 style="margin:0;font-size:18px">Customer Account</h2><div style="font-size:12px;color:var(--muted)">Separate from Admin &amp; Rider sign-in</div></div>
+            <button class="btn btn-secondary btn-sm" onclick="closeModal()">✕</button>
+          </div>
+          <div class="chip-row">
+            <button class="chip ${m==='login'?'active':''}" onclick="openCustAuth('login')">Login</button>
+            <button class="chip ${m==='register'?'active':''}" onclick="openCustAuth('register')">Register</button>
+            <button class="chip ${m==='otp'?'active':''}" onclick="openCustAuth('otp')">Mobile OTP</button>
+            <button class="chip ${m==='forgot'?'active':''}" onclick="openCustAuth('forgot')">Reset Password</button>
+          </div>
+          ${S.custAuthErr ? `<div class="err-box" style="margin-bottom:10px">${esc(S.custAuthErr)}</div>` : ''}
+          ${S.custAuthOk ? `<div class="ok-box" style="margin-bottom:10px">${esc(S.custAuthOk)}</div>` : ''}
+          ${m === 'login' ? `
+            <form onsubmit="submitCustLogin(event)" style="display:grid;gap:10px">
+              <div><label>Email or Mobile Number</label><input name="identifier" required placeholder="anjali@example.com or +919876543210" /></div>
+              <div><label>Password</label><div class="pw-wrap"><input id="c-log-pw" name="password" type="password" required /><button type="button" class="pw-toggle" onclick="togglePw('c-log-pw',this)">Show</button></div></div>
+              <button class="btn btn-primary" type="submit">Sign In</button>
+            </form>` : ''}
+          ${m === 'register' ? `
+            <form onsubmit="submitCustRegister(event)" style="display:grid;gap:10px">
+              <div><label>Full Name</label><input name="name" required minlength="2" placeholder="Your full name" /></div>
+              <div><label>Mobile Number</label><input name="phone" required placeholder="+919876543210" /></div>
+              <div><label>Email Address</label><input name="email" type="email" required placeholder="you@example.com" /></div>
+              <div><label>Password (min 6 chars)</label><div class="pw-wrap"><input id="c-reg-pw" name="password" type="password" required minlength="6" /><button type="button" class="pw-toggle" onclick="togglePw('c-reg-pw',this)">Show</button></div></div>
+              <button class="btn btn-primary" type="submit">Create Account</button>
+            </form>` : ''}
+          ${m === 'otp' ? `
+            <form onsubmit="submitCustOtpVerify(event)" style="display:grid;gap:10px">
+              <div><label>Mobile Number</label><div class="flex"><input id="c-otp-phone" name="phone" required value="+91" style="flex:1"/><button type="button" class="btn btn-secondary btn-sm" onclick="requestCustOtp()">Send OTP</button></div></div>
+              ${S.custDevOtp ? `<div class="ok-box">Local Preview OTP: <strong>${esc(S.custDevOtp)}</strong></div>` : ''}
+              <div><label>6-digit OTP</label><input name="otp" required maxlength="6" placeholder="123456" /></div>
+              <div><label>Name (if new user)</label><input name="name" placeholder="Optional for existing users" /></div>
+              <button class="btn btn-primary" type="submit">Verify OTP &amp; Sign In</button>
+            </form>` : ''}
+          ${m === 'forgot' ? `
+            <form onsubmit="submitCustReset(event)" style="display:grid;gap:10px">
+              <div><label>Registered Email or Mobile</label><div class="flex"><input id="c-rst-id" name="identifier" required placeholder="you@example.com" style="flex:1"/><button type="button" class="btn btn-secondary btn-sm" onclick="requestCustReset()">Send Code</button></div></div>
+              <div><label>6-digit Reset Code</label><input name="code" required maxlength="6" placeholder="Enter reset code" /></div>
+              <div><label>New Password (min 6 chars)</label><div class="pw-wrap"><input id="c-rst-pw" name="newPassword" type="password" required minlength="6" /><button type="button" class="pw-toggle" onclick="togglePw('c-rst-pw',this)">Show</button></div></div>
+              <button class="btn btn-primary" type="submit">Reset Password</button>
+            </form>` : ''}
+        </div>
+      </div>`;
+    }
+
+    /* ============ PRODUCT CARD ============ */
+    function prodCard(p) {
+      const vars = p.variants && p.variants.length ? p.variants : [{ label: '1 ' + p.unit, multiplier: 1 }];
+      const selIdx = S.variants[p.id] ?? (vars.length > 1 ? vars.length - 1 : 0);
+      const v = vars[selIdx] || vars[0];
+      const vPrice = Math.round(p.selling_price * v.multiplier);
+      const vMrp = Math.round(p.mrp * v.multiplier);
+      const disc = vMrp > vPrice ? Math.round(((vMrp - vPrice) / vMrp) * 100) : 0;
+      const inCart = S.boot.cart.items.find(i => i.productId === p.id);
+      const flags = Array.isArray(p.prep_flags) ? p.prep_flags : [];
+      return `<article class="p-card">
+        <div class="p-img" onclick="openProduct('${p.id}')">
+          ${imgTag(p.image_url, p.name)}
+          ${p.is_ready_to_cook ? '<span class="p-badge rtc">READY TO COOK</span>' : p.is_organic ? '<span class="p-badge">ORGANIC</span>' : p.is_seasonal ? '<span class="p-badge" style="background:#b45309">SEASONAL</span>' : ''}
+          ${disc >= 10 ? `<span class="p-disc">${disc}% OFF</span>` : ''}
+        </div>
+        <div class="p-body">
+          <div class="p-title" onclick="openProduct('${p.id}')">${esc(p.name)}</div>
+          <div class="p-kn">${esc(p.kannada_name || '')}</div>
+          ${p.is_ready_to_cook
+            ? `<div class="p-meta rtc">${esc(flags.join(' · '))} · ${esc(p.package_weight||'')}</div><div style="font-size:10px;color:#6b7280">Use by: ${esc(p.use_by_date||'Check pack')}</div>`
+            : `<div class="p-meta">${p.available_stock > 0 ? 'In stock' : 'Out of stock'} · ${esc(p.origin_farm||'Partner Farm')}</div>`}
+          <div class="var-row">${vars.map((vr, i) => `<button class="var-chip ${i===selIdx?'active':''}" onclick="S.variants['${p.id}']=${i};render();">${esc(vr.label)}</button>`).join('')}</div>
+          <div class="p-foot">
+            <div><span class="price-now">${inr(vPrice)}</span><span class="price-mrp">${inr(vMrp)}</span></div>
+            ${inCart
+              ? `<div class="qty-box"><button onclick="setCart('${p.id}', ${Math.max(0, +(inCart.quantity - p.unit_step).toFixed(2))})">−</button><span>${inCart.quantity}</span><button onclick="setCart('${p.id}', ${+(inCart.quantity + p.unit_step).toFixed(2)})">+</button></div>`
+              : `<button class="btn btn-outline-brand btn-sm" ${p.available_stock<=0?'disabled':''} onclick="setCart('${p.id}', ${v.multiplier})">${p.available_stock<=0?'Out':'ADD'}</button>`}
+          </div>
+        </div>
+      </article>`;
+    }
+
+    function catCard(c) {
+      const isRtc = c.slug === 'ready-to-cook';
+      const cnt = Number(c.product_count || 0);
+      return `<div class="cat-card ${isRtc?'rtc-cat':''} ${S.catId===c.id?'active':''}" onclick="if('${c.slug}'==='ready-to-cook'){S.custTab='rtc';}else{S.catId=S.catId==='${c.id}'?'':'${c.id}';S.custTab='home';}render();">
+        <div class="cat-img">${imgTag(c.image_url, c.name)}</div>
+        <div class="cat-body">
+          <div class="cat-name" style="${isRtc?'color:#c2410c':''}">${esc(c.name)}</div>
+          <div class="cat-desc">${esc(c.description || '')}</div>
+          <div class="cat-cnt" style="color:${cnt===0?'#dc2626':(isRtc?'#c2410c':'var(--brand)')}">${cnt === 0 ? 'Empty — 0 items' : `${cnt} product${cnt===1?'':'s'}`}</div>
+        </div>
+      </div>`;
+    }
+
+    /* ============ CUSTOMER VIEWS ============ */
+    function renderCustomer() {
+      const b = S.boot;
+      const stickyBar = b.cart.items.length && S.custTab !== 'cart'
+        ? `<div class="sticky-cart" onclick="navCustomer('cart')"><div><strong>${b.cart.items.length} item(s)</strong> · ${inr(b.cart.pricing.grandTotal)}</div><div style="font-weight:800">View Basket →</div></div>` : '';
+
+      if (S.custTab === 'rtc') {
+        const rtcProds = b.products.filter(p => p.is_ready_to_cook);
+        return `<div class="rtc-section" style="margin-top:0">
+          <div class="between">
+            <div><h1 class="h1" style="color:#9a3412">READY TO COOK</h1><p class="sub" style="margin:0">Freshly prepared vegetable packs — separately stocked with prep &amp; use-by dates</p></div>
+            <button class="btn btn-secondary btn-sm" onclick="S.custTab='home';render();">← Whole Produce</button>
+          </div>
+          <div class="prod-grid" style="margin-top:16px">${rtcProds.map(prodCard).join('') || '<div class="card">No Ready to Cook items currently stocked.</div>'}</div>
+        </div>${stickyBar}`;
+      }
+
+      if (S.custTab === 'categories') {
+        return `<h1 class="h1">All Categories (${b.categories.length})</h1><p class="sub">Exclusively fresh fruits, vegetables, mushrooms &amp; Ready to Cook packs</p>
+          <div class="cat-grid" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">${b.categories.map(catCard).join('')}</div>${stickyBar}`;
+      }
+
+      if (['cart', 'orders', 'account'].includes(S.custTab) && !b.customer) {
+        return `<div class="card" style="max-width:460px;margin:40px auto;text-align:center;padding:32px">
+          <h2 style="margin:0 0 8px">Sign in required</h2>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:18px">Please log in or register to access your personal basket, saved addresses, and order history.</p>
+          <button class="btn btn-primary" onclick="openCustAuth('login')">Login / Register</button>
+        </div>`;
+      }
+
+      if (S.custTab === 'cart') {
+        const c = b.cart;
+        return `<div style="max-width:780px;margin:0 auto">
+          <h1 class="h1">Your Basket</h1><p class="sub">Protected customer checkout · server-calculated totals</p>
+          ${c.items.length === 0 ? `<div class="card" style="text-align:center;padding:36px">Your basket is empty.<br><br><button class="btn btn-primary" onclick="S.custTab='home';render();">Shop Fresh Produce</button></div>` : `
+          <div class="card" style="margin-bottom:14px">
+            ${c.items.map(i => `<div class="between" style="padding:10px 0;border-bottom:1px solid #f3f4f6">
+              <div class="flex">${imgTag(i.imageUrl, i.name, 'item-thumb')}<div><strong>${esc(i.name)}</strong><div style="font-size:11px;color:var(--muted)">${esc(i.kannadaName||'')} · ${inr(i.unitPrice)}/${esc(i.unit)}</div></div></div>
+              <div class="flex"><div class="qty-box"><button onclick="setCart('${i.productId}', ${Math.max(0, +(i.quantity-0.5).toFixed(2))})">−</button><span>${i.quantity}</span><button onclick="setCart('${i.productId}', ${+(i.quantity+0.5).toFixed(2)})">+</button></div><strong style="min-width:60px;text-align:right">${inr(i.lineSubtotal)}</strong></div>
+            </div>`).join('')}
+            <div class="flex" style="margin-top:12px"><input id="cpn-in" placeholder="Coupon (FRESH20, FLAT50)" value="${esc(c.couponCode||'')}" style="max-width:250px"/><button class="btn btn-secondary btn-sm" onclick="applyCoupon()">Apply</button>${c.warning?`<span style="font-size:12px;color:#b45309">${esc(c.warning)}</span>`:''}</div>
+          </div>
+          <div class="card">
+            ${b.addresses.length === 0 ? `<div class="err-box" style="margin-bottom:12px">Add a delivery address in Account &amp; Support before placing an order.</div>` : ''}
+            <div class="grid-2" style="margin-bottom:12px">
+              <div><label>Delivery Address</label><select id="chk-addr">${b.addresses.map(a=>`<option value="${a.id}">${esc(a.label)} — ${esc(a.line1)} (${esc(a.pincode)})</option>`).join('')}</select></div>
+              <div><label>Delivery Slot</label><select id="chk-slot">${b.slots.map(s=>`<option value="${s.id}">${esc(s.label)} (${s.start_time}–${s.end_time})</option>`).join('')}</select></div>
+            </div>
+            <div style="margin-bottom:12px">
+              <label>Payment Method</label>
+              <div style="display:grid;gap:8px;margin-top:4px">
+                <label class="pay-opt ${S.payMethod==='cod'?'active':''}"><input type="radio" name="pm" ${S.payMethod==='cod'?'checked':''} onchange="S.payMethod='cod';render();"/><div><strong>Cash on Delivery (COD)</strong><div style="font-size:11px;color:var(--muted)">Pay INR in cash/UPI at doorstep</div></div></label>
+                <label class="pay-opt ${S.payMethod==='online'?'active':''}"><input type="radio" name="pm" ${S.payMethod==='online'?'checked':''} onchange="S.payMethod='online';render();"/><div><strong>Online Payment Gateway (UPI / Card — INR)</strong><div style="font-size:11px;color:var(--muted)">Existing domestic gateway (Razorpay / Cashfree)</div></div></label>
+                <label class="pay-opt ${S.payMethod==='paypal'?'active':''}"><input type="radio" name="pm" ${S.payMethod==='paypal'?'checked':''} onchange="S.payMethod='paypal';render();"/><div><strong>PayPal Checkout (${esc((b.paypalConfig?.mode||'sandbox').toUpperCase())} — Cross-border)</strong><div style="font-size:11px;color:var(--muted)">PayPal account &amp; eligible international cards</div></div></label>
+              </div>
+              ${S.payMethod==='paypal' ? `
+                <div class="warn-box" style="margin-top:8px">
+                  <strong>India PayPal Eligibility Notice:</strong> ${esc(b.paypalConfig?.indiaComplianceNote || 'PayPal India supports cross-border international payments only (RBI PA-CB-E). Use Razorpay/Cashfree or COD for domestic INR.')}
+                  <div class="flex" style="margin-top:8px">
+                    <div style="min-width:160px"><label style="margin-bottom:2px">Billing Currency</label>
+                      <select id="chk-pp-cur" onchange="S.payCurrency=this.value;render();">
+                        <option value="USD" ${S.payCurrency==='USD'?'selected':''}>USD ($)</option>
+                        <option value="EUR" ${S.payCurrency==='EUR'?'selected':''}>EUR (€)</option>
+                        <option value="GBP" ${S.payCurrency==='GBP'?'selected':''}>GBP (£)</option>
+                        <option value="INR" ${S.payCurrency==='INR'?'selected':''}>INR (₹) — blocked by India policy</option>
+                      </select>
+                    </div>
+                    <div style="font-size:12px;padding-top:14px">
+                      Est. Sandbox Total: <strong>${S.payCurrency==='INR' ? inr(c.pricing.grandTotal) + ' (Ineligible)' : esc(S.payCurrency) + ' ' + Math.max(1, c.pricing.grandTotal * ({USD:(b.paypalConfig?.fxInrToUsd||0.012),EUR:0.011,GBP:0.0095}[S.payCurrency]||0.012)).toFixed(2)}</strong>
+                    </div>
+                  </div>
+                </div>` : ''}
+            </div>
+            <div style="margin-bottom:12px"><label>Delivery Instructions</label><input id="chk-note" placeholder="Call on arrival, leave at door" /></div>
+            <div style="border-top:1px solid var(--line);padding-top:10px;font-size:14px">
+              <div class="between"><span>Subtotal</span><span>${inr(c.pricing.subtotal)}</span></div>
+              <div class="between" style="color:var(--brand)"><span>Discount</span><span>− ${inr(c.pricing.discount)}</span></div>
+              <div class="between"><span>Delivery</span><span>${c.pricing.deliveryFee===0?'FREE':inr(c.pricing.deliveryFee)}</span></div>
+              <div class="between" style="font-size:18px;font-weight:800;margin-top:6px"><span>Grand Total</span><span>${inr(c.pricing.grandTotal)}</span></div>
+            </div>
+            <button class="btn ${S.payMethod==='paypal'?'btn-paypal':'btn-primary'}" style="width:100%;margin-top:14px;padding:12px" onclick="checkoutOrder()">${S.payMethod==='paypal'?'Proceed to PayPal Sandbox':'Place Order'} · ${inr(c.pricing.grandTotal)}</button>
+          </div>`}
+        </div>`;
+      }
+
+      if (S.custTab === 'orders') {
+        return `<div style="max-width:860px;margin:0 auto"><h1 class="h1">My Orders</h1><p class="sub">Private to ${esc(b.customer.name)} (${esc(b.customer.email)})</p>
+          ${b.orders.length === 0 ? '<div class="card">You have no orders yet.</div>' : b.orders.map(o => {
+            const tx = o.paypal_tx;
+            return `<div class="card" style="margin-bottom:12px">
+            <div class="between"><strong>${esc(o.order_number)}</strong><div class="flex">${pill(o.payment_status)}${pill(o.status)}</div></div>
+            <div style="font-size:12px;color:var(--muted);margin:4px 0">${esc(o.slot_date)} · ${esc(o.slot_label)} · Invoice ${esc(o.invoice_number)}</div>
+            <div class="flex" style="margin:8px 0">${o.items.map(i=>`<span class="pill">${esc(i.name)} × ${i.quantity}${esc(i.unit)}</span>`).join('')}</div>
+            ${tx ? `<div style="font-size:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;margin:8px 0">
+              <strong>PayPal (${esc(tx.mode)}):</strong> ${esc(tx.currency)} ${Number(tx.amount||0).toFixed(2)} · Status: ${pill(tx.status)} · TX: <code>${esc(tx.provider_transaction_id||tx.provider_order_id||'—')}</code>
+              ${tx.refund_id ? `<div style="color:#1e40af;margin-top:3px">Refunded: <code>${esc(tx.refund_id)}</code> (${esc(tx.currency)} ${Number(tx.refund_amount||0).toFixed(2)})</div>` : ''}
+              ${tx.failure_reason ? `<div style="color:#dc2626;margin-top:3px">${esc(tx.failure_reason)}</div>` : ''}
+            </div>` : ''}
+            <div class="between"><strong>${inr(o.grand_total)} (${esc(o.payment_method.toUpperCase())})</strong>
+              <div class="flex">
+                ${o.payment_method==='paypal' && o.status==='pending_payment' ? `<button class="btn btn-paypal btn-sm" onclick="startPayPalForOrder('${o.id}')">Complete PayPal Payment</button>` : ''}
+                <button class="btn btn-secondary btn-sm" onclick="reorder('${o.id}')">Reorder</button>
+              </div>
+            </div>
+          </div>`;
+          }).join('')}</div>`;
+      }
+
+      if (S.custTab === 'account') {
+        return `<div style="max-width:860px;margin:0 auto"><h1 class="h1">Account &amp; Support</h1><p class="sub">${esc(b.customer.name)} · ${esc(b.customer.phone||'')} · ${esc(b.customer.email||'')}</p>
+          <div class="grid-2" style="margin-bottom:14px">
+            <form class="card" onsubmit="addAddress(event)"><strong>Add Delivery Address</strong><div style="display:grid;gap:8px;margin-top:10px"><input name="label" value="Home" required placeholder="Label"/><input name="line1" required placeholder="Street / Flat"/><input name="city" value="Bengaluru" required/><input name="pincode" required placeholder="6-digit pincode"/><button class="btn btn-primary btn-sm">Save Address</button></div></form>
+            <form class="card" onsubmit="submitTicket(event)"><strong>Support &amp; Issue Reporting</strong><div style="display:grid;gap:8px;margin-top:10px"><input name="subject" required placeholder="Subject"/><textarea name="message" required placeholder="Describe your issue"></textarea><button class="btn btn-primary btn-sm">Submit Ticket</button></div></form>
+          </div>
+          <div class="card" style="margin-bottom:14px"><strong>Saved Addresses</strong>${b.addresses.map(a=>`<div class="between" style="padding:8px 0;border-bottom:1px solid #f3f4f6"><span><strong>${esc(a.label)}:</strong> ${esc(a.line1)}, ${esc(a.city)} ${esc(a.pincode)}</span><button class="btn btn-danger btn-sm" onclick="delAddress('${a.id}')">Delete</button></div>`).join('') || '<p style="font-size:12px;color:var(--muted)">No saved addresses yet.</p>'}</div>
+          <div class="card"><strong>My Notifications</strong>${b.notifications.map(n=>`<div style="padding:8px 0;border-bottom:1px solid #f3f4f6"><strong>${esc(n.title)}</strong><div style="font-size:12px;color:var(--muted)">${esc(n.body)}</div></div>`).join('') || '<p style="font-size:12px;color:var(--muted)">No notifications yet.</p>'}</div>
+        </div>`;
+      }
+
+      // Homepage (Exclusively Fruits, Vegetables & Ready to Cook)
+      const q = S.search.trim().toLowerCase();
+      const wholeProds = b.products.filter(p => !p.is_ready_to_cook);
+      const rtcProds = b.products.filter(p => p.is_ready_to_cook);
+      const filtered = b.products.filter(p =>
+        (!S.catId || p.category_id === S.catId) &&
+        (!S.organicOnly || p.is_organic) &&
+        (!S.seasonalOnly || p.is_seasonal) &&
+        (!q || p.name.toLowerCase().includes(q) || (p.kannada_name||'').toLowerCase().includes(q) || p.sku.toLowerCase().includes(q))
+      );
+      const showSections = !q && !S.catId && !S.organicOnly && !S.seasonalOnly;
+
+      return `<div class="store-top">
+        <div style="font-size:13px"><strong>FarmFresh Direct</strong> · Fresh Fruits &amp; Vegetables Only · <span style="color:var(--brand);font-weight:700">Free delivery ≥ ${inr(b.settings.free_delivery_threshold)}</span></div>
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="store-search-input" class="search-box" placeholder="Search vegetables, fruits, or Kannada (e.g. ಟೊಮೇಟೊ)..." value="${esc(S.search)}" oninput="S.search=this.value;render();" />
+        </div>
+        <div class="flex">
+          <button class="chip ${S.organicOnly?'active':''}" onclick="S.organicOnly=!S.organicOnly;render();">Organic</button>
+          <button class="chip ${S.seasonalOnly?'active':''}" onclick="S.seasonalOnly=!S.seasonalOnly;render();">Seasonal</button>
+        </div>
+      </div>
+
+      ${showSections ? `<div class="banner-row">${b.banners.map(bn=>`<div class="banner-card">${imgTag(bn.image_url,bn.title)}<div class="banner-overlay"><div style="font-size:17px;font-weight:800">${esc(bn.title)}</div><div style="font-size:12px;opacity:.92">${esc(bn.subtitle)}</div></div></div>`).join('')}</div>` : ''}
+
+      <div class="sec-head"><h2 class="sec-title">Shop by Categories</h2><button class="btn btn-secondary btn-sm" onclick="S.custTab='categories';render();">View all ${b.categories.length}</button></div>
+      <div class="cat-grid">${b.categories.map(catCard).join('')}</div>
+
+      ${showSections ? `
+        <div class="rtc-section">
+          <div class="between"><h2 class="sec-title" style="color:#9a3412">READY TO COOK — Washed, Peeled &amp; Chopped</h2><button class="btn btn-rtc btn-sm" onclick="S.custTab='rtc';render();">Open Ready to Cook →</button></div>
+          <div class="prod-grid" style="margin-top:12px;margin-bottom:0">${rtcProds.slice(0,5).map(prodCard).join('')}</div>
+        </div>
+        <div class="sec-head"><h2 class="sec-title">Best-Selling Fresh Produce</h2></div><div class="prod-grid">${wholeProds.filter(p=>p.is_best_seller).slice(0,6).map(prodCard).join('')}</div>
+        <div class="sec-head"><h2 class="sec-title">Fresh Orchard Fruits</h2></div><div class="prod-grid">${wholeProds.filter(p=>p.category_id==='cat-fresh-fruits').slice(0,6).map(prodCard).join('')}</div>
+        <div class="sec-head"><h2 class="sec-title">All Fresh Fruits &amp; Vegetables (${wholeProds.length})</h2></div><div class="prod-grid">${wholeProds.map(prodCard).join('')}</div>
+      ` : `
+        <div class="sec-head"><h2 class="sec-title">${filtered.length} product(s)</h2><button class="btn btn-secondary btn-sm" onclick="S.catId='';S.search='';S.organicOnly=false;S.seasonalOnly=false;render();">Clear filters</button></div>
+        <div class="prod-grid">${filtered.map(prodCard).join('') || '<div class="card">No products match this category/filter yet.</div>'}</div>
+      `}
+      ${stickyBar}`;
+    }
+
+    function openProduct(pid) {
+      const p = S.boot.products.find(x => x.id === pid);
+      if (!p) return;
+      document.getElementById('modal-root').innerHTML = `<div class="modal-bg" onclick="if(event.target===this)closeModal()">
+        <div class="modal">
+          <div style="height:220px;border-radius:12px;overflow:hidden;background:#f3f4f6;margin-bottom:12px">${imgTag(p.image_url,p.name)}</div>
+          <div class="between"><div><h2 style="margin:0;font-size:20px">${esc(p.name)}</h2><div style="color:var(--muted);font-size:13px">${esc(p.kannada_name||'')}</div></div>${p.is_ready_to_cook?'<span class="pill orange">READY TO COOK</span>':p.is_organic?pill('organic'):''}</div>
+          <p style="font-size:13px;color:#374151">${esc(p.description)}</p>
+          ${p.is_ready_to_cook ? `<div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px;font-size:12px;margin-bottom:10px"><strong>Prep:</strong> ${esc((p.prep_flags||[]).join(', '))} · <strong>Pack:</strong> ${esc(p.package_weight)}<br><strong>Prep Date:</strong> ${esc(p.prep_date)} · <strong>Use By:</strong> ${esc(p.use_by_date)}<br><strong>Storage:</strong> ${esc(p.storage_instructions)}</div>` : ''}
+          <div class="between"><div><strong style="font-size:20px">${inr(p.selling_price)}</strong> <span class="price-mrp">${inr(p.mrp)}</span> / ${esc(p.unit)}</div>
+          <div class="flex"><button class="btn btn-secondary" onclick="closeModal()">Close</button><button class="btn btn-primary" onclick="setCart('${p.id}', ${p.unit_step});closeModal();">Add to Basket</button></div></div>
+          ${p.image_attribution ? `<div style="font-size:10px;color:#9ca3af;margin-top:10px">Photo: ${esc(p.image_attribution)}</div>` : ''}
+        </div>
+      </div>`;
+    }
+
+    /* ============ RIDER VIEW ============ */
+    function renderRider() {
+      const all = S.riderOrders || [];
+      const active = all.filter(o => ['assigned','out_for_delivery'].includes(o.status));
+      const done = all.filter(o => ['delivered','failed_delivery'].includes(o.status));
+      const cod = active.filter(o => o.payment_method==='cod' && o.payment_status!=='paid').reduce((s,o)=>s+Number(o.grand_total||0),0);
+      const list = S.riderFilter==='active'?active:S.riderFilter==='done'?done:all;
+      return `<div class="rider-wrap">
+        <div class="between" style="margin-bottom:12px"><div><h1 class="h1">Rider Delivery Run Sheet</h1><p class="sub" style="margin:0">Customer contact, directions &amp; ordered items checklist</p></div><button class="btn btn-secondary btn-sm" onclick="setMode('rider')">Refresh</button></div>
+        <div class="grid-3" style="margin-bottom:12px">
+          <div class="card" style="text-align:center;padding:12px"><div class="kpi-val" style="margin:0">${active.length}</div><div class="kpi-label">Active</div></div>
+          <div class="card" style="text-align:center;padding:12px"><div class="kpi-val" style="margin:0;color:var(--brand)">${done.filter(o=>o.status==='delivered').length}</div><div class="kpi-label">Delivered</div></div>
+          <div class="card" style="text-align:center;padding:12px"><div class="kpi-val" style="margin:0;color:var(--amber)">${inr(cod)}</div><div class="kpi-label">COD Due</div></div>
+        </div>
+        <div class="chip-row"><button class="chip ${S.riderFilter==='active'?'active':''}" onclick="S.riderFilter='active';render();">Active (${active.length})</button><button class="chip ${S.riderFilter==='done'?'active':''}" onclick="S.riderFilter='done';render();">Completed (${done.length})</button><button class="chip ${S.riderFilter==='all'?'active':''}" onclick="S.riderFilter='all';render();">All (${all.length})</button></div>
+        ${list.map(o => {
+          const a = o.address||{}, full = [a.line1,a.city,a.pincode].filter(Boolean).join(', '), rawPhone = String(a.phone||''), items = o.items||[];
+          const isCod = o.payment_method==='cod'&&o.payment_status!=='paid';
+          return `<div class="rider-card">
+            <div class="rider-head"><strong>${esc(o.order_number)}</strong> · <span style="font-size:12px;color:var(--muted)">${esc(o.slot_date)} (${esc(o.slot_label)})</span>${pill(o.status)}</div>
+            <div style="padding:14px 16px;display:grid;gap:10px">
+              <div class="between"><div class="flex"><div class="avatar">${esc(initials(a.recipientName||o.customer_name))}</div><div><div style="font-size:16px;font-weight:800">${esc(a.recipientName||o.customer_name)}</div><div style="font-size:13px;color:var(--muted)">${esc(rawPhone)}</div></div></div>
+              <div class="flex"><a class="btn btn-primary btn-sm" href="tel:${esc(rawPhone.replace(/[^\d+]/g,''))}">Call Customer</a><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/${esc(rawPhone.replace(/\D/g,''))}">WhatsApp</a><button class="btn btn-secondary btn-sm" onclick="copyOrderPhone('${o.id}')">Copy</button></div></div>
+              <div class="between" style="background:#f9fafb;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px"><div><strong>Drop:</strong> ${esc(full)}${o.delivery_instructions?`<div style="font-size:12px;color:#b45309">Note: ${esc(o.delivery_instructions)}</div>`:''}</div><a class="btn btn-secondary btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(full)}">Directions</a></div>
+              <div style="border:1px solid var(--line);border-radius:12px;overflow:hidden">${items.map((it,i)=>{const k=o.id+':'+i,ch=!!S.riderChecked[k];return `<div class="item-row ${ch?'checked':''}" onclick="S.riderChecked['${k}']=!S.riderChecked['${k}'];render();"><div class="flex">${imgTag(it.imageUrl,it.name,'item-thumb')}<div><strong>${esc(it.name)}</strong><div style="font-size:11px;color:var(--muted)">${esc(it.kannadaName||'')}</div></div></div><span class="pill green">${it.quantity} ${esc(it.unit)}</span></div>`;}).join('')}</div>
+              <div class="between" style="padding:10px;border-radius:10px;background:${isCod?'#fef3c7':'#ecfdf5'};font-weight:800"><span>${isCod?'Collect COD':'Prepaid'}</span><span>${inr(o.grand_total)}</span></div>
+              ${o.status==='assigned'?`<button class="btn btn-primary" onclick="if(confirm('Start delivery?'))riderAct('${o.id}','pickup')">Start Delivery</button>`:''}
+              ${o.status==='out_for_delivery'?`<div class="flex"><button class="btn btn-primary" style="flex:1" onclick="if(confirm('Mark delivered?'))riderAct('${o.id}','deliver')">Mark Delivered</button><button class="btn btn-danger" onclick="riderAct('${o.id}','fail')">Failed</button></div>`:''}
+            </div>
+          </div>`;
+        }).join('') || '<div class="card">No deliveries assigned.</div>'}
+      </div>`;
+    }
+
+    /* ============ ADMIN PANEL ============ */
+    function renderAdminLogin() {
+      return `<div style="max-width:420px;margin:48px auto"><div class="card" style="padding:28px">
+        <div class="flex" style="margin-bottom:16px"><div class="brand-mark">FF</div><div><h1 class="h1" style="margin:0;font-size:18px">Admin &amp; BI Sign In</h1><div class="brand-sub">Separate from Customer authentication</div></div></div>
+        <form onsubmit="adminLogin(event)" style="display:grid;gap:12px">
+          <div><label>Username or Email</label><input name="email" required autocomplete="username" placeholder="Admin username" /></div>
+          <div><label>Password</label><div class="pw-wrap"><input id="a-log-pw" name="password" type="password" required autocomplete="current-password" /><button type="button" class="pw-toggle" onclick="togglePw('a-log-pw',this)">Show</button></div></div>
+          <button class="btn btn-primary" type="submit" style="padding:11px">Sign In</button>
+        </form>
+      </div></div>`;
+    }
+
+    function renderAdmin() {
+      if (!S.bi || !S.ov) return '<div class="card">Loading Admin Console...</div>';
+      const ia = S.imgAudit;
+      const auditBar = ia && (ia.missingCategories.length || ia.missingProducts.length || ia.duplicateImages.length || ia.invalidUrls.length)
+        ? `<div class="warn-box" style="margin-bottom:14px"><strong>Image Verification Audit:</strong> Verified Categories: ${ia.totalCategories - ia.missingCategories.length}/${ia.totalCategories} · Pending Product Photos: ${ia.missingProducts.length}/${ia.totalProducts} (showing <em>Image Pending Review</em>) · Duplicates: ${ia.duplicateImages.length} · Invalid URLs: ${ia.invalidUrls.length}</div>`
+        : `<div class="ok-box" style="margin-bottom:14px">Image Verification Audit: ${ia?.totalCategories||0} categories &amp; ${ia?.totalProducts||0} products visually verified, 0 duplicates, 0 broken patterns.</div>`;
+      const views = {
+        bi: renderBi, orders: renderAdminOrders, payments: renderPayPalAdmin, fulfillment: renderFulfillment, delivery: renderDelivery,
+        categories: renderCategoriesAdmin, catalog: renderCatalogAdmin, farmers: renderFarmers,
+        procurement: renderProcurement, inventory: renderInventory, promotions: renderPromotions,
+        support: renderSupport, reports: renderReports, settings: renderSettings,
+      };
+      return (S.adminTab === 'categories' || S.adminTab === 'catalog' ? auditBar : '') + (views[S.adminTab] || renderBi)();
+    }
+
+    function renderBi() {
+      const bi = S.bi, f = bi.financials, c = bi.comparisons, lo = bi.liveOps;
+      const maxBar = Math.max(1, ...bi.sales.dailyTrend.map(d=>d.revenue));
+      return `<div class="between" style="margin-bottom:12px"><div><h1 class="h1">Enterprise BI &amp; Operations</h1><p class="sub" style="margin:0">Last updated ${new Date(lo.updatedAt).toLocaleTimeString()}</p></div><select style="width:150px" onchange="S.biRange=this.value;loadAdmin().then(render);">${[['today','Today'],['yesterday','Yesterday'],['7d','Last 7 Days'],['30d','Last 30 Days'],['90d','Last 90 Days'],['this_month','This Month'],['last_month','Last Month'],['this_year','This Year']].map(([k,l])=>`<option value="${k}" ${S.biRange===k?'selected':''}>${l}</option>`).join('')}</select></div>
+        <section class="decision-hero"><div class="between"><span style="font-size:11px;color:#4ade80;font-weight:700;text-transform:uppercase">Your Next Business Decision</span><span class="pill" style="background:rgba(255,255,255,.15);color:#fff">${esc(bi.decisionEngine.primary.priority)}</span></div><div style="font-size:19px;font-weight:700;margin:8px 0 6px">${esc(bi.decisionEngine.primary.headline)}</div><div style="font-size:13px;color:#cbd5e1">${esc(bi.decisionEngine.primary.action)}</div></section>
+        <div class="live-strip"><div class="live-box"><strong>${lo.newOrders}</strong><span>New Orders</span></div><div class="live-box"><strong>${lo.processing}</strong><span>Processing</span></div><div class="live-box"><strong>${lo.pendingDispatch}</strong><span>Pending Dispatch</span></div><div class="live-box"><strong>${lo.activeDeliveries}</strong><span>Active Deliveries</span></div><div class="live-box"><strong style="color:#dc2626">${lo.failedDeliveries}</strong><span>Failed</span></div><div class="live-box"><strong style="color:#b45309">${lo.criticalInventory}</strong><span>Stock Alerts</span></div></div>
+        <div class="grid-4" style="margin-bottom:14px">
+          <div class="card"><div class="kpi-label">Net Revenue</div><div class="kpi-val">${inr(f.netRevenue)}</div><div style="font-size:12px;color:var(--muted)">Gross ${inr(f.grossSales)} · ${c.revenuePct>=0?'+':''}${c.revenuePct}%</div></div>
+          <div class="card"><div class="kpi-label">Gross / Net Profit</div><div class="kpi-val">${inr(f.grossProfit)}</div><div style="font-size:12px;color:var(--muted)">Margin ${f.profitMargin}% · Net ${inr(f.netProfit)}</div></div>
+          <div class="card"><div class="kpi-label">Orders / AOV</div><div class="kpi-val">${f.activeOrders}</div><div style="font-size:12px;color:var(--muted)">AOV ${inr(f.aov)}</div></div>
+          <div class="card"><div class="kpi-label">Customers</div><div class="kpi-val">${bi.customers.totalCustomers}</div><div style="font-size:12px;color:var(--muted)">Retention ${bi.customers.retentionRate}%</div></div>
+        </div>
+        <div class="card" style="margin-bottom:14px"><strong>Sales Trend</strong><div class="bar-chart">${bi.sales.dailyTrend.map(d=>`<div class="bar-col"><div class="bar" style="height:${Math.max(8,Math.round(d.revenue/maxBar*120))}px"></div><span style="font-size:10px;color:var(--muted)">${d.date.slice(5)}</span></div>`).join('')}</div></div>
+        ${(() => {
+          const ws = bi.wastageSummary || { recordedCost: 0, recordedQty: 0, recordedEvents: 0, expiringBatchCount: 0, expiringCostAtRisk: 0, expiringRetailAtRisk: 0, totalExposureCost: 0, wastageLogs: [], expiringBatches: [] };
+          return `<div class="card">
+            <div class="between" style="margin-bottom:10px"><div><strong>Wastage &amp; 48-Hour Expiry Summary</strong><div style="font-size:12px;color:var(--muted)">Grounded in live stock adjustments &amp; FEFO batches</div></div><span class="pill ${ws.expiringBatchCount>0?'amber':'green'}">${ws.expiringBatchCount} expiring batch(es)</span></div>
+            <div class="grid-4" style="margin-bottom:12px">
+              <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px"><div class="kpi-label" style="color:#991b1b">Recorded Wastage</div><div style="font-size:20px;font-weight:800;color:#991b1b">${inr(ws.recordedCost)}</div><div style="font-size:11px;color:#7f1d1d">${ws.recordedQty} units · ${ws.recordedEvents} event(s)</div></div>
+              <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px"><div class="kpi-label" style="color:#92400e">At-Risk Cost (48h)</div><div style="font-size:20px;font-weight:800;color:#92400e">${inr(ws.expiringCostAtRisk)}</div><div style="font-size:11px;color:#78350f">${ws.expiringBatchCount} batch(es) expiring</div></div>
+              <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px"><div class="kpi-label" style="color:#9a3412">At-Risk Retail (48h)</div><div style="font-size:20px;font-weight:800;color:#9a3412">${inr(ws.expiringRetailAtRisk)}</div><div style="font-size:11px;color:#7c2d12">Potential lost sales</div></div>
+              <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px"><div class="kpi-label">Total Cost Exposure</div><div style="font-size:20px;font-weight:800">${inr(ws.totalExposureCost)}</div><div style="font-size:11px;color:var(--muted)">Recorded + 48h expiry</div></div>
+            </div>
+            <div class="grid-2">
+              <div class="scroll"><strong>Recorded Wastage Log</strong><table><thead><tr><th>Item</th><th>Qty</th><th>Cost</th><th>Reason</th></tr></thead><tbody>${ws.wastageLogs.map(w=>`<tr><td>${esc(w.productName)}</td><td>${w.quantity} ${esc(w.unit)}</td><td>${inr(w.costImpact)}</td><td>${esc(w.reason)}</td></tr>`).join('') || '<tr><td colspan="4" style="color:var(--muted)">No wastage logged.</td></tr>'}</tbody></table></div>
+              <div class="scroll"><strong>Top Expiring Batches (≤48h)</strong><table><thead><tr><th>Product</th><th>Qty</th><th>Retail Risk</th><th>Expires</th></tr></thead><tbody>${ws.expiringBatches.map(b=>`<tr><td>${esc(b.productName)}</td><td>${b.remainingQty} ${esc(b.unit)}</td><td>${inr(b.retailAtRisk)}</td><td>${esc(b.expiresAt)}</td></tr>`).join('') || '<tr><td colspan="4" style="color:var(--muted)">No expiring batches.</td></tr>'}</tbody></table></div>
+            </div>
+          </div>`;
+        })()}`;
+    }
+
+    function renderCategoriesAdmin() {
+      return `<h1 class="h1">Category &amp; Image Management</h1><p class="sub">Upload or replace category photos with live preview before saving</p>
+        <form class="card" style="margin-bottom:14px" onsubmit="createCategory(event)">
+          <strong>Create New Category</strong>
+          <div class="grid-3" style="margin-top:8px">
+            <div><label>Name</label><input name="name" required placeholder="e.g. Microgreens"/></div>
+            <div><label>Description</label><input name="description" placeholder="Short description"/></div>
+            <div><label>Photo URL or Upload File</label><input name="imageUrl" placeholder="https://... or upload below" oninput="const p=document.getElementById('new-cat-prev');if(p){p.src=this.value;p.style.display=this.value?'block':'none';}"/><input type="file" accept="image/*" style="margin-top:4px" onchange="readImageFile(this,'newCatImg','new-cat-prev')"/></div>
+          </div>
+          <img id="new-cat-prev" class="preview-img" style="display:none;max-width:220px" alt="Category preview"/>
+          <label style="display:flex;align-items:center;gap:8px;margin-top:8px;text-transform:none;font-size:12px"><input type="checkbox" name="approveImage" style="width:auto"/> Visually verified — Approve &amp; Publish photo immediately</label>
+          <button class="btn btn-primary btn-sm" style="margin-top:10px">+ Add Category</button>
+        </form>
+        <div class="grid-3">${S.ov.categories.map(c => `<div class="card">
+          <div style="height:125px;border-radius:10px;overflow:hidden;background:#f3f4f6;margin-bottom:8px">${imgTag(c.image_url,c.name)}</div>
+          <div class="between"><strong>${esc(c.name)}</strong>${pill(c.image_status)}</div>
+          <div style="font-size:12px;color:var(--muted);margin:4px 0">${c.product_count} active product(s)</div>
+          <div class="flex" style="margin-top:8px">
+            <button class="btn btn-secondary btn-sm" onclick="editCategoryImage('${c.id}')">Edit Photo</button>
+            ${c.product_count===0?`<button class="btn btn-danger btn-sm" onclick="deleteCategory('${c.id}')">Delete</button>`:''}
+          </div>
+        </div>`).join('')}</div>`;
+    }
+
+    function editCategoryImage(id) {
+      const c = (S.ov?.categories || []).find(x => x.id === id);
+      if (!c) return;
+      const curUrl = c.image_url || '';
+      S.newCatImg = '';
+      document.getElementById('modal-root').innerHTML = `<div class="modal-bg" onclick="if(event.target===this)closeModal()"><form class="modal" onsubmit="saveCatImg(event,'${id}')">
+        <h2 style="margin:0 0 10px">Verify &amp; Publish Photo — ${esc(c.name)}</h2>
+        <label>Image HTTPS URL</label><input name="imageUrl" value="${esc(curUrl)}" oninput="S.newCatImg=this.value;const el=document.getElementById('ec-prev');el.src=this.value;el.style.display=this.value?'block':'none';"/>
+        <label style="margin-top:10px">Or Upload Image File</label><input type="file" accept="image/*" onchange="readImageFile(this,'newCatImg','ec-prev')"/>
+        <img id="ec-prev" src="${esc(curUrl)}" class="preview-img" alt="Preview" style="${curUrl?'':'display:none'}"/>
+        <label style="display:flex;align-items:center;gap:8px;margin-top:10px;text-transform:none;font-size:12px"><input type="checkbox" name="approveImage" style="width:auto" ${c.image_status==='verified'?'checked':''}/> I have visually verified this photo accurately represents ${esc(c.name)} (Approve &amp; Publish)</label>
+        <div class="between" style="margin-top:12px">
+          <button type="button" class="btn btn-danger btn-sm" onclick="clearCatImg('${id}')">Remove Photo</button>
+          <div class="flex"><button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-primary" type="submit">Save Photo</button></div>
+        </div>
+      </form></div>`;
+    }
+
+    function renderCatalogAdmin() {
+      return `<h1 class="h1">Products &amp; Images (${S.boot.products.length})</h1>
+        <form class="card" style="margin-bottom:14px" onsubmit="createProduct(event)">
+          <strong>Add Fruit / Vegetable / Ready-to-Cook SKU</strong>
+          <div class="grid-4" style="margin-top:8px">
+            <input name="sku" required placeholder="SKU"/><input name="name" required placeholder="Product name"/><input name="kannadaName" placeholder="Kannada name"/>
+            <select name="categoryId">${S.ov.categories.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>
+            <input name="purchasePrice" type="number" required placeholder="Cost ₹"/><input name="mrp" type="number" required placeholder="MRP ₹"/><input name="sellingPrice" type="number" required placeholder="Sell ₹"/><input name="availableStock" type="number" value="50" placeholder="Stock"/>
+          </div>
+          <div class="flex" style="margin-top:8px"><input name="imageUrl" placeholder="Photo URL or upload" style="flex:1" oninput="const p=document.getElementById('np-prev');if(p){p.src=this.value;p.style.display=this.value?'block':'none';}"/><input type="file" accept="image/*" style="max-width:220px" onchange="readImageFile(this,'newProdImg','np-prev')"/><label style="margin:0;text-transform:none"><input type="checkbox" name="isReadyToCook" style="width:auto"/> Ready to Cook</label><label style="margin:0;text-transform:none"><input type="checkbox" name="approveImage" style="width:auto"/> Approve photo</label><button class="btn btn-primary btn-sm">+ Add Product</button></div>
+          <img id="np-prev" class="preview-img" style="display:none;max-width:200px"/>
+        </form>
+        <div class="card scroll"><table><thead><tr><th>Photo</th><th>Product</th><th>Price / Stock</th><th>Status</th><th>Edit</th></tr></thead><tbody>
+          ${S.boot.products.map(p=>`<tr><td>${imgTag(p.image_url,p.name,'item-thumb')}</td><td><strong>${esc(p.name)}</strong><div style="font-size:11px;color:var(--muted)">${esc(p.sku)} · ${esc(p.kannada_name||'')}</div></td><td>${inr(p.selling_price)} / ${esc(p.unit)}<div style="font-size:11px">Stock: ${p.available_stock}</div></td><td>${pill(p.image_status)}</td><td><button class="btn btn-secondary btn-sm" onclick="editProd('${p.id}')">Edit / Photo</button></td></tr>`).join('')}
+        </tbody></table></div>`;
+    }
+
+    function editProd(id) {
+      const p = S.boot.products.find(x => x.id === id);
+      S.newProdImg = '';
+      document.getElementById('modal-root').innerHTML = `<div class="modal-bg" onclick="if(event.target===this)closeModal()"><form class="modal" onsubmit="saveProd(event,'${id}')">
+        <h2 style="margin:0 0 10px">Edit ${esc(p.name)}</h2>
+        <div class="grid-3"><div><label>Sell ₹</label><input name="sellingPrice" type="number" value="${p.selling_price}"/></div><div><label>Cost ₹</label><input name="purchasePrice" type="number" value="${p.purchase_price}"/></div><div><label>Stock</label><input name="availableStock" type="number" value="${p.available_stock}"/></div></div>
+        <label style="margin-top:8px">Image URL</label><input name="imageUrl" value="${esc(p.image_url||'')}" oninput="S.newProdImg=this.value;const el=document.getElementById('ep-prev');el.src=this.value;el.style.display=this.value?'block':'none';"/>
+        <label style="margin-top:8px">Or Upload Photo</label><input type="file" accept="image/*" onchange="readImageFile(this,'newProdImg','ep-prev')"/>
+        <img id="ep-prev" src="${esc(p.image_url||'')}" class="preview-img" alt="Preview" style="${p.image_url?'':'display:none'}"/>
+        <label style="display:flex;align-items:center;gap:8px;margin-top:10px;text-transform:none;font-size:12px"><input type="checkbox" name="approveImage" style="width:auto" ${p.image_status==='verified'?'checked':''}/> Visually verified — Approve &amp; Publish this photo</label>
+        <div class="between" style="margin-top:12px">
+          <button type="button" class="btn btn-danger btn-sm" onclick="clearProdImg('${id}')">Clear Photo</button>
+          <div class="flex"><button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-primary" type="submit">Save Changes</button></div>
+        </div>
+      </form></div>`;
+    }
+
+    function renderPayPalAdmin() {
+      const cfg = S.boot?.paypalConfig || { mode: 'sandbox', domesticInrAllowed: false, indiaComplianceNote: 'PayPal India supports cross-border exports only (RBI PA-CB-E).' };
+      const list = S.ppTxs || [];
+      return `<div class="between" style="margin-bottom:10px"><div><h1 class="h1">PayPal Payments (${list.length})</h1><p class="sub" style="margin:0">Server-verified PayPal Checkout transactions, webhooks &amp; refunds</p></div><button class="btn btn-secondary btn-sm" onclick="loadAdmin().then(render)">Refresh</button></div>
+        <div class="warn-box" style="margin-bottom:14px">
+          <strong>Mode:</strong> ${esc(String(cfg.mode||'sandbox').toUpperCase())} · <strong>Live API Credentials:</strong> ${cfg.configured?'Configured':'Not Set (Local Sandbox Simulation)'} · <strong>Domestic INR:</strong> ${cfg.domesticInrAllowed?'Enabled':'Disabled'}<br/>
+          ${esc(cfg.indiaComplianceNote)}
+        </div>
+        <div class="card scroll"><table><thead><tr><th>Transaction ID</th><th>Order</th><th>Customer</th><th>Amount</th><th>Status</th><th>Date</th><th>Refund / Webhooks</th><th>Action</th></tr></thead><tbody>
+          ${list.map(tx=>`<tr>
+            <td><code style="font-size:11px">${esc(tx.provider_transaction_id||tx.provider_order_id||tx.id)}</code><div style="font-size:10px;color:var(--muted)">${esc(tx.mode||'sandbox')}</div></td>
+            <td><strong>${esc(tx.order_number)}</strong></td>
+            <td>${esc(tx.customer_name||'Customer')}<div style="font-size:11px;color:var(--muted)">${esc(tx.payer_email||'—')}</div></td>
+            <td><strong>${esc(tx.currency)} ${Number(tx.amount||0).toFixed(2)}</strong></td>
+            <td>${pill(tx.status)}${tx.failure_reason?`<div style="font-size:10px;color:#dc2626;margin-top:3px">${esc(tx.failure_reason)}</div>`:''}</td>
+            <td style="font-size:12px">${esc(String(tx.created_at||'').slice(0,19).replace('T',' '))}</td>
+            <td style="font-size:11px">${tx.refund_id?`Refund: <code>${esc(tx.refund_id)}</code><br/>${esc(tx.currency)} ${Number(tx.refund_amount||0).toFixed(2)}`:'No refund'}<div style="color:var(--muted)">Webhooks: ${(tx.webhook_events||[]).length}</div></td>
+            <td>${tx.status==='completed'?`<button class="btn btn-danger btn-sm" onclick="refundPayPalTx('${tx.id}')">Issue Refund</button>`:'—'}</td>
+          </tr>`).join('') || '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px">No PayPal transactions yet. Test PayPal Checkout from the Customer Store.</td></tr>'}
+        </tbody></table></div>`;
+    }
+
+    function renderAdminOrders() {
+      const opts = ['confirmed','picking','ready_for_delivery','assigned','out_for_delivery','delivered','failed_delivery','cancelled','refunded'];
+      return `<h1 class="h1">Orders Management</h1><div class="card scroll"><table><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody>
+        ${S.ov.orders.map(o=>`<tr><td><strong>${esc(o.order_number)}</strong></td><td>${esc(o.customer_name)}</td><td>${inr(o.grand_total)}</td><td>${pill(o.status)}</td><td><select style="width:140px" onchange="adminOrderStatus('${o.id}',this.value)">${opts.map(st=>`<option value="${st}" ${o.status===st?'selected':''}>${st}</option>`).join('')}</select> <button class="btn btn-danger btn-sm" onclick="adminCancelRefund('${o.id}')">Refund</button></td></tr>`).join('')}
+      </tbody></table></div>`;
+    }
+    function renderFulfillment() {
+      const q = S.ov.orders.filter(o=>['confirmed','picking','ready_for_delivery'].includes(o.status));
+      return `<h1 class="h1">Fulfillment Queue</h1><div class="grid-3">${q.map(o=>`<div class="card"><div class="between"><strong>${esc(o.order_number)}</strong>${pill(o.status)}</div><div style="margin:8px 0;font-size:12px">${o.items.map(i=>`<div>${esc(i.name)} × ${i.quantity} ${esc(i.unit)}</div>`).join('')}</div><button class="btn btn-primary btn-sm" onclick="adminOrderStatus('${o.id}','ready_for_delivery')">Pack &amp; Verify</button></div>`).join('')||'<div class="card">Clear.</div>'}</div>`;
+    }
+    function renderDelivery() {
+      const b = S.ov.orders.filter(o=>['ready_for_delivery','assigned','out_for_delivery','failed_delivery'].includes(o.status));
+      return `<h1 class="h1">Delivery Ops</h1><div class="card scroll"><table><thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>Assign Rider</th></tr></thead><tbody>${b.map(o=>`<tr><td><strong>${esc(o.order_number)}</strong></td><td>${esc(o.address.recipientName)}</td><td>${pill(o.status)}</td><td class="flex"><select id="ar-${o.id}" style="width:140px">${S.ov.riders.map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join('')}</select><button class="btn btn-primary btn-sm" onclick="assignRider('${o.id}')">Assign</button></td></tr>`).join('')}</tbody></table></div>`;
+    }
+    function renderFarmers() { return `<h1 class="h1">Farmers</h1><div class="card scroll"><table><thead><tr><th>Code</th><th>Name</th><th>Farm</th><th>Masked Payout</th></tr></thead><tbody>${S.ov.farmers.map(f=>`<tr><td>${esc(f.farmer_code)}</td><td>${esc(f.name)}</td><td>${esc(f.farm_name)}</td><td>${esc(f.account_masked||'—')}</td></tr>`).join('')}</tbody></table></div>`; }
+    function renderProcurement() { return `<h1 class="h1">Procurement &amp; QC</h1><div class="card scroll"><table><thead><tr><th>PO</th><th>Farmer</th><th>Produce</th><th>Status</th><th>Action</th></tr></thead><tbody>${S.ov.procurements.map(po=>`<tr><td>${esc(po.po_number)}</td><td>${esc(po.farmer_name)}</td><td>${esc(po.product_name)} (${po.ordered_qty})</td><td>${pill(po.status)}</td><td>${po.status!=='received'?`<button class="btn btn-primary btn-sm" onclick="receivePO('${po.id}',${po.ordered_qty})">Receive</button>`:''} ${po.payment_status!=='paid'?`<button class="btn btn-secondary btn-sm" onclick="payPO('${po.id}')">Pay</button>`:''}</td></tr>`).join('')}</tbody></table></div>`; }
+    function renderInventory() { return `<h1 class="h1">FEFO Batches</h1><div class="card scroll"><table><thead><tr><th>Batch</th><th>Product</th><th>Remaining</th><th>Expires</th></tr></thead><tbody>${S.ov.batches.slice(0,40).map(b=>`<tr><td>${esc(b.batch_code)}</td><td>${esc(b.product_name)}</td><td>${b.remaining_qty} ${esc(b.unit)}</td><td>${esc(String(b.expires_at).slice(0,10))}</td></tr>`).join('')}</tbody></table></div>`; }
+    function renderPromotions() { return `<h1 class="h1">Coupons</h1><div class="card scroll"><table><thead><tr><th>Code</th><th>Offer</th><th>Min</th></tr></thead><tbody>${S.boot.coupons.map(c=>`<tr><td>${esc(c.code)}</td><td>${esc(c.description)}</td><td>${inr(c.min_order_amount)}</td></tr>`).join('')}</tbody></table></div>`; }
+    function renderSupport() { return `<h1 class="h1">Support Tickets</h1><div class="card scroll"><table><thead><tr><th>Ticket</th><th>Customer</th><th>Subject</th><th>Status</th></tr></thead><tbody>${S.ov.tickets.map(t=>`<tr><td>${esc(t.ticket_number)}</td><td>${esc(t.customer_name)}</td><td>${esc(t.subject)}</td><td>${pill(t.status)}</td></tr>`).join('')}</tbody></table></div>`; }
+    function renderReports() { const r=S.reportData; return `<div class="between"><h1 class="h1">Reports</h1><div class="flex"><select onchange="S.reportType=this.value;loadReport();" style="width:160px">${['sales','procurement','inventory','wastage'].map(t=>`<option value="${t}">${t}</option>`).join('')}</select><button class="btn btn-primary btn-sm" onclick="downloadCsv()">CSV</button></div></div><div class="card scroll" style="margin-top:10px"><table><thead><tr>${r.headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${r.rows.slice(0,60).map(row=>`<tr>${r.headers.map(h=>`<td>${esc(row[h])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; }
+    function renderSettings() { return `<h1 class="h1">Settings &amp; Security</h1><div class="grid-2"><form class="card" onsubmit="changePassword(event)"><strong>Change Admin Password</strong><div style="display:grid;gap:8px;margin-top:8px"><input name="currentPassword" type="password" required placeholder="Current password"/><input name="newPassword" type="password" required minlength="6" placeholder="New password"/><button class="btn btn-primary btn-sm">Update</button></div></form><div class="card scroll"><strong>Audit Logs</strong><table><thead><tr><th>Role</th><th>Action</th></tr></thead><tbody>${S.ov.audits.slice(0,12).map(a=>`<tr><td>${esc(a.actor_role)}</td><td>${esc(a.action)}</td></tr>`).join('')}</tbody></table></div></div>`; }
+
+    /* ============ MUTATIONS ============ */
+    async function submitCustLogin(e) {
+      e.preventDefault(); S.custAuthErr = '';
+      try {
+        const res = await api('/auth/customer/login', { method: 'POST', body: JSON.stringify(Object.fromEntries(new FormData(e.target))) }, false);
+        S.custToken = res.accessToken; localStorage.setItem('ff_cust_tok', res.accessToken);
+        closeModal(); await loadBoot(); render(); toast('Welcome back, ' + res.user.name + '!');
+      } catch (err) { S.custAuthErr = err.message; drawCustAuthModal(); }
+    }
+    async function submitCustRegister(e) {
+      e.preventDefault(); S.custAuthErr = '';
+      try {
+        const res = await api('/auth/customer/register', { method: 'POST', body: JSON.stringify(Object.fromEntries(new FormData(e.target))) }, false);
+        S.custToken = res.accessToken; localStorage.setItem('ff_cust_tok', res.accessToken);
+        closeModal(); await loadBoot(); render(); toast('Account created! Welcome, ' + res.user.name);
+      } catch (err) { S.custAuthErr = err.message; drawCustAuthModal(); }
+    }
+    async function requestCustOtp() {
+      try {
+        const phone = document.getElementById('c-otp-phone').value;
+        const res = await api('/auth/otp/request', { method: 'POST', body: JSON.stringify({ phone }) }, false);
+        S.custDevOtp = res.devOtp || ''; S.custAuthOk = 'OTP sent!'; S.custAuthErr = ''; drawCustAuthModal();
+      } catch (err) { S.custAuthErr = err.message; drawCustAuthModal(); }
+    }
+    async function submitCustOtpVerify(e) {
+      e.preventDefault();
+      try {
+        const res = await api('/auth/otp/verify', { method: 'POST', body: JSON.stringify(Object.fromEntries(new FormData(e.target))) }, false);
+        S.custToken = res.accessToken; localStorage.setItem('ff_cust_tok', res.accessToken);
+        closeModal(); await loadBoot(); render(); toast('OTP verified! Signed in.');
+      } catch (err) { S.custAuthErr = err.message; drawCustAuthModal(); }
+    }
+    async function requestCustReset() {
+      try {
+        const identifier = document.getElementById('c-rst-id').value;
+        const res = await api('/auth/password/forgot', { method: 'POST', body: JSON.stringify({ identifier }) }, false);
+        S.custAuthOk = res.devResetCode ? `Reset code (local preview): ${res.devResetCode}` : res.message;
+        S.custAuthErr = ''; drawCustAuthModal();
+      } catch (err) { S.custAuthErr = err.message; drawCustAuthModal(); }
+    }
+    async function submitCustReset(e) {
+      e.preventDefault();
+      try {
+        await api('/auth/password/reset', { method: 'POST', body: JSON.stringify(Object.fromEntries(new FormData(e.target))) }, false);
+        S.custAuthMode = 'login'; S.custAuthOk = 'Password reset! Please sign in.'; S.custAuthErr = ''; drawCustAuthModal();
+      } catch (err) { S.custAuthErr = err.message; drawCustAuthModal(); }
+    }
+    async function custLogout() {
+      await api('/auth/logout', { method: 'POST' }, false).catch(()=>{});
+      S.custToken = ''; localStorage.removeItem('ff_cust_tok'); S.custTab = 'home';
+      await loadBoot(); render(); toast('Signed out');
+    }
+
+    async function setCart(pid, qty) {
+      if (!S.boot?.customer) { openCustAuth('login'); return; }
+      try { await api('/cart/items', { method: 'PUT', body: JSON.stringify({ productId: pid, quantity: qty }) }, false); await loadBoot(); render(); }
+      catch (err) { toast(err.message); }
+    }
+    async function applyCoupon() {
+      try { await api('/cart/coupon', { method: 'POST', body: JSON.stringify({ code: document.getElementById('cpn-in').value }) }, false); await loadBoot(); render(); toast('Coupon updated'); }
+      catch (err) { toast(err.message); }
+    }
+    async function checkoutOrder() {
+      try {
+        const pm = S.payMethod || 'cod';
+        if (pm === 'paypal' && S.payCurrency === 'INR' && !S.boot?.paypalConfig?.domesticInrAllowed) {
+          toast('PayPal India blocks domestic INR (RBI PA-CB-E). Choose USD/EUR/GBP for sandbox or use Razorpay/COD.');
+          return;
+        }
+        const addrEl = document.getElementById('chk-addr');
+        if (!addrEl || !addrEl.value) {
+          toast('Please add a delivery address in Account & Support first.');
+          S.custTab = 'account'; render(); return;
+        }
+        const res = await api('/orders/checkout', { method: 'POST', body: JSON.stringify({ addressId: addrEl.value, slotId: document.getElementById('chk-slot').value, paymentMethod: pm, deliveryInstructions: document.getElementById('chk-note').value }) }, false);
+        await loadBoot();
+        if (pm === 'paypal') {
+          await startPayPalForOrder(res.id);
+          return;
+        }
+        toast('Order placed: ' + res.orderNumber); S.custTab = 'orders'; render();
+      } catch (err) { toast(err.message); }
+    }
+    async function startPayPalForOrder(orderId) {
+      const ord = (S.boot?.orders || []).find(o => o.id === orderId);
+      if (!ord) { toast('Order not found'); return; }
+      const orderNumber = ord.order_number;
+      const grandTotalInr = ord.grand_total;
+      try {
+        const cur = S.payCurrency || 'USD';
+        const idem = 'pp-' + orderId + '-' + Date.now();
+        const pp = await api('/payments/paypal/orders', { method: 'POST', body: JSON.stringify({ orderId, currency: cur, idempotencyKey: idem }) }, false);
+        document.getElementById('modal-root').innerHTML = `<div class="modal-bg"><div class="modal" style="max-width:440px">
+          <div class="between" style="margin-bottom:10px"><h2 style="margin:0;color:#0070ba">PayPal Sandbox Checkout</h2><span class="pill amber">SANDBOX</span></div>
+          <div style="font-size:13px;margin-bottom:12px">
+            <div>Order: <strong>${esc(orderNumber)}</strong></div>
+            <div>PayPal Order ID: <code>${esc(pp.paypalOrderId)}</code></div>
+            <div style="font-size:22px;font-weight:800;margin:8px 0">${esc(pp.currency)} ${Number(pp.amount).toFixed(2)}</div>
+            <div style="font-size:11px;color:var(--muted)">Converted server-side from ${inr(grandTotalInr)}. No real money is charged in sandbox mode.</div>
+          </div>
+          <div style="display:grid;gap:8px">
+            <button class="btn btn-paypal" onclick="capturePayPal('${pp.paypalOrderId}', false)">Approve &amp; Capture Payment</button>
+            <button class="btn btn-secondary" onclick="capturePayPal('${pp.paypalOrderId}', true)">Simulate Failed Payment (Decline)</button>
+            <button class="btn btn-danger" onclick="cancelPayPal('${pp.paypalOrderId}')">Cancel Payment</button>
+          </div>
+        </div></div>`;
+      } catch (err) { toast(err.message); }
+    }
+    async function capturePayPal(ppId, simulateFail) {
+      try {
+        const res = await api(`/payments/paypal/orders/${ppId}/capture`, { method: 'POST', body: JSON.stringify({ simulateFail }) }, false);
+        closeModal(); S.custTab = 'orders'; await loadBoot(); render();
+        if (res.status === 'completed') toast('PayPal payment verified! Capture: ' + (res.captureId || res.provider_transaction_id));
+        else toast('PayPal payment failed: ' + (res.failureReason || 'Declined'));
+      } catch (err) { toast(err.message); }
+    }
+    async function cancelPayPal(ppId) {
+      try {
+        await api(`/payments/paypal/orders/${ppId}/cancel`, { method: 'POST', body: '{}' }, false);
+        closeModal(); S.custTab = 'orders'; await loadBoot(); render();
+        toast('PayPal payment cancelled. You can retry from My Orders.');
+      } catch (err) { toast(err.message); }
+    }
+    async function refundPayPalTx(txId) {
+      const tx = (S.ppTxs || []).find(t => t.id === txId);
+      const orderNum = tx ? tx.order_number : txId;
+      const reason = prompt(`Refund reason for ${orderNum}:`, 'Customer refund requested');
+      if (!reason) return;
+      try {
+        const res = await api(`/payments/paypal/transactions/${txId}/refund`, { method: 'POST', body: JSON.stringify({ reason }) }, true);
+        toast('Refunded: ' + res.refundId); await loadAdmin(); await loadBoot(); render();
+      } catch (err) { toast(err.message); }
+    }
+    async function reorder(id) {
+      try { await api(`/orders/${id}/reorder`, { method: 'POST' }, false); S.custTab = 'cart'; await loadBoot(); render(); toast('Items added to basket'); }
+      catch (err) { toast(err.message); }
+    }
+    async function addAddress(e) {
+      e.preventDefault();
+      try { await api('/addresses', { method: 'POST', body: JSON.stringify(Object.fromEntries(new FormData(e.target))) }, false); toast('Address saved'); await loadBoot(); render(); }
+      catch (err) { toast(err.message); }
+    }
+    async function delAddress(id) {
+      try { await api(`/addresses/${id}`, { method: 'DELETE' }, false); await loadBoot(); render(); toast('Address removed'); }
+      catch (err) { toast(err.message); }
+    }
+    async function submitTicket(e) {
+      e.preventDefault();
+      try { await api('/support/tickets', { method: 'POST', body: JSON.stringify(Object.fromEntries(new FormData(e.target))) }, false); toast('Ticket submitted'); e.target.reset(); await loadBoot(); render(); }
+      catch (err) { toast(err.message); }
+    }
+    async function riderAct(id, action) {
+      try {
+        const reason = action==='fail' ? (prompt('Failure reason:', 'Customer unreachable') || 'Customer unreachable') : undefined;
+        await api(`/orders/${id}/rider-action`, { method: 'POST', body: JSON.stringify({ action, reason }) }, false);
+        toast('Updated'); S.riderOrders = await api('/rider/orders', {}, false); await loadBoot(); render();
+      } catch (err) { toast(err.message); }
+    }
+
+    async function adminLogin(e) {
+      e.preventDefault();
+      try {
+        const res = await api('/auth/admin/login', { method: 'POST', body: JSON.stringify(Object.fromEntries(new FormData(e.target))) }, false);
+        S.adminToken = res.accessToken; S.adminUser = res.user;
+        localStorage.setItem('ff_admin_tok', res.accessToken); localStorage.setItem('ff_admin_usr', JSON.stringify(res.user));
+        await loadAdmin(); render(); toast('Admin signed in');
+      } catch (err) { toast(err.message); }
+    }
+    async function adminLogout() {
+      await api('/auth/logout', { method: 'POST' }, true).catch(()=>{});
+      S.adminToken = ''; S.adminUser = null; localStorage.removeItem('ff_admin_tok'); localStorage.removeItem('ff_admin_usr'); render();
+    }
+    async function changePassword(e) { e.preventDefault(); try { await api('/auth/change-password', { method: 'POST', body: JSON.stringify(Object.fromEntries(new FormData(e.target))) }, true); e.target.reset(); toast('Password updated!'); } catch (err) { toast(err.message); } }
+    async function adminOrderStatus(id, status) {
+      try { await api(`/orders/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }, true); await loadAdmin(); render(); toast('Updated'); }
+      catch (err) { toast(err.message); }
+    }
+    async function adminCancelRefund(id) {
+      if (!confirm('Cancel/refund?')) return;
+      try { await api(`/orders/${id}/cancel-refund`, { method: 'POST', body: '{}' }, true); await loadAdmin(); render(); toast('Refunded'); }
+      catch (err) { toast(err.message); }
+    }
+    async function assignRider(id) {
+      try { await api(`/orders/${id}/assign-rider`, { method: 'POST', body: JSON.stringify({ riderId: document.getElementById('ar-'+id).value }) }, true); await loadAdmin(); render(); toast('Assigned'); }
+      catch (err) { toast(err.message); }
+    }
+    async function createCategory(e) {
+      e.preventDefault();
+      try {
+        const f = new FormData(e.target), fd = Object.fromEntries(f);
+        fd.approveImage = f.get('approveImage') === 'on';
+        if (S.newCatImg) fd.imageUrl = S.newCatImg;
+        await api('/admin/categories', { method: 'POST', body: JSON.stringify(fd) }, true);
+        S.newCatImg = ''; await loadBoot(); await loadAdmin(); render(); toast('Category added');
+      } catch (err) { toast(err.message); }
+    }
+    async function saveCatImg(e, id) {
+      e.preventDefault();
+      try {
+        const f = new FormData(e.target), fd = Object.fromEntries(f);
+        const url = S.newCatImg || fd.imageUrl;
+        await api(`/admin/categories/${id}`, { method: 'PATCH', body: JSON.stringify({ imageUrl: url, approveImage: f.get('approveImage') === 'on' }) }, true);
+        S.newCatImg = ''; closeModal(); await loadBoot(); await loadAdmin(); render(); toast('Category photo saved');
+      } catch (err) { toast(err.message); }
+    }
+    async function clearCatImg(id) {
+      if (!confirm('Remove photo and show Image Pending Review?')) return;
+      try {
+        await api(`/admin/categories/${id}`, { method: 'PATCH', body: JSON.stringify({ clearImage: true }) }, true);
+        closeModal(); await loadBoot(); await loadAdmin(); render(); toast('Category photo removed');
+      } catch (err) { toast(err.message); }
+    }
+    async function deleteCategory(id) {
+      if (!confirm('Delete empty category?')) return;
+      try { await api(`/admin/categories/${id}`, { method: 'DELETE' }, true); await loadBoot(); await loadAdmin(); render(); toast('Deleted'); }
+      catch (err) { toast(err.message); }
+    }
+    async function createProduct(e) {
+      e.preventDefault();
+      try {
+        const f = new FormData(e.target), fd = Object.fromEntries(f);
+        fd.isReadyToCook = f.get('isReadyToCook') === 'on';
+        fd.approveImage = f.get('approveImage') === 'on';
+        if (S.newProdImg) fd.imageUrl = S.newProdImg;
+        await api('/admin/products', { method: 'POST', body: JSON.stringify(fd) }, true);
+        S.newProdImg = ''; await loadBoot(); await loadAdmin(); render(); toast('Product added');
+      } catch (err) { toast(err.message); }
+    }
+    async function saveProd(e, id) {
+      e.preventDefault();
+      try {
+        const f = new FormData(e.target), fd = Object.fromEntries(f);
+        fd.approveImage = f.get('approveImage') === 'on';
+        if (S.newProdImg) fd.imageUrl = S.newProdImg;
+        await api(`/admin/products/${id}`, { method: 'PATCH', body: JSON.stringify(fd) }, true);
+        S.newProdImg = ''; closeModal(); await loadBoot(); await loadAdmin(); render(); toast('Product updated');
+      } catch (err) { toast(err.message); }
+    }
+    async function clearProdImg(id) {
+      if (!confirm('Clear photo and show Image Pending Review?')) return;
+      try {
+        await api(`/admin/products/${id}`, { method: 'PATCH', body: JSON.stringify({ clearImage: true }) }, true);
+        closeModal(); await loadBoot(); await loadAdmin(); render(); toast('Photo cleared to Image Pending Review');
+      } catch (err) { toast(err.message); }
+    }
+    async function receivePO(id, ord) {
+      const a = prompt('Accepted qty:', ord); if (a === null) return;
+      try { await api(`/procurements/${id}/receive`,{method:'POST',body:JSON.stringify({acceptedQty:Number(a),rejectedQty:Math.max(0,ord-Number(a))})},true); await loadBoot(); await loadAdmin(); render(); toast('QC complete'); }
+      catch (err) { toast(err.message); }
+    }
+    async function payPO(id) {
+      try { await api(`/procurements/${id}/pay`,{method:'POST',body:'{}'},true); await loadAdmin(); render(); toast('Paid'); }
+      catch (err) { toast(err.message); }
+    }
+    async function loadReport() {
+      try { S.reportData = await api('/admin/reports/' + S.reportType, {}, true); render(); }
+      catch (err) { toast(err.message); }
+    }
+    async function downloadCsv() {
+      try {
+        const r = await fetch(`/api/v1/admin/reports/${S.reportType}?format=csv`, { headers: { Authorization: 'Bearer ' + S.adminToken } });
+        if (!r.ok) throw new Error('CSV export failed (' + r.status + ')');
+        const b = await r.blob(), u = URL.createObjectURL(b), a = document.createElement('a'); a.href=u; a.download=`farmfresh-${S.reportType}.csv`; a.click(); URL.revokeObjectURL(u);
+      } catch (err) { toast(err.message); }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    (async () => {
+      try {
+        await loadBoot();
+        if (S.adminToken) await loadAdmin().catch(()=>{ S.adminToken=''; S.adminUser=null; localStorage.removeItem('ff_admin_tok'); localStorage.removeItem('ff_admin_usr'); });
+        render();
+      } catch (err) {
+        document.getElementById('app').innerHTML = `<div class="card" style="max-width:520px;margin:40px auto;text-align:center;padding:28px">
+          <h2 style="margin:0 0 8px;color:#dc2626">Unable to connect to FarmFresh Direct server</h2>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:16px">${esc(err.message || 'Please check that localhost:8080 is running.')}</p>
+          <div class="flex" style="justify-content:center">
+            <button class="btn btn-primary" onclick="location.reload()">Retry</button>
+            <button class="btn btn-secondary" onclick="localStorage.clear();location.reload()">Clear Session &amp; Reload</button>
+          </div>
+        </div>`;
+      }
+    })();
+  </script>
+</body>
+</html>

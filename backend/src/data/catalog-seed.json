@@ -1,0 +1,4614 @@
+{
+  "categories": [
+    {
+      "slug": "daily-vegetables",
+      "name": "Daily Vegetables",
+      "description": "Everyday Indian kitchen essentials harvested fresh each morning.",
+      "sortOrder": 1,
+      "wikiQuery": "Fresh vegetables market",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Marketvegetables.jpg/960px-Marketvegetables.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia article 'Vegetable' (CC/PD via Wikimedia Commons)",
+      "localImageUrl": ""
+    },
+    {
+      "slug": "leafy-vegetables",
+      "name": "Leafy Vegetables",
+      "description": "Tender dawn-harvested greens, herbs & nutrient-rich leaves.",
+      "sortOrder": 2,
+      "wikiQuery": "Green leafy vegetables",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Spinach_leaves.jpg/960px-Spinach_leaves.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Nillerdk (CC BY 3.0) via Wikimedia Commons",
+      "localImageUrl": ""
+    },
+    {
+      "slug": "gourds",
+      "name": "Gourds",
+      "description": "Traditional hydrating Indian gourds direct from local vines.",
+      "sortOrder": 3,
+      "wikiQuery": "Bottle gourd vegetable",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Courge_encore_verte.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia article 'Calabash' (CC/PD via Wikimedia Commons)",
+      "localImageUrl": ""
+    },
+    {
+      "slug": "beans-and-peas",
+      "name": "Beans and Peas",
+      "description": "Crisp seasonal pods, legumes & protein-rich fresh peas.",
+      "sortOrder": 4,
+      "wikiQuery": "Green peas pods",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Heaps_of_beans.jpg/960px-Heaps_of_beans.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia article 'Green bean' (CC/PD via Wikimedia Commons)",
+      "localImageUrl": ""
+    },
+    {
+      "slug": "root-vegetables",
+      "name": "Root Vegetables",
+      "description": "Earthy tubers, rhizomes, garlic, ginger & wholesome roots.",
+      "sortOrder": 5,
+      "wikiQuery": "Root vegetables harvest",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/CarrotDiversityLg.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia article 'Root vegetable' (CC/PD via Wikimedia Commons)",
+      "localImageUrl": ""
+    },
+    {
+      "slug": "cruciferous-vegetables",
+      "name": "Cruciferous Vegetables",
+      "description": "Farm-fresh cabbage, cauliflower, broccoli & sprouts.",
+      "sortOrder": 6,
+      "wikiQuery": "Broccoli cauliflower",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Broccoli_and_cross_section_edit.jpg/960px-Broccoli_and_cross_section_edit.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia Broccoli (CC/PD via Wikimedia Commons)",
+      "localImageUrl": ""
+    },
+    {
+      "slug": "exotic-vegetables",
+      "name": "Exotic Vegetables",
+      "description": "Salad-ready bell peppers, zucchini, bok choy & culinary greens.",
+      "sortOrder": 7,
+      "wikiQuery": "Bell peppers zucchini",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Green-Yellow-Red-Pepper-2009.jpg/960px-Green-Yellow-Red-Pepper-2009.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia article 'Bell pepper' (CC/PD via Wikimedia Commons)",
+      "localImageUrl": ""
+    },
+    {
+      "slug": "mushrooms",
+      "name": "Mushrooms",
+      "description": "Cleanly cultivated culinary button, oyster & shiitake mushrooms.",
+      "sortOrder": 8,
+      "wikiQuery": "Fresh button mushrooms",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/01/ChampignonMushroom.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia article 'Agaricus bisporus' (CC/PD via Wikimedia Commons)",
+      "localImageUrl": ""
+    },
+    {
+      "slug": "fresh-fruits",
+      "name": "Fresh Fruits",
+      "description": "Tree-ripened orchard fruits with zero artificial ripening.",
+      "sortOrder": 9,
+      "wikiQuery": "Fresh colorful fruits",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Apples%2C_oranges%2C_bananas_and_mangoes.jpg/960px-Apples%2C_oranges%2C_bananas_and_mangoes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "atlasopen.org (CC0) via Wikimedia Commons",
+      "localImageUrl": ""
+    },
+    {
+      "slug": "organic-products",
+      "name": "Organic Products",
+      "description": "Zero-pesticide naturally grown vegetables from certified farms.",
+      "sortOrder": 10,
+      "wikiQuery": "Organic farm produce",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Tomato_je.jpg/960px-Tomato_je.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia article 'Tomato' (CC/PD via Wikimedia Commons)"
+    },
+    {
+      "slug": "seasonal-products",
+      "name": "Seasonal Products",
+      "description": "Peak-season harvests available for limited weeks.",
+      "sortOrder": 11,
+      "wikiQuery": "Seasonal harvest basket",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Vegetable-Carrot-Bundle-wStalks.jpg/960px-Vegetable-Carrot-Bundle-wStalks.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia article 'Carrot' (CC/PD via Wikimedia Commons)",
+      "localImageUrl": ""
+    },
+    {
+      "slug": "vegetable-combos",
+      "name": "Vegetable Combos",
+      "description": "Curated family baskets, sambar & salad combo packs.",
+      "sortOrder": 12,
+      "wikiQuery": "Vegetable basket box",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Basket_of_vegetables.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "imageStatus": "verified",
+      "imageAttribution": "NellieBly (CC BY-SA 3.0) via Wikimedia Commons",
+      "localImageUrl": ""
+    },
+    {
+      "slug": "ready-to-cook",
+      "name": "READY TO COOK",
+      "description": "Pre-cleaned, peeled, or chopped vegetable packs ready for fast Indian cooking.",
+      "sortOrder": 13,
+      "wikiQuery": "chopped fresh vegetables",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Mirepoix_on_cutting_board.jpg/960px-Mirepoix_on_cutting_board.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia article 'Mirepoix' (CC/PD via Wikimedia Commons)"
+    }
+  ],
+  "products": [
+    {
+      "sku": "VEG-TOM-01",
+      "name": "Tomato",
+      "kannadaName": "ಟೊಮೇಟೊ",
+      "slug": "tomato-veg-tom-01",
+      "categorySlug": "daily-vegetables",
+      "description": "Fresh tomato (ಟೊಮೇಟೊ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 22,
+      "mrp": 44,
+      "sellingPrice": 34,
+      "availableStock": 240,
+      "lowStockThreshold": 25,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "shelfLifeDays": 4,
+      "tags": [
+        "daily-vegetables",
+        "best-seller",
+        "featured"
+      ],
+      "wikiQuery": "ripe red tomatoes",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "VEG-ONN-01",
+      "name": "Onion",
+      "kannadaName": "ಈರುಳ್ಳಿ",
+      "slug": "onion-veg-onn-01",
+      "categorySlug": "daily-vegetables",
+      "description": "Fresh onion (ಈರುಳ್ಳಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 24,
+      "mrp": 48,
+      "sellingPrice": 36,
+      "availableStock": 420,
+      "lowStockThreshold": 40,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "shelfLifeDays": 14,
+      "tags": [
+        "daily-vegetables",
+        "best-seller",
+        "featured"
+      ],
+      "wikiQuery": "red onions bulb",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "VEG-POT-01",
+      "name": "Potato",
+      "kannadaName": "ಆಲೂಗಡ್ಡೆ",
+      "slug": "potato-veg-pot-01",
+      "categorySlug": "daily-vegetables",
+      "description": "Fresh potato (ಆಲೂಗಡ್ಡೆ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 18,
+      "mrp": 36,
+      "sellingPrice": 28,
+      "availableStock": 500,
+      "lowStockThreshold": 45,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "shelfLifeDays": 14,
+      "tags": [
+        "daily-vegetables",
+        "best-seller",
+        "featured"
+      ],
+      "wikiQuery": "fresh potatoes",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "VEG-CAR-01",
+      "name": "Carrot",
+      "kannadaName": "ಕ್ಯಾರೆಟ್",
+      "slug": "carrot-veg-car-01",
+      "categorySlug": "daily-vegetables",
+      "description": "Fresh carrot (ಕ್ಯಾರೆಟ್) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 28,
+      "mrp": 58,
+      "sellingPrice": 46,
+      "availableStock": 150,
+      "lowStockThreshold": 20,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "shelfLifeDays": 6,
+      "tags": [
+        "daily-vegetables",
+        "seasonal",
+        "best-seller",
+        "featured"
+      ],
+      "wikiQuery": "fresh orange carrots",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "VEG-BEE-01",
+      "name": "Beetroot",
+      "kannadaName": "ಬೀಟ್ರೂಟ್",
+      "slug": "beetroot-veg-bee-01",
+      "categorySlug": "daily-vegetables",
+      "description": "Fresh beetroot (ಬೀಟ್ರೂಟ್) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 26,
+      "mrp": 54,
+      "sellingPrice": 42,
+      "availableStock": 110,
+      "lowStockThreshold": 15,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 7,
+      "tags": [
+        "daily-vegetables",
+        "organic"
+      ],
+      "wikiQuery": "fresh beetroot vegetable",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "VEG-RAD-01",
+      "name": "Radish",
+      "kannadaName": "ಮೂಲಂಗಿ",
+      "slug": "radish-veg-rad-01",
+      "categorySlug": "daily-vegetables",
+      "description": "Fresh radish (ಮೂಲಂಗಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 20,
+      "mrp": 42,
+      "sellingPrice": 32,
+      "availableStock": 95,
+      "lowStockThreshold": 15,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 5,
+      "tags": [
+        "daily-vegetables",
+        "seasonal"
+      ],
+      "wikiQuery": "white radish daikon",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "VEG-BRJ-01",
+      "name": "Brinjal",
+      "kannadaName": "ಬದನೆಕಾಯಿ",
+      "slug": "brinjal-veg-brj-01",
+      "categorySlug": "daily-vegetables",
+      "description": "Fresh brinjal (ಬದನೆಕಾಯಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 26,
+      "mrp": 52,
+      "sellingPrice": 40,
+      "availableStock": 120,
+      "lowStockThreshold": 18,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "shelfLifeDays": 5,
+      "tags": [
+        "daily-vegetables",
+        "best-seller"
+      ],
+      "wikiQuery": "eggplant brinjal purple",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "VEG-OKR-01",
+      "name": "Lady's Finger",
+      "kannadaName": "ಬೆಂಡೆಕಾಯಿ",
+      "slug": "ladys-finger-veg-okr-01",
+      "categorySlug": "daily-vegetables",
+      "description": "Fresh lady's finger (ಬೆಂಡೆಕಾಯಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 34,
+      "mrp": 68,
+      "sellingPrice": 54,
+      "availableStock": 9,
+      "lowStockThreshold": 20,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "shelfLifeDays": 3,
+      "tags": [
+        "daily-vegetables",
+        "best-seller",
+        "featured"
+      ],
+      "wikiQuery": "fresh okra vegetable",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "VEG-GCH-01",
+      "name": "Green Chilli",
+      "kannadaName": "ಹಸಿ ಮೆಣಸಿನಕಾಯಿ",
+      "slug": "green-chilli-veg-gch-01",
+      "categorySlug": "daily-vegetables",
+      "description": "Fresh green chilli (ಹಸಿ ಮೆಣಸಿನಕಾಯಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.25,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 48,
+      "mrp": 92,
+      "sellingPrice": 74,
+      "availableStock": 45,
+      "lowStockThreshold": 10,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "shelfLifeDays": 5,
+      "tags": [
+        "daily-vegetables",
+        "best-seller"
+      ],
+      "wikiQuery": "fresh green chili peppers",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "VEG-CAP-01",
+      "name": "Capsicum",
+      "kannadaName": "ದೊಡ್ಡ ಮೆಣಸಿನಕಾಯಿ",
+      "slug": "capsicum-veg-cap-01",
+      "categorySlug": "daily-vegetables",
+      "description": "Fresh capsicum (ದೊಡ್ಡ ಮೆಣಸಿನಕಾಯಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.25,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 42,
+      "mrp": 84,
+      "sellingPrice": 66,
+      "availableStock": 80,
+      "lowStockThreshold": 12,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "shelfLifeDays": 5,
+      "tags": [
+        "daily-vegetables",
+        "featured"
+      ],
+      "wikiQuery": "green bell pepper capsicum",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "VEG-CUC-01",
+      "name": "Cucumber",
+      "kannadaName": "ಸೌತೆಕಾಯಿ",
+      "slug": "cucumber-veg-cuc-01",
+      "categorySlug": "daily-vegetables",
+      "description": "Fresh cucumber (ಸೌತೆಕಾಯಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 18,
+      "mrp": 38,
+      "sellingPrice": 28,
+      "availableStock": 160,
+      "lowStockThreshold": 20,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "shelfLifeDays": 5,
+      "tags": [
+        "daily-vegetables",
+        "seasonal",
+        "best-seller",
+        "featured"
+      ],
+      "wikiQuery": "fresh green cucumber",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "VEG-RBN-01",
+      "name": "Raw Banana",
+      "kannadaName": "ಬಾಳೆಕಾಯಿ",
+      "slug": "raw-banana-veg-rbn-01",
+      "categorySlug": "daily-vegetables",
+      "description": "Fresh raw banana (ಬಾಳೆಕಾಯಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "piece",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 piece",
+          "multiplier": 1
+        },
+        {
+          "label": "2 pieces",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 8,
+      "mrp": 18,
+      "sellingPrice": 14,
+      "availableStock": 140,
+      "lowStockThreshold": 20,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 5,
+      "tags": [
+        "daily-vegetables"
+      ],
+      "wikiQuery": "green raw plantain banana",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "VEG-RPP-01",
+      "name": "Raw Papaya",
+      "kannadaName": "ಹಸಿ ಪಪ್ಪಾಯಿ",
+      "slug": "raw-papaya-veg-rpp-01",
+      "categorySlug": "daily-vegetables",
+      "description": "Fresh raw papaya (ಹಸಿ ಪಪ್ಪಾಯಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "piece",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 piece",
+          "multiplier": 1
+        },
+        {
+          "label": "2 pieces",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 22,
+      "mrp": 46,
+      "sellingPrice": 36,
+      "availableStock": 55,
+      "lowStockThreshold": 10,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 5,
+      "tags": [
+        "daily-vegetables"
+      ],
+      "wikiQuery": "green unripe papaya",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "VEG-DRM-01",
+      "name": "Drumstick",
+      "kannadaName": "ನುಗ್ಗೆಕಾಯಿ",
+      "slug": "drumstick-veg-drm-01",
+      "categorySlug": "daily-vegetables",
+      "description": "Fresh drumstick (ನುಗ್ಗೆಕಾಯಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "bunch",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 bunch",
+          "multiplier": 1
+        },
+        {
+          "label": "2 bunches",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 18,
+      "mrp": 40,
+      "sellingPrice": 30,
+      "availableStock": 75,
+      "lowStockThreshold": 12,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 4,
+      "tags": [
+        "daily-vegetables",
+        "seasonal"
+      ],
+      "wikiQuery": "moringa drumstick vegetable",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "VEG-PMP-01",
+      "name": "Pumpkin",
+      "kannadaName": "ಕುಂಬಳಕಾಯಿ",
+      "slug": "pumpkin-veg-pmp-01",
+      "categorySlug": "daily-vegetables",
+      "description": "Fresh pumpkin (ಕುಂಬಳಕಾಯಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 16,
+      "mrp": 34,
+      "sellingPrice": 26,
+      "availableStock": 90,
+      "lowStockThreshold": 15,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 10,
+      "tags": [
+        "daily-vegetables",
+        "seasonal"
+      ],
+      "wikiQuery": "orange pumpkin squash",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "LFY-SPN-01",
+      "name": "Spinach",
+      "kannadaName": "ಪಾಲಕ್ ಸೊಪ್ಪು",
+      "slug": "spinach-lfy-spn-01",
+      "categorySlug": "leafy-vegetables",
+      "description": "Fresh spinach (ಪಾಲಕ್ ಸೊಪ್ಪು) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "bunch",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 bunch",
+          "multiplier": 1
+        },
+        {
+          "label": "2 bunches",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 11,
+      "mrp": 28,
+      "sellingPrice": 20,
+      "availableStock": 80,
+      "lowStockThreshold": 18,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": false,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "shelfLifeDays": 2,
+      "tags": [
+        "leafy-vegetables",
+        "organic",
+        "best-seller",
+        "featured"
+      ],
+      "wikiQuery": "fresh spinach leaves bunch",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "LFY-AMR-01",
+      "name": "Amaranth Leaves",
+      "kannadaName": "ದಂಟಿನ ಸೊಪ್ಪು",
+      "slug": "amaranth-leaves-lfy-amr-01",
+      "categorySlug": "leafy-vegetables",
+      "description": "Fresh amaranth leaves (ದಂಟಿನ ಸೊಪ್ಪು) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "bunch",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 bunch",
+          "multiplier": 1
+        },
+        {
+          "label": "2 bunches",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 10,
+      "mrp": 24,
+      "sellingPrice": 18,
+      "availableStock": 60,
+      "lowStockThreshold": 12,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 2,
+      "tags": [
+        "leafy-vegetables",
+        "organic"
+      ],
+      "wikiQuery": "amaranth leafy vegetable",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "LFY-MTH-01",
+      "name": "Methi Leaves",
+      "kannadaName": "ಮೆಂತೆ ಸೊಪ್ಪು",
+      "slug": "methi-leaves-lfy-mth-01",
+      "categorySlug": "leafy-vegetables",
+      "description": "Fresh methi leaves (ಮೆಂತೆ ಸೊಪ್ಪು) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "bunch",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 bunch",
+          "multiplier": 1
+        },
+        {
+          "label": "2 bunches",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 12,
+      "mrp": 30,
+      "sellingPrice": 22,
+      "availableStock": 65,
+      "lowStockThreshold": 15,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "shelfLifeDays": 2,
+      "tags": [
+        "leafy-vegetables",
+        "organic",
+        "seasonal",
+        "best-seller"
+      ],
+      "wikiQuery": "fenugreek leaves methi",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "LFY-COR-01",
+      "name": "Coriander Leaves",
+      "kannadaName": "ಕೊತ್ತಂಬರಿ ಸೊಪ್ಪು",
+      "slug": "coriander-leaves-lfy-cor-01",
+      "categorySlug": "leafy-vegetables",
+      "description": "Fresh coriander leaves (ಕೊತ್ತಂಬರಿ ಸೊಪ್ಪು) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "bunch",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 bunch",
+          "multiplier": 1
+        },
+        {
+          "label": "2 bunches",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 7,
+      "mrp": 18,
+      "sellingPrice": 12,
+      "availableStock": 130,
+      "lowStockThreshold": 25,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": false,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "shelfLifeDays": 2,
+      "tags": [
+        "leafy-vegetables",
+        "organic",
+        "best-seller",
+        "featured"
+      ],
+      "wikiQuery": "fresh cilantro coriander bunch",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "LFY-MNT-01",
+      "name": "Mint Leaves",
+      "kannadaName": "ಪುದೀನಾ ಸೊಪ್ಪು",
+      "slug": "mint-leaves-lfy-mnt-01",
+      "categorySlug": "leafy-vegetables",
+      "description": "Fresh mint leaves (ಪುದೀನಾ ಸೊಪ್ಪು) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "bunch",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 bunch",
+          "multiplier": 1
+        },
+        {
+          "label": "2 bunches",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 8,
+      "mrp": 20,
+      "sellingPrice": 14,
+      "availableStock": 90,
+      "lowStockThreshold": 15,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "shelfLifeDays": 2,
+      "tags": [
+        "leafy-vegetables",
+        "organic",
+        "best-seller"
+      ],
+      "wikiQuery": "fresh mint leaves bunch",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "LFY-CUR-01",
+      "name": "Curry Leaves",
+      "kannadaName": "ಕರಿಬೇವು",
+      "slug": "curry-leaves-lfy-cur-01",
+      "categorySlug": "leafy-vegetables",
+      "description": "Fresh curry leaves (ಕರಿಬೇವು) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "bunch",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 bunch",
+          "multiplier": 1
+        },
+        {
+          "label": "2 bunches",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 6,
+      "mrp": 16,
+      "sellingPrice": 10,
+      "availableStock": 140,
+      "lowStockThreshold": 20,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "shelfLifeDays": 3,
+      "tags": [
+        "leafy-vegetables",
+        "organic",
+        "best-seller"
+      ],
+      "wikiQuery": "fresh curry leaves",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "LFY-DLL-01",
+      "name": "Dill Leaves",
+      "kannadaName": "ಸಬ್ಬಸಿಗೆ ಸೊಪ್ಪು",
+      "slug": "dill-leaves-lfy-dll-01",
+      "categorySlug": "leafy-vegetables",
+      "description": "Fresh dill leaves (ಸಬ್ಬಸಿಗೆ ಸೊಪ್ಪು) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "bunch",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 bunch",
+          "multiplier": 1
+        },
+        {
+          "label": "2 bunches",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 11,
+      "mrp": 26,
+      "sellingPrice": 19,
+      "availableStock": 45,
+      "lowStockThreshold": 10,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 2,
+      "tags": [
+        "leafy-vegetables",
+        "seasonal"
+      ],
+      "wikiQuery": "fresh dill herb leaves",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "LFY-GNG-01",
+      "name": "Gongura",
+      "kannadaName": "ಪುಂಡಿ ಪಲ್ಲೆ",
+      "slug": "gongura-lfy-gng-01",
+      "categorySlug": "leafy-vegetables",
+      "description": "Fresh gongura (ಪುಂಡಿ ಪಲ್ಲೆ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "bunch",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 bunch",
+          "multiplier": 1
+        },
+        {
+          "label": "2 bunches",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 12,
+      "mrp": 28,
+      "sellingPrice": 20,
+      "availableStock": 40,
+      "lowStockThreshold": 10,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 2,
+      "tags": [
+        "leafy-vegetables",
+        "organic",
+        "seasonal"
+      ],
+      "wikiQuery": "roselle sorrel leaves",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "LFY-LET-01",
+      "name": "Lettuce",
+      "kannadaName": "ಲೆಟ್ಯೂಸ್",
+      "slug": "lettuce-lfy-let-01",
+      "categorySlug": "leafy-vegetables",
+      "description": "Fresh lettuce (ಲೆಟ್ಯೂಸ್) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "piece",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 piece",
+          "multiplier": 1
+        },
+        {
+          "label": "2 pieces",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 24,
+      "mrp": 52,
+      "sellingPrice": 42,
+      "availableStock": 38,
+      "lowStockThreshold": 10,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 3,
+      "tags": [
+        "leafy-vegetables",
+        "organic"
+      ],
+      "wikiQuery": "fresh green lettuce head",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": ""
+    },
+    {
+      "sku": "LFY-KAL-01",
+      "name": "Kale",
+      "kannadaName": "ಕೇಲ್ ಸೊಪ್ಪು",
+      "slug": "kale-lfy-kal-01",
+      "categorySlug": "leafy-vegetables",
+      "description": "Fresh kale (ಕೇಲ್ ಸೊಪ್ಪು) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "bunch",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 bunch",
+          "multiplier": 1
+        },
+        {
+          "label": "2 bunches",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 35,
+      "mrp": 72,
+      "sellingPrice": 58,
+      "availableStock": 28,
+      "lowStockThreshold": 8,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 3,
+      "tags": [
+        "leafy-vegetables",
+        "organic",
+        "seasonal"
+      ],
+      "wikiQuery": "fresh kale leaves",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "LFY-MST-01",
+      "name": "Mustard Greens",
+      "kannadaName": "ಸಾಸಿವೆ ಸೊಪ್ಪು",
+      "slug": "mustard-greens-lfy-mst-01",
+      "categorySlug": "leafy-vegetables",
+      "description": "Fresh mustard greens (ಸಾಸಿವೆ ಸೊಪ್ಪು) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "bunch",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 bunch",
+          "multiplier": 1
+        },
+        {
+          "label": "2 bunches",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 14,
+      "mrp": 32,
+      "sellingPrice": 24,
+      "availableStock": 42,
+      "lowStockThreshold": 10,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 2,
+      "tags": [
+        "leafy-vegetables",
+        "seasonal"
+      ],
+      "wikiQuery": "fresh mustard greens",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "LFY-SPO-01",
+      "name": "Spring Onion",
+      "kannadaName": "ಈರುಳ್ಳಿ ಸೊಪ್ಪು",
+      "slug": "spring-onion-lfy-spo-01",
+      "categorySlug": "leafy-vegetables",
+      "description": "Fresh spring onion (ಈರುಳ್ಳಿ ಸೊಪ್ಪು) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "bunch",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 bunch",
+          "multiplier": 1
+        },
+        {
+          "label": "2 bunches",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 12,
+      "mrp": 28,
+      "sellingPrice": 20,
+      "availableStock": 70,
+      "lowStockThreshold": 12,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 3,
+      "tags": [
+        "leafy-vegetables"
+      ],
+      "wikiQuery": "fresh spring onion scallions",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "GRD-BTL-01",
+      "name": "Bottle Gourd",
+      "kannadaName": "ಸೋರೆಕಾಯಿ",
+      "slug": "bottle-gourd-grd-btl-01",
+      "categorySlug": "gourds",
+      "description": "Fresh bottle gourd (ಸೋರೆಕಾಯಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "piece",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 piece",
+          "multiplier": 1
+        },
+        {
+          "label": "2 pieces",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 18,
+      "mrp": 38,
+      "sellingPrice": 30,
+      "availableStock": 95,
+      "lowStockThreshold": 15,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "shelfLifeDays": 5,
+      "tags": [
+        "gourds",
+        "best-seller"
+      ],
+      "wikiQuery": "bottle gourd lauki",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "GRD-RDG-01",
+      "name": "Ridge Gourd",
+      "kannadaName": "ಹೀರೆಕಾಯಿ",
+      "slug": "ridge-gourd-grd-rdg-01",
+      "categorySlug": "gourds",
+      "description": "Fresh ridge gourd (ಹೀರೆಕಾಯಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 28,
+      "mrp": 56,
+      "sellingPrice": 44,
+      "availableStock": 65,
+      "lowStockThreshold": 12,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 4,
+      "tags": [
+        "gourds"
+      ],
+      "wikiQuery": "ridge gourd luffa",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "GRD-BTR-01",
+      "name": "Bitter Gourd",
+      "kannadaName": "ಹಾಗಲಕಾಯಿ",
+      "slug": "bitter-gourd-grd-btr-01",
+      "categorySlug": "gourds",
+      "description": "Fresh bitter gourd (ಹಾಗಲಕಾಯಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 32,
+      "mrp": 64,
+      "sellingPrice": 50,
+      "availableStock": 58,
+      "lowStockThreshold": 12,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 4,
+      "tags": [
+        "gourds"
+      ],
+      "wikiQuery": "bitter melon gourd",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "GRD-SNK-01",
+      "name": "Snake Gourd",
+      "kannadaName": "ಪಡವಲಕಾಯಿ",
+      "slug": "snake-gourd-grd-snk-01",
+      "categorySlug": "gourds",
+      "description": "Fresh snake gourd (ಪಡವಲಕಾಯಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 24,
+      "mrp": 48,
+      "sellingPrice": 38,
+      "availableStock": 50,
+      "lowStockThreshold": 10,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 4,
+      "tags": [
+        "gourds",
+        "seasonal"
+      ],
+      "wikiQuery": "snake gourd trichosanthes",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "GRD-ASH-01",
+      "name": "Ash Gourd",
+      "kannadaName": "ಬೂದುಗುಂಬಳಕಾಯಿ",
+      "slug": "ash-gourd-grd-ash-01",
+      "categorySlug": "gourds",
+      "description": "Fresh ash gourd (ಬೂದುಗುಂಬಳಕಾಯಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 16,
+      "mrp": 34,
+      "sellingPrice": 26,
+      "availableStock": 70,
+      "lowStockThreshold": 12,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 10,
+      "tags": [
+        "gourds"
+      ],
+      "wikiQuery": "ash gourd winter melon",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "GRD-IVY-01",
+      "name": "Ivy Gourd",
+      "kannadaName": "ತೊಂಡೆಕಾಯಿ",
+      "slug": "ivy-gourd-grd-ivy-01",
+      "categorySlug": "gourds",
+      "description": "Fresh ivy gourd (ತೊಂಡೆಕಾಯಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.25,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 34,
+      "mrp": 68,
+      "sellingPrice": 52,
+      "availableStock": 48,
+      "lowStockThreshold": 10,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "shelfLifeDays": 4,
+      "tags": [
+        "gourds",
+        "best-seller"
+      ],
+      "wikiQuery": "ivy gourd tindora",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "GRD-PTD-01",
+      "name": "Pointed Gourd",
+      "kannadaName": "ಪರ್ವಲ್",
+      "slug": "pointed-gourd-grd-ptd-01",
+      "categorySlug": "gourds",
+      "description": "Fresh pointed gourd (ಪರ್ವಲ್) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.25,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 42,
+      "mrp": 82,
+      "sellingPrice": 64,
+      "availableStock": 38,
+      "lowStockThreshold": 10,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 4,
+      "tags": [
+        "gourds",
+        "seasonal"
+      ],
+      "wikiQuery": "pointed gourd parwal",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "GRD-SPG-01",
+      "name": "Sponge Gourd",
+      "kannadaName": "ತುಪ್ಪದ ಹೀರೆಕಾಯಿ",
+      "slug": "sponge-gourd-grd-spg-01",
+      "categorySlug": "gourds",
+      "description": "Fresh sponge gourd (ತುಪ್ಪದ ಹೀರೆಕಾಯಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 26,
+      "mrp": 52,
+      "sellingPrice": 40,
+      "availableStock": 46,
+      "lowStockThreshold": 10,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 4,
+      "tags": [
+        "gourds"
+      ],
+      "wikiQuery": "sponge gourd luffa aegyptiaca",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "GRD-TND-01",
+      "name": "Tinda",
+      "kannadaName": "ಟಿಂಡಾ",
+      "slug": "tinda-grd-tnd-01",
+      "categorySlug": "gourds",
+      "description": "Fresh tinda (ಟಿಂಡಾ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 36,
+      "mrp": 70,
+      "sellingPrice": 56,
+      "availableStock": 35,
+      "lowStockThreshold": 10,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 4,
+      "tags": [
+        "gourds",
+        "seasonal"
+      ],
+      "wikiQuery": "tinda indian round gourd",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "GRD-CHY-01",
+      "name": "Chayote",
+      "kannadaName": "ಸೀಮೆ ಬದನೆಕಾಯಿ",
+      "slug": "chayote-grd-chy-01",
+      "categorySlug": "gourds",
+      "description": "Fresh chayote (ಸೀಮೆ ಬದನೆಕಾಯಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 22,
+      "mrp": 44,
+      "sellingPrice": 34,
+      "availableStock": 62,
+      "lowStockThreshold": 10,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 6,
+      "tags": [
+        "gourds"
+      ],
+      "wikiQuery": "chayote squash vegetable",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "BNS-GRN-01",
+      "name": "Green Beans",
+      "kannadaName": "ಹುರುಳಿಕಾಯಿ",
+      "slug": "green-beans-bns-grn-01",
+      "categorySlug": "beans-and-peas",
+      "description": "Fresh green beans (ಹುರುಳಿಕಾಯಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.25,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 38,
+      "mrp": 76,
+      "sellingPrice": 58,
+      "availableStock": 90,
+      "lowStockThreshold": 15,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "shelfLifeDays": 4,
+      "tags": [
+        "beans-and-peas",
+        "best-seller",
+        "featured"
+      ],
+      "wikiQuery": "fresh green beans",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "BNS-FRN-01",
+      "name": "French Beans",
+      "kannadaName": "ಫ್ರೆಂಚ್ ಬೀನ್ಸ್",
+      "slug": "french-beans-bns-frn-01",
+      "categorySlug": "beans-and-peas",
+      "description": "Fresh french beans (ಫ್ರೆಂಚ್ ಬೀನ್ಸ್) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.25,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 44,
+      "mrp": 86,
+      "sellingPrice": 68,
+      "availableStock": 70,
+      "lowStockThreshold": 12,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 4,
+      "tags": [
+        "beans-and-peas",
+        "organic"
+      ],
+      "wikiQuery": "french green beans haricot",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "BNS-CLS-01",
+      "name": "Cluster Beans",
+      "kannadaName": "ಗೋರಿಕಾಯಿ",
+      "slug": "cluster-beans-bns-cls-01",
+      "categorySlug": "beans-and-peas",
+      "description": "Fresh cluster beans (ಗೋರಿಕಾಯಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.25,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 34,
+      "mrp": 68,
+      "sellingPrice": 52,
+      "availableStock": 55,
+      "lowStockThreshold": 10,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 4,
+      "tags": [
+        "beans-and-peas"
+      ],
+      "wikiQuery": "guar cluster beans",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "BNS-BRD-01",
+      "name": "Broad Beans",
+      "kannadaName": "ಚಪ್ಪರದ ಅವರೆಕಾಯಿ",
+      "slug": "broad-beans-bns-brd-01",
+      "categorySlug": "beans-and-peas",
+      "description": "Fresh broad beans (ಚಪ್ಪರದ ಅವರೆಕಾಯಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.25,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 42,
+      "mrp": 82,
+      "sellingPrice": 64,
+      "availableStock": 42,
+      "lowStockThreshold": 10,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 4,
+      "tags": [
+        "beans-and-peas",
+        "seasonal"
+      ],
+      "wikiQuery": "broad beans fava pods",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "BNS-CWP-01",
+      "name": "Cowpea",
+      "kannadaName": "ಅಲಸಂದೆ ಕಾಯಿ",
+      "slug": "cowpea-bns-cwp-01",
+      "categorySlug": "beans-and-peas",
+      "description": "Fresh cowpea (ಅಲಸಂದೆ ಕಾಯಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.25,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 36,
+      "mrp": 70,
+      "sellingPrice": 54,
+      "availableStock": 48,
+      "lowStockThreshold": 10,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 3,
+      "tags": [
+        "beans-and-peas"
+      ],
+      "wikiQuery": "yardlong bean cowpea pods",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "BNS-PEA-01",
+      "name": "Green Peas",
+      "kannadaName": "ಹಸಿ ಬಟಾಣಿ",
+      "slug": "green-peas-bns-pea-01",
+      "categorySlug": "beans-and-peas",
+      "description": "Fresh green peas (ಹಸಿ ಬಟಾಣಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.25,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 58,
+      "mrp": 110,
+      "sellingPrice": 88,
+      "availableStock": 65,
+      "lowStockThreshold": 15,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "shelfLifeDays": 4,
+      "tags": [
+        "beans-and-peas",
+        "seasonal",
+        "best-seller",
+        "featured"
+      ],
+      "wikiQuery": "fresh green peas pods",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "BNS-DBL-01",
+      "name": "Double Beans",
+      "kannadaName": "ಡಬಲ್ ಬೀನ್ಸ್",
+      "slug": "double-beans-bns-dbl-01",
+      "categorySlug": "beans-and-peas",
+      "description": "Fresh double beans (ಡಬಲ್ ಬೀನ್ಸ್) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.25,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 62,
+      "mrp": 120,
+      "sellingPrice": 96,
+      "availableStock": 32,
+      "lowStockThreshold": 8,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 3,
+      "tags": [
+        "beans-and-peas",
+        "seasonal"
+      ],
+      "wikiQuery": "lima butter beans fresh",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "BNS-AVR-01",
+      "name": "Avarekalu",
+      "kannadaName": "ಅವರೆಕಾಳು",
+      "slug": "avarekalu-bns-avr-01",
+      "categorySlug": "beans-and-peas",
+      "description": "Fresh avarekalu (ಅವರೆಕಾಳು) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.25,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 66,
+      "mrp": 128,
+      "sellingPrice": 102,
+      "availableStock": 28,
+      "lowStockThreshold": 8,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 3,
+      "tags": [
+        "beans-and-peas",
+        "seasonal"
+      ],
+      "wikiQuery": "lablab beans hyacinth",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "BNS-HYA-01",
+      "name": "Hyacinth Beans",
+      "kannadaName": "ಅವರೆಕಾಯಿ",
+      "slug": "hyacinth-beans-bns-hya-01",
+      "categorySlug": "beans-and-peas",
+      "description": "Fresh hyacinth beans (ಅವರೆಕಾಯಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.25,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 46,
+      "mrp": 90,
+      "sellingPrice": 72,
+      "availableStock": 36,
+      "lowStockThreshold": 8,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 3,
+      "tags": [
+        "beans-and-peas",
+        "seasonal"
+      ],
+      "wikiQuery": "hyacinth bean pods",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "BNS-CHK-01",
+      "name": "Fresh Chickpeas",
+      "kannadaName": "ಹಸಿ ಕಡಲೆ",
+      "slug": "fresh-chickpeas-bns-chk-01",
+      "categorySlug": "beans-and-peas",
+      "description": "Fresh fresh chickpeas (ಹಸಿ ಕಡಲೆ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "bunch",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 bunch",
+          "multiplier": 1
+        },
+        {
+          "label": "2 bunches",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 20,
+      "mrp": 44,
+      "sellingPrice": 34,
+      "availableStock": 44,
+      "lowStockThreshold": 10,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 3,
+      "tags": [
+        "beans-and-peas",
+        "seasonal"
+      ],
+      "wikiQuery": "green chickpeas pods",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "ROT-SWP-01",
+      "name": "Sweet Potato",
+      "kannadaName": "ಗೆಣಸು",
+      "slug": "sweet-potato-rot-swp-01",
+      "categorySlug": "root-vegetables",
+      "description": "Fresh sweet potato (ಗೆಣಸು) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 24,
+      "mrp": 50,
+      "sellingPrice": 38,
+      "availableStock": 85,
+      "lowStockThreshold": 15,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 10,
+      "tags": [
+        "root-vegetables",
+        "seasonal"
+      ],
+      "wikiQuery": "fresh sweet potato",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "ROT-YAM-01",
+      "name": "Yam",
+      "kannadaName": "ಸುವರ್ಣಗೆಡ್ಡೆ",
+      "slug": "yam-rot-yam-01",
+      "categorySlug": "root-vegetables",
+      "description": "Fresh yam (ಸುವರ್ಣಗೆಡ್ಡೆ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 32,
+      "mrp": 64,
+      "sellingPrice": 50,
+      "availableStock": 50,
+      "lowStockThreshold": 10,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 12,
+      "tags": [
+        "root-vegetables"
+      ],
+      "wikiQuery": "yam tuber vegetable",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "ROT-EFY-01",
+      "name": "Elephant Foot Yam",
+      "kannadaName": "ಸೂರಣಗೆಡ್ಡೆ",
+      "slug": "elephant-foot-yam-rot-efy-01",
+      "categorySlug": "root-vegetables",
+      "description": "Fresh elephant foot yam (ಸೂರಣಗೆಡ್ಡೆ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 36,
+      "mrp": 72,
+      "sellingPrice": 56,
+      "availableStock": 42,
+      "lowStockThreshold": 10,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 12,
+      "tags": [
+        "root-vegetables"
+      ],
+      "wikiQuery": "elephant foot yam suran",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "ROT-TAP-01",
+      "name": "Tapioca",
+      "kannadaName": "ಮರಗೆಣಸು",
+      "slug": "tapioca-rot-tap-01",
+      "categorySlug": "root-vegetables",
+      "description": "Fresh tapioca (ಮರಗೆಣಸು) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 22,
+      "mrp": 46,
+      "sellingPrice": 36,
+      "availableStock": 60,
+      "lowStockThreshold": 10,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 6,
+      "tags": [
+        "root-vegetables"
+      ],
+      "wikiQuery": "cassava tapioca root",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "ROT-COL-01",
+      "name": "Colocasia",
+      "kannadaName": "ಕೆಸುವಿನ ಗೆಡ್ಡೆ",
+      "slug": "colocasia-rot-col-01",
+      "categorySlug": "root-vegetables",
+      "description": "Fresh colocasia (ಕೆಸುವಿನ ಗೆಡ್ಡೆ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 28,
+      "mrp": 56,
+      "sellingPrice": 44,
+      "availableStock": 55,
+      "lowStockThreshold": 10,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 8,
+      "tags": [
+        "root-vegetables"
+      ],
+      "wikiQuery": "taro root colocasia",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "ROT-TRN-01",
+      "name": "Turnip",
+      "kannadaName": "ನವಿಲುಕೋಸು ಗಡ್ಡೆ",
+      "slug": "turnip-rot-trn-01",
+      "categorySlug": "root-vegetables",
+      "description": "Fresh turnip (ನವಿಲುಕೋಸು ಗಡ್ಡೆ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 24,
+      "mrp": 50,
+      "sellingPrice": 38,
+      "availableStock": 48,
+      "lowStockThreshold": 10,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 7,
+      "tags": [
+        "root-vegetables",
+        "seasonal"
+      ],
+      "wikiQuery": "fresh turnip vegetable",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "ROT-GNG-01",
+      "name": "Ginger",
+      "kannadaName": "ಶುಂಠಿ",
+      "slug": "ginger-rot-gng-01",
+      "categorySlug": "root-vegetables",
+      "description": "Fresh ginger (ಶುಂಠಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.25,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 92,
+      "mrp": 170,
+      "sellingPrice": 138,
+      "availableStock": 65,
+      "lowStockThreshold": 12,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": false,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "shelfLifeDays": 14,
+      "tags": [
+        "root-vegetables",
+        "organic",
+        "best-seller",
+        "featured"
+      ],
+      "wikiQuery": "fresh ginger root",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "ROT-GAR-01",
+      "name": "Garlic",
+      "kannadaName": "ಬೆಳ್ಳುಳ್ಳಿ",
+      "slug": "garlic-rot-gar-01",
+      "categorySlug": "root-vegetables",
+      "description": "Fresh garlic (ಬೆಳ್ಳುಳ್ಳಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.25,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 135,
+      "mrp": 225,
+      "sellingPrice": 182,
+      "availableStock": 52,
+      "lowStockThreshold": 12,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "shelfLifeDays": 30,
+      "tags": [
+        "root-vegetables",
+        "best-seller"
+      ],
+      "wikiQuery": "fresh garlic bulbs",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "ROT-TUR-01",
+      "name": "Turmeric",
+      "kannadaName": "ಹಸಿ ಅರಿಶಿನ",
+      "slug": "turmeric-rot-tur-01",
+      "categorySlug": "root-vegetables",
+      "description": "Fresh turmeric (ಹಸಿ ಅರಿಶಿನ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.25,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 68,
+      "mrp": 130,
+      "sellingPrice": 104,
+      "availableStock": 34,
+      "lowStockThreshold": 8,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 12,
+      "tags": [
+        "root-vegetables",
+        "organic",
+        "seasonal"
+      ],
+      "wikiQuery": "fresh turmeric root",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "ROT-LTR-01",
+      "name": "Lotus Root",
+      "kannadaName": "ತಾವರೆ ದಂಟು",
+      "slug": "lotus-root-rot-ltr-01",
+      "categorySlug": "root-vegetables",
+      "description": "Fresh lotus root (ತಾವರೆ ದಂಟು) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.25,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 78,
+      "mrp": 148,
+      "sellingPrice": 118,
+      "availableStock": 22,
+      "lowStockThreshold": 6,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 5,
+      "tags": [
+        "root-vegetables",
+        "seasonal"
+      ],
+      "wikiQuery": "fresh lotus root slices",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "CRC-CAB-01",
+      "name": "Cabbage",
+      "kannadaName": "ಎಲೆಕೋಸು",
+      "slug": "cabbage-crc-cab-01",
+      "categorySlug": "cruciferous-vegetables",
+      "description": "Fresh cabbage (ಎಲೆಕೋಸು) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "piece",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 piece",
+          "multiplier": 1
+        },
+        {
+          "label": "2 pieces",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 16,
+      "mrp": 36,
+      "sellingPrice": 26,
+      "availableStock": 110,
+      "lowStockThreshold": 18,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "shelfLifeDays": 7,
+      "tags": [
+        "cruciferous-vegetables",
+        "best-seller",
+        "featured"
+      ],
+      "wikiQuery": "fresh green cabbage",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "CRC-RCB-01",
+      "name": "Red Cabbage",
+      "kannadaName": "ಕೆಂಪು ಎಲೆಕೋಸು",
+      "slug": "red-cabbage-crc-rcb-01",
+      "categorySlug": "cruciferous-vegetables",
+      "description": "Fresh red cabbage (ಕೆಂಪು ಎಲೆಕೋಸು) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "piece",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 piece",
+          "multiplier": 1
+        },
+        {
+          "label": "2 pieces",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 32,
+      "mrp": 64,
+      "sellingPrice": 50,
+      "availableStock": 42,
+      "lowStockThreshold": 10,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 7,
+      "tags": [
+        "cruciferous-vegetables",
+        "organic"
+      ],
+      "wikiQuery": "fresh red cabbage",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "CRC-CAU-01",
+      "name": "Cauliflower",
+      "kannadaName": "ಹೂಕೋಸು",
+      "slug": "cauliflower-crc-cau-01",
+      "categorySlug": "cruciferous-vegetables",
+      "description": "Fresh cauliflower (ಹೂಕೋಸು) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "piece",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 piece",
+          "multiplier": 1
+        },
+        {
+          "label": "2 pieces",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 22,
+      "mrp": 48,
+      "sellingPrice": 36,
+      "availableStock": 95,
+      "lowStockThreshold": 16,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "shelfLifeDays": 5,
+      "tags": [
+        "cruciferous-vegetables",
+        "seasonal",
+        "best-seller",
+        "featured"
+      ],
+      "wikiQuery": "fresh cauliflower head",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "CRC-BRK-01",
+      "name": "Broccoli",
+      "kannadaName": "ಬ್ರೊಕೊಲಿ",
+      "slug": "broccoli-crc-brk-01",
+      "categorySlug": "cruciferous-vegetables",
+      "description": "Fresh broccoli (ಬ್ರೊಕೊಲಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "piece",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 piece",
+          "multiplier": 1
+        },
+        {
+          "label": "2 pieces",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 40,
+      "mrp": 88,
+      "sellingPrice": 66,
+      "availableStock": 48,
+      "lowStockThreshold": 10,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": false,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "shelfLifeDays": 4,
+      "tags": [
+        "cruciferous-vegetables",
+        "organic",
+        "featured"
+      ],
+      "wikiQuery": "fresh broccoli head",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "CRC-BRS-01",
+      "name": "Brussels Sprouts",
+      "kannadaName": "ಬ್ರಸೆಲ್ಸ್ ಮೊಗ್ಗು",
+      "slug": "brussels-sprouts-crc-brs-01",
+      "categorySlug": "cruciferous-vegetables",
+      "description": "Fresh brussels sprouts (ಬ್ರಸೆಲ್ಸ್ ಮೊಗ್ಗು) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "pack",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "200 g pack",
+          "multiplier": 1
+        },
+        {
+          "label": "400 g pack",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 58,
+      "mrp": 115,
+      "sellingPrice": 92,
+      "availableStock": 18,
+      "lowStockThreshold": 6,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 5,
+      "tags": [
+        "cruciferous-vegetables",
+        "organic",
+        "seasonal"
+      ],
+      "wikiQuery": "brussels sprouts fresh",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "CRC-KNK-01",
+      "name": "Knol Khol",
+      "kannadaName": "ನವಿಲುಕೋಸು",
+      "slug": "knol-khol-crc-knk-01",
+      "categorySlug": "cruciferous-vegetables",
+      "description": "Fresh knol khol (ನವಿಲುಕೋಸು) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 24,
+      "mrp": 48,
+      "sellingPrice": 38,
+      "availableStock": 52,
+      "lowStockThreshold": 10,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 6,
+      "tags": [
+        "cruciferous-vegetables",
+        "seasonal"
+      ],
+      "wikiQuery": "kohlrabi knol khol",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "EXO-ZUC-01",
+      "name": "Zucchini",
+      "kannadaName": "ಜುಕಿನಿ",
+      "slug": "zucchini-exo-zuc-01",
+      "categorySlug": "exotic-vegetables",
+      "description": "Fresh zucchini (ಜುಕಿನಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 52,
+      "mrp": 98,
+      "sellingPrice": 78,
+      "availableStock": 36,
+      "lowStockThreshold": 8,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 5,
+      "tags": [
+        "exotic-vegetables",
+        "organic"
+      ],
+      "wikiQuery": "fresh green zucchini",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "EXO-ASP-01",
+      "name": "Asparagus",
+      "kannadaName": "ಆಸ್ಪ್ಯಾರಗಸ್",
+      "slug": "asparagus-exo-asp-01",
+      "categorySlug": "exotic-vegetables",
+      "description": "Fresh asparagus (ಆಸ್ಪ್ಯಾರಗಸ್) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "bunch",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 bunch",
+          "multiplier": 1
+        },
+        {
+          "label": "2 bunches",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 95,
+      "mrp": 185,
+      "sellingPrice": 148,
+      "availableStock": 16,
+      "lowStockThreshold": 6,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 4,
+      "tags": [
+        "exotic-vegetables",
+        "seasonal"
+      ],
+      "wikiQuery": "fresh asparagus spears",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "EXO-CEL-01",
+      "name": "Celery",
+      "kannadaName": "ಸೆಲರಿ",
+      "slug": "celery-exo-cel-01",
+      "categorySlug": "exotic-vegetables",
+      "description": "Fresh celery (ಸೆಲರಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "bunch",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 bunch",
+          "multiplier": 1
+        },
+        {
+          "label": "2 bunches",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 38,
+      "mrp": 76,
+      "sellingPrice": 60,
+      "availableStock": 28,
+      "lowStockThreshold": 8,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 5,
+      "tags": [
+        "exotic-vegetables",
+        "organic"
+      ],
+      "wikiQuery": "fresh celery stalks",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "EXO-BKC-01",
+      "name": "Bok Choy",
+      "kannadaName": "ಬೊಕ್ ಚಾಯ್",
+      "slug": "bok-choy-exo-bkc-01",
+      "categorySlug": "exotic-vegetables",
+      "description": "Fresh bok choy (ಬೊಕ್ ಚಾಯ್) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "bunch",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 bunch",
+          "multiplier": 1
+        },
+        {
+          "label": "2 bunches",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 34,
+      "mrp": 68,
+      "sellingPrice": 54,
+      "availableStock": 24,
+      "lowStockThreshold": 8,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 3,
+      "tags": [
+        "exotic-vegetables",
+        "organic"
+      ],
+      "wikiQuery": "fresh bok choy",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "EXO-PKC-01",
+      "name": "Pak Choi",
+      "kannadaName": "ಪಾಕ್ ಚಾಯ್",
+      "slug": "pak-choi-exo-pkc-01",
+      "categorySlug": "exotic-vegetables",
+      "description": "Fresh pak choi (ಪಾಕ್ ಚಾಯ್) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "bunch",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 bunch",
+          "multiplier": 1
+        },
+        {
+          "label": "2 bunches",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 36,
+      "mrp": 72,
+      "sellingPrice": 56,
+      "availableStock": 20,
+      "lowStockThreshold": 6,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 3,
+      "tags": [
+        "exotic-vegetables",
+        "organic"
+      ],
+      "wikiQuery": "pak choi vegetable",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "EXO-LEK-01",
+      "name": "Leek",
+      "kannadaName": "ಲೀಕ್",
+      "slug": "leek-exo-lek-01",
+      "categorySlug": "exotic-vegetables",
+      "description": "Fresh leek (ಲೀಕ್) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "bunch",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 bunch",
+          "multiplier": 1
+        },
+        {
+          "label": "2 bunches",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 44,
+      "mrp": 88,
+      "sellingPrice": 70,
+      "availableStock": 22,
+      "lowStockThreshold": 6,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 5,
+      "tags": [
+        "exotic-vegetables"
+      ],
+      "wikiQuery": "fresh leek vegetable",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "EXO-ART-01",
+      "name": "Artichoke",
+      "kannadaName": "ಆರ್ಟಿಚೋಕ್",
+      "slug": "artichoke-exo-art-01",
+      "categorySlug": "exotic-vegetables",
+      "description": "Fresh artichoke (ಆರ್ಟಿಚೋಕ್) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "piece",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 piece",
+          "multiplier": 1
+        },
+        {
+          "label": "2 pieces",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 72,
+      "mrp": 140,
+      "sellingPrice": 112,
+      "availableStock": 14,
+      "lowStockThreshold": 5,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 5,
+      "tags": [
+        "exotic-vegetables",
+        "seasonal"
+      ],
+      "wikiQuery": "fresh globe artichoke",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "EXO-RBP-01",
+      "name": "Red Bell Pepper",
+      "kannadaName": "ಕೆಂಪು ದೊಡ್ಡ ಮೆಣಸಿನಕಾಯಿ",
+      "slug": "red-bell-pepper-exo-rbp-01",
+      "categorySlug": "exotic-vegetables",
+      "description": "Fresh red bell pepper (ಕೆಂಪು ದೊಡ್ಡ ಮೆಣಸಿನಕಾಯಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.25,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 115,
+      "mrp": 220,
+      "sellingPrice": 178,
+      "availableStock": 28,
+      "lowStockThreshold": 8,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "shelfLifeDays": 5,
+      "tags": [
+        "exotic-vegetables",
+        "featured"
+      ],
+      "wikiQuery": "fresh red bell pepper",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "EXO-YBP-01",
+      "name": "Yellow Bell Pepper",
+      "kannadaName": "ಹಳದಿ ದೊಡ್ಡ ಮೆಣಸಿನಕಾಯಿ",
+      "slug": "yellow-bell-pepper-exo-ybp-01",
+      "categorySlug": "exotic-vegetables",
+      "description": "Fresh yellow bell pepper (ಹಳದಿ ದೊಡ್ಡ ಮೆಣಸಿನಕಾಯಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.25,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 118,
+      "mrp": 225,
+      "sellingPrice": 182,
+      "availableStock": 26,
+      "lowStockThreshold": 8,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 5,
+      "tags": [
+        "exotic-vegetables"
+      ],
+      "wikiQuery": "fresh yellow bell pepper",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "EXO-CHT-01",
+      "name": "Cherry Tomato",
+      "kannadaName": "ಚೆರಿ ಟೊಮೇಟೊ",
+      "slug": "cherry-tomato-exo-cht-01",
+      "categorySlug": "exotic-vegetables",
+      "description": "Fresh cherry tomato (ಚೆರಿ ಟೊಮೇಟೊ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "pack",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "200 g pack",
+          "multiplier": 1
+        },
+        {
+          "label": "400 g pack",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 38,
+      "mrp": 76,
+      "sellingPrice": 59,
+      "availableStock": 34,
+      "lowStockThreshold": 10,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": false,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "shelfLifeDays": 5,
+      "tags": [
+        "exotic-vegetables",
+        "organic",
+        "featured"
+      ],
+      "wikiQuery": "fresh cherry tomatoes",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "MSH-BTN-01",
+      "name": "Button Mushroom",
+      "kannadaName": "ಬಟನ್ ಅಣಬೆ",
+      "slug": "button-mushroom-msh-btn-01",
+      "categorySlug": "mushrooms",
+      "description": "Fresh button mushroom (ಬಟನ್ ಅಣಬೆ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "pack",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "200 g pack",
+          "multiplier": 1
+        },
+        {
+          "label": "400 g pack",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 36,
+      "mrp": 68,
+      "sellingPrice": 54,
+      "availableStock": 48,
+      "lowStockThreshold": 12,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "shelfLifeDays": 3,
+      "tags": [
+        "mushrooms",
+        "best-seller",
+        "featured"
+      ],
+      "wikiQuery": "white button mushrooms",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "MSH-OYS-01",
+      "name": "Oyster Mushroom",
+      "kannadaName": "ಆಯ್ಸ್ಟರ್ ಅಣಬೆ",
+      "slug": "oyster-mushroom-msh-oys-01",
+      "categorySlug": "mushrooms",
+      "description": "Fresh oyster mushroom (ಆಯ್ಸ್ಟರ್ ಅಣಬೆ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "pack",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "200 g pack",
+          "multiplier": 1
+        },
+        {
+          "label": "400 g pack",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 52,
+      "mrp": 98,
+      "sellingPrice": 78,
+      "availableStock": 22,
+      "lowStockThreshold": 6,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 3,
+      "tags": [
+        "mushrooms",
+        "organic"
+      ],
+      "wikiQuery": "fresh oyster mushrooms",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "MSH-SHT-01",
+      "name": "Shiitake Mushroom",
+      "kannadaName": "ಶಿತಾಕೆ ಅಣಬೆ",
+      "slug": "shiitake-mushroom-msh-sht-01",
+      "categorySlug": "mushrooms",
+      "description": "Fresh shiitake mushroom (ಶಿತಾಕೆ ಅಣಬೆ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "pack",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "200 g pack",
+          "multiplier": 1
+        },
+        {
+          "label": "400 g pack",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 98,
+      "mrp": 185,
+      "sellingPrice": 148,
+      "availableStock": 12,
+      "lowStockThreshold": 5,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 4,
+      "tags": [
+        "mushrooms",
+        "organic"
+      ],
+      "wikiQuery": "fresh shiitake mushrooms",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "MSH-PRT-01",
+      "name": "Portobello Mushroom",
+      "kannadaName": "ಪೋರ್ಟೋಬೆಲ್ಲೋ ಅಣಬೆ",
+      "slug": "portobello-mushroom-msh-prt-01",
+      "categorySlug": "mushrooms",
+      "description": "Fresh portobello mushroom (ಪೋರ್ಟೋಬೆಲ್ಲೋ ಅಣಬೆ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "pack",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "200 g pack",
+          "multiplier": 1
+        },
+        {
+          "label": "400 g pack",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 82,
+      "mrp": 158,
+      "sellingPrice": 126,
+      "availableStock": 15,
+      "lowStockThreshold": 5,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 4,
+      "tags": [
+        "mushrooms"
+      ],
+      "wikiQuery": "portobello mushroom",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "FRT-APL-01",
+      "name": "Apple",
+      "kannadaName": "ಸೇಬು",
+      "slug": "apple-frt-apl-01",
+      "categorySlug": "fresh-fruits",
+      "description": "Fresh apple (ಸೇಬು) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 118,
+      "mrp": 210,
+      "sellingPrice": 168,
+      "availableStock": 120,
+      "lowStockThreshold": 20,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "shelfLifeDays": 10,
+      "tags": [
+        "fresh-fruits",
+        "seasonal",
+        "best-seller",
+        "featured"
+      ],
+      "wikiQuery": "fresh red apples",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "FRT-BAN-01",
+      "name": "Banana",
+      "kannadaName": "ಬಾಳೆಹಣ್ಣು",
+      "slug": "banana-frt-ban-01",
+      "categorySlug": "fresh-fruits",
+      "description": "Fresh banana (ಬಾಳೆಹಣ್ಣು) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "bunch",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 bunch",
+          "multiplier": 1
+        },
+        {
+          "label": "2 bunches",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 28,
+      "mrp": 56,
+      "sellingPrice": 44,
+      "availableStock": 180,
+      "lowStockThreshold": 25,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "shelfLifeDays": 4,
+      "tags": [
+        "fresh-fruits",
+        "best-seller",
+        "featured"
+      ],
+      "wikiQuery": "ripe yellow bananas",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "FRT-MNG-01",
+      "name": "Mango",
+      "kannadaName": "ಮಾವಿನಹಣ್ಣು",
+      "slug": "mango-frt-mng-01",
+      "categorySlug": "fresh-fruits",
+      "description": "Fresh mango (ಮಾವಿನಹಣ್ಣು) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 95,
+      "mrp": 180,
+      "sellingPrice": 145,
+      "availableStock": 75,
+      "lowStockThreshold": 15,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "shelfLifeDays": 5,
+      "tags": [
+        "fresh-fruits",
+        "organic",
+        "seasonal",
+        "best-seller",
+        "featured"
+      ],
+      "wikiQuery": "fresh ripe mango fruit",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "FRT-ORG-01",
+      "name": "Orange",
+      "kannadaName": "ಕಿತ್ತಳೆ ಹಣ್ಣು",
+      "slug": "orange-frt-org-01",
+      "categorySlug": "fresh-fruits",
+      "description": "Fresh orange (ಕಿತ್ತಳೆ ಹಣ್ಣು) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 52,
+      "mrp": 98,
+      "sellingPrice": 78,
+      "availableStock": 110,
+      "lowStockThreshold": 18,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "shelfLifeDays": 8,
+      "tags": [
+        "fresh-fruits",
+        "seasonal",
+        "featured"
+      ],
+      "wikiQuery": "fresh oranges fruit",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "FRT-GRP-01",
+      "name": "Grapes",
+      "kannadaName": "ದ್ರಾಕ್ಷಿ",
+      "slug": "grapes-frt-grp-01",
+      "categorySlug": "fresh-fruits",
+      "description": "Fresh grapes (ದ್ರಾಕ್ಷಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 62,
+      "mrp": 120,
+      "sellingPrice": 96,
+      "availableStock": 85,
+      "lowStockThreshold": 15,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "shelfLifeDays": 5,
+      "tags": [
+        "fresh-fruits",
+        "seasonal",
+        "best-seller"
+      ],
+      "wikiQuery": "fresh green grapes",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "FRT-PAP-01",
+      "name": "Papaya",
+      "kannadaName": "ಪಪ್ಪಾಯಿ ಹಣ್ಣು",
+      "slug": "papaya-frt-pap-01",
+      "categorySlug": "fresh-fruits",
+      "description": "Fresh papaya (ಪಪ್ಪಾಯಿ ಹಣ್ಣು) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "piece",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 piece",
+          "multiplier": 1
+        },
+        {
+          "label": "2 pieces",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 30,
+      "mrp": 62,
+      "sellingPrice": 48,
+      "availableStock": 65,
+      "lowStockThreshold": 12,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 4,
+      "tags": [
+        "fresh-fruits"
+      ],
+      "wikiQuery": "ripe papaya fruit",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "FRT-PMG-01",
+      "name": "Pomegranate",
+      "kannadaName": "ದಾಳಿಂಬೆ",
+      "slug": "pomegranate-frt-pmg-01",
+      "categorySlug": "fresh-fruits",
+      "description": "Fresh pomegranate (ದಾಳಿಂಬೆ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 112,
+      "mrp": 210,
+      "sellingPrice": 168,
+      "availableStock": 90,
+      "lowStockThreshold": 15,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": false,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "shelfLifeDays": 10,
+      "tags": [
+        "fresh-fruits",
+        "organic",
+        "best-seller",
+        "featured"
+      ],
+      "wikiQuery": "fresh red pomegranate",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "FRT-WTM-01",
+      "name": "Watermelon",
+      "kannadaName": "ಕಲ್ಲಂಗಡಿ",
+      "slug": "watermelon-frt-wtm-01",
+      "categorySlug": "fresh-fruits",
+      "description": "Fresh watermelon (ಕಲ್ಲಂಗಡಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "piece",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 piece",
+          "multiplier": 1
+        },
+        {
+          "label": "2 pieces",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 38,
+      "mrp": 78,
+      "sellingPrice": 62,
+      "availableStock": 55,
+      "lowStockThreshold": 10,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "shelfLifeDays": 7,
+      "tags": [
+        "fresh-fruits",
+        "seasonal",
+        "featured"
+      ],
+      "wikiQuery": "fresh watermelon fruit",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "FRT-GVA-01",
+      "name": "Guava",
+      "kannadaName": "ಸೀಬೆಹಣ್ಣು",
+      "slug": "guava-frt-gva-01",
+      "categorySlug": "fresh-fruits",
+      "description": "Fresh guava (ಸೀಬೆಹಣ್ಣು) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 42,
+      "mrp": 84,
+      "sellingPrice": 66,
+      "availableStock": 72,
+      "lowStockThreshold": 12,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 5,
+      "tags": [
+        "fresh-fruits",
+        "organic",
+        "seasonal"
+      ],
+      "wikiQuery": "fresh guava fruit",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "FRT-PIN-01",
+      "name": "Pineapple",
+      "kannadaName": "ಅನಾನಸ್",
+      "slug": "pineapple-frt-pin-01",
+      "categorySlug": "fresh-fruits",
+      "description": "Fresh pineapple (ಅನಾನಸ್) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "piece",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 piece",
+          "multiplier": 1
+        },
+        {
+          "label": "2 pieces",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 44,
+      "mrp": 88,
+      "sellingPrice": 69,
+      "availableStock": 48,
+      "lowStockThreshold": 10,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 6,
+      "tags": [
+        "fresh-fruits"
+      ],
+      "wikiQuery": "fresh ripe pineapple",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "FRT-SWL-01",
+      "name": "Sweet Lime",
+      "kannadaName": "ಮೋಸಂಬಿ",
+      "slug": "sweet-lime-frt-swl-01",
+      "categorySlug": "fresh-fruits",
+      "description": "Fresh sweet lime (ಮೋಸಂಬಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 46,
+      "mrp": 88,
+      "sellingPrice": 70,
+      "availableStock": 92,
+      "lowStockThreshold": 15,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 8,
+      "tags": [
+        "fresh-fruits",
+        "seasonal"
+      ],
+      "wikiQuery": "sweet lime mosambi",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "FRT-PER-01",
+      "name": "Pear",
+      "kannadaName": "ಪೇರು ಹಣ್ಣು",
+      "slug": "pear-frt-per-01",
+      "categorySlug": "fresh-fruits",
+      "description": "Fresh pear (ಪೇರು ಹಣ್ಣು) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "kg",
+      "unitStep": 0.5,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 0.25
+        },
+        {
+          "label": "500 g",
+          "multiplier": 0.5
+        },
+        {
+          "label": "1 kg",
+          "multiplier": 1.0
+        }
+      ],
+      "purchasePrice": 98,
+      "mrp": 185,
+      "sellingPrice": 148,
+      "availableStock": 42,
+      "lowStockThreshold": 10,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 7,
+      "tags": [
+        "fresh-fruits",
+        "seasonal"
+      ],
+      "wikiQuery": "fresh green pear fruit",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "FRT-STR-01",
+      "name": "Strawberry",
+      "kannadaName": "ಸ್ಟ್ರಾಬೆರಿ",
+      "slug": "strawberry-frt-str-01",
+      "categorySlug": "fresh-fruits",
+      "description": "Fresh strawberry (ಸ್ಟ್ರಾಬೆರಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "pack",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "200 g pack",
+          "multiplier": 1
+        },
+        {
+          "label": "400 g pack",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 68,
+      "mrp": 130,
+      "sellingPrice": 104,
+      "availableStock": 30,
+      "lowStockThreshold": 8,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": true,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "shelfLifeDays": 3,
+      "tags": [
+        "fresh-fruits",
+        "organic",
+        "seasonal",
+        "featured"
+      ],
+      "wikiQuery": "fresh red strawberries",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "FRT-MSM-01",
+      "name": "Muskmelon",
+      "kannadaName": "ಖರ್ಬೂಜ",
+      "slug": "muskmelon-frt-msm-01",
+      "categorySlug": "fresh-fruits",
+      "description": "Fresh muskmelon (ಖರ್ಬೂಜ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "piece",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 piece",
+          "multiplier": 1
+        },
+        {
+          "label": "2 pieces",
+          "multiplier": 2
+        }
+      ],
+      "purchasePrice": 34,
+      "mrp": 68,
+      "sellingPrice": 54,
+      "availableStock": 46,
+      "lowStockThreshold": 10,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "shelfLifeDays": 6,
+      "tags": [
+        "fresh-fruits",
+        "seasonal"
+      ],
+      "wikiQuery": "fresh cantaloupe muskmelon",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "CMB-DLY-01",
+      "name": "Daily Vegetable Basket",
+      "kannadaName": "ದೈನಂದಿನ ತರಕಾರಿ ಬುಟ್ಟಿ",
+      "slug": "daily-vegetable-basket-cmb-dly-01",
+      "categorySlug": "vegetable-combos",
+      "description": "Fresh daily vegetable basket (ದೈನಂದಿನ ತರಕಾರಿ ಬುಟ್ಟಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "pack",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 combo box",
+          "multiplier": 1
+        }
+      ],
+      "purchasePrice": 118,
+      "mrp": 220,
+      "sellingPrice": 179,
+      "availableStock": 45,
+      "lowStockThreshold": 10,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "shelfLifeDays": 4,
+      "tags": [
+        "vegetable-combos",
+        "best-seller",
+        "featured"
+      ],
+      "wikiQuery": "vegetable basket assortment",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "CMB-FAM-01",
+      "name": "Family Vegetable Pack",
+      "kannadaName": "ಕುಟುಂಬ ತರಕಾರಿ ಪ್ಯಾಕ್",
+      "slug": "family-vegetable-pack-cmb-fam-01",
+      "categorySlug": "vegetable-combos",
+      "description": "Fresh family vegetable pack (ಕುಟುಂಬ ತರಕಾರಿ ಪ್ಯಾಕ್) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "pack",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 combo box",
+          "multiplier": 1
+        }
+      ],
+      "purchasePrice": 240,
+      "mrp": 440,
+      "sellingPrice": 349,
+      "availableStock": 32,
+      "lowStockThreshold": 8,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "shelfLifeDays": 5,
+      "tags": [
+        "vegetable-combos",
+        "best-seller",
+        "featured"
+      ],
+      "wikiQuery": "fresh vegetables crate",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "CMB-SMB-01",
+      "name": "Sambar Combo",
+      "kannadaName": "ಸಾಂಬಾರ್ ಕಾಂಬೋ",
+      "slug": "sambar-combo-cmb-smb-01",
+      "categorySlug": "vegetable-combos",
+      "description": "Fresh sambar combo (ಸಾಂಬಾರ್ ಕಾಂಬೋ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "pack",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 combo box",
+          "multiplier": 1
+        }
+      ],
+      "purchasePrice": 68,
+      "mrp": 130,
+      "sellingPrice": 99,
+      "availableStock": 60,
+      "lowStockThreshold": 12,
+      "originFarm": "Sunbeam Partner Farms",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "shelfLifeDays": 4,
+      "tags": [
+        "vegetable-combos",
+        "best-seller",
+        "featured"
+      ],
+      "wikiQuery": "indian cooking vegetables",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "CMB-SLD-01",
+      "name": "Salad Combo",
+      "kannadaName": "ಸಲಾಡ್ ಕಾಂಬೋ",
+      "slug": "salad-combo-cmb-sld-01",
+      "categorySlug": "vegetable-combos",
+      "description": "Fresh salad combo (ಸಲಾಡ್ ಕಾಂಬೋ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "pack",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 combo box",
+          "multiplier": 1
+        }
+      ],
+      "purchasePrice": 88,
+      "mrp": 165,
+      "sellingPrice": 129,
+      "availableStock": 38,
+      "lowStockThreshold": 10,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": false,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "shelfLifeDays": 3,
+      "tags": [
+        "vegetable-combos",
+        "organic",
+        "featured"
+      ],
+      "wikiQuery": "fresh salad vegetables bowl",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "CMB-WKL-01",
+      "name": "Weekly Vegetable Basket",
+      "kannadaName": "ವಾರದ ತರಕಾರಿ ಬುಟ್ಟಿ",
+      "slug": "weekly-vegetable-basket-cmb-wkl-01",
+      "categorySlug": "vegetable-combos",
+      "description": "Fresh weekly vegetable basket (ವಾರದ ತರಕಾರಿ ಬುಟ್ಟಿ) sourced directly from partner farms — hand-graded with zero middlemen.",
+      "unit": "pack",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "1 combo box",
+          "multiplier": 1
+        }
+      ],
+      "purchasePrice": 390,
+      "mrp": 699,
+      "sellingPrice": 549,
+      "availableStock": 22,
+      "lowStockThreshold": 6,
+      "originFarm": "Rathore Green Acres",
+      "isOrganic": true,
+      "isSeasonal": true,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "shelfLifeDays": 6,
+      "tags": [
+        "vegetable-combos",
+        "organic",
+        "seasonal",
+        "featured"
+      ],
+      "wikiQuery": "farmers market produce box",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": "",
+      "localImageUrl": ""
+    },
+    {
+      "sku": "RTC-MIX-01",
+      "name": "Cut Mixed Vegetable Curry Pack",
+      "kannadaName": "ಕತ್ತರಿಸಿದ ಮಿಶ್ರ ತರಕಾರಿ ಪ್ಯಾಕ್",
+      "slug": "rtc-mix-01",
+      "categorySlug": "ready-to-cook",
+      "subcategory": "Prepared Vegetables",
+      "description": "Washed, Peeled, Chopped — 400 g pack. Store chilled at 2–5°C. Rinse briefly before cooking.",
+      "unit": "pack",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "400 g",
+          "multiplier": 1
+        }
+      ],
+      "purchasePrice": 42,
+      "mrp": 79,
+      "sellingPrice": 64,
+      "availableStock": 24,
+      "lowStockThreshold": 8,
+      "originFarm": "FarmFresh Prep Kitchen (Cold Chain)",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isReadyToCook": true,
+      "prepFlags": [
+        "Washed",
+        "Peeled",
+        "Chopped"
+      ],
+      "packageWeight": "400 g",
+      "storageInstructions": "Store chilled at 2–5°C. Rinse briefly before cooking.",
+      "prepDate": "2026-12-21",
+      "useByDate": "2026-12-23",
+      "isFeatured": true,
+      "isBestSeller": true,
+      "shelfLifeDays": 2,
+      "tags": [
+        "ready-to-cook",
+        "prepared"
+      ],
+      "wikiQuery": "Cut Mixed Vegetable Curry Pack",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": ""
+    },
+    {
+      "sku": "RTC-SMB-01",
+      "name": "Sambar Vegetable Mix (Cut)",
+      "kannadaName": "ಸಾಂಬಾರ್ ತರಕಾರಿ ಮಿಕ್ಸ್",
+      "slug": "rtc-smb-01",
+      "categorySlug": "ready-to-cook",
+      "subcategory": "Prepared Vegetables",
+      "description": "Washed, Chopped — 500 g pack. Keep refrigerated. Add directly to simmering sambar.",
+      "unit": "pack",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "500 g",
+          "multiplier": 1
+        }
+      ],
+      "purchasePrice": 46,
+      "mrp": 89,
+      "sellingPrice": 72,
+      "availableStock": 28,
+      "lowStockThreshold": 8,
+      "originFarm": "FarmFresh Prep Kitchen (Cold Chain)",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isReadyToCook": true,
+      "prepFlags": [
+        "Washed",
+        "Chopped"
+      ],
+      "packageWeight": "500 g",
+      "storageInstructions": "Keep refrigerated. Add directly to simmering sambar.",
+      "prepDate": "2026-12-21",
+      "useByDate": "2026-12-23",
+      "isFeatured": true,
+      "isBestSeller": true,
+      "shelfLifeDays": 2,
+      "tags": [
+        "ready-to-cook",
+        "prepared"
+      ],
+      "wikiQuery": "Sambar Vegetable Mix (Cut)",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": ""
+    },
+    {
+      "sku": "RTC-BNS-01",
+      "name": "Chopped French Beans",
+      "kannadaName": "ಕತ್ತರಿಸಿದ ಫ್ರೆಂಚ್ ಬೀನ್ಸ್",
+      "slug": "rtc-bns-01",
+      "categorySlug": "ready-to-cook",
+      "subcategory": "Prepared Vegetables",
+      "description": "Washed, Trimmed, Chopped — 250 g pack. Keep sealed & refrigerated at 2–5°C.",
+      "unit": "pack",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 1
+        }
+      ],
+      "purchasePrice": 24,
+      "mrp": 48,
+      "sellingPrice": 38,
+      "availableStock": 20,
+      "lowStockThreshold": 8,
+      "originFarm": "FarmFresh Prep Kitchen (Cold Chain)",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isReadyToCook": true,
+      "prepFlags": [
+        "Washed",
+        "Trimmed",
+        "Chopped"
+      ],
+      "packageWeight": "250 g",
+      "storageInstructions": "Keep sealed & refrigerated at 2–5°C.",
+      "prepDate": "2026-12-21",
+      "useByDate": "2026-12-23",
+      "isFeatured": true,
+      "isBestSeller": false,
+      "shelfLifeDays": 2,
+      "tags": [
+        "ready-to-cook",
+        "prepared"
+      ],
+      "wikiQuery": "Chopped French Beans",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": ""
+    },
+    {
+      "sku": "RTC-CAR-01",
+      "name": "Diced Carrots",
+      "kannadaName": "ಕತ್ತರಿಸಿದ ಕ್ಯಾರೆಟ್",
+      "slug": "rtc-car-01",
+      "categorySlug": "ready-to-cook",
+      "subcategory": "Prepared Vegetables",
+      "description": "Washed, Peeled, Diced — 250 g pack. Refrigerate immediately after opening.",
+      "unit": "pack",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 1
+        }
+      ],
+      "purchasePrice": 18,
+      "mrp": 36,
+      "sellingPrice": 29,
+      "availableStock": 25,
+      "lowStockThreshold": 8,
+      "originFarm": "FarmFresh Prep Kitchen (Cold Chain)",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isReadyToCook": true,
+      "prepFlags": [
+        "Washed",
+        "Peeled",
+        "Diced"
+      ],
+      "packageWeight": "250 g",
+      "storageInstructions": "Refrigerate immediately after opening.",
+      "prepDate": "2026-12-21",
+      "useByDate": "2026-12-23",
+      "isFeatured": true,
+      "isBestSeller": false,
+      "shelfLifeDays": 2,
+      "tags": [
+        "ready-to-cook",
+        "prepared"
+      ],
+      "wikiQuery": "Diced Carrots",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": ""
+    },
+    {
+      "sku": "RTC-GAR-01",
+      "name": "Peeled Garlic Cloves",
+      "kannadaName": "ಸಿಪ್ಪೆ ತೆಗೆದ ಬೆಳ್ಳುಳ್ಳಿ",
+      "slug": "rtc-gar-01",
+      "categorySlug": "ready-to-cook",
+      "subcategory": "Prepared Vegetables",
+      "description": "Peeled, Cleaned — 200 g pack. Keep in dry airtight container refrigerated.",
+      "unit": "pack",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "200 g",
+          "multiplier": 1
+        }
+      ],
+      "purchasePrice": 48,
+      "mrp": 88,
+      "sellingPrice": 72,
+      "availableStock": 30,
+      "lowStockThreshold": 8,
+      "originFarm": "FarmFresh Prep Kitchen (Cold Chain)",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isReadyToCook": true,
+      "prepFlags": [
+        "Peeled",
+        "Cleaned"
+      ],
+      "packageWeight": "200 g",
+      "storageInstructions": "Keep in dry airtight container refrigerated.",
+      "prepDate": "2026-12-21",
+      "useByDate": "2026-12-25",
+      "isFeatured": true,
+      "isBestSeller": true,
+      "shelfLifeDays": 4,
+      "tags": [
+        "ready-to-cook",
+        "prepared"
+      ],
+      "wikiQuery": "Peeled Garlic Cloves",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": ""
+    },
+    {
+      "sku": "RTC-STF-01",
+      "name": "Stir-Fry Vegetable Mix",
+      "kannadaName": "ಸ್ಟಿರ್-ಫ್ರೈ ತರಕಾರಿ ಮಿಕ್ಸ್",
+      "slug": "rtc-stf-01",
+      "categorySlug": "ready-to-cook",
+      "subcategory": "Prepared Vegetables",
+      "description": "Washed, Sliced — 350 g pack. Best tossed on high heat within 48 hrs.",
+      "unit": "pack",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "350 g",
+          "multiplier": 1
+        }
+      ],
+      "purchasePrice": 44,
+      "mrp": 85,
+      "sellingPrice": 68,
+      "availableStock": 18,
+      "lowStockThreshold": 8,
+      "originFarm": "FarmFresh Prep Kitchen (Cold Chain)",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isReadyToCook": true,
+      "prepFlags": [
+        "Washed",
+        "Sliced"
+      ],
+      "packageWeight": "350 g",
+      "storageInstructions": "Best tossed on high heat within 48 hrs.",
+      "prepDate": "2026-12-21",
+      "useByDate": "2026-12-23",
+      "isFeatured": true,
+      "isBestSeller": false,
+      "shelfLifeDays": 2,
+      "tags": [
+        "ready-to-cook",
+        "prepared"
+      ],
+      "wikiQuery": "Stir-Fry Vegetable Mix",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": ""
+    },
+    {
+      "sku": "RTC-SLD-01",
+      "name": "Fresh Salad Prep Pack",
+      "kannadaName": "ಸಲಾಡ್ ತಯಾರಿ ಪ್ಯಾಕ್",
+      "slug": "rtc-sld-01",
+      "categorySlug": "ready-to-cook",
+      "subcategory": "Prepared Vegetables",
+      "description": "Washed, Sliced — 300 g pack. Keep chilled. Best consumed same/next day.",
+      "unit": "pack",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "300 g",
+          "multiplier": 1
+        }
+      ],
+      "purchasePrice": 38,
+      "mrp": 75,
+      "sellingPrice": 59,
+      "availableStock": 22,
+      "lowStockThreshold": 8,
+      "originFarm": "FarmFresh Prep Kitchen (Cold Chain)",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isReadyToCook": true,
+      "prepFlags": [
+        "Washed",
+        "Sliced"
+      ],
+      "packageWeight": "300 g",
+      "storageInstructions": "Keep chilled. Best consumed same/next day.",
+      "prepDate": "2026-12-21",
+      "useByDate": "2026-12-22",
+      "isFeatured": true,
+      "isBestSeller": false,
+      "shelfLifeDays": 1,
+      "tags": [
+        "ready-to-cook",
+        "prepared"
+      ],
+      "wikiQuery": "Fresh Salad Prep Pack",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": ""
+    },
+    {
+      "sku": "RTC-OKR-01",
+      "name": "Chopped Lady's Finger (Bhindi)",
+      "kannadaName": "ಕತ್ತರಿಸಿದ ಬೆಂಡೆಕಾಯಿ",
+      "slug": "rtc-okr-01",
+      "categorySlug": "ready-to-cook",
+      "subcategory": "Prepared Vegetables",
+      "description": "Washed, Dry-cut — 250 g pack. Keep dry & chilled before sautéing.",
+      "unit": "pack",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 1
+        }
+      ],
+      "purchasePrice": 26,
+      "mrp": 50,
+      "sellingPrice": 39,
+      "availableStock": 16,
+      "lowStockThreshold": 8,
+      "originFarm": "FarmFresh Prep Kitchen (Cold Chain)",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isReadyToCook": true,
+      "prepFlags": [
+        "Washed",
+        "Dry-cut"
+      ],
+      "packageWeight": "250 g",
+      "storageInstructions": "Keep dry & chilled before sautéing.",
+      "prepDate": "2026-12-21",
+      "useByDate": "2026-12-22",
+      "isFeatured": true,
+      "isBestSeller": false,
+      "shelfLifeDays": 1,
+      "tags": [
+        "ready-to-cook",
+        "prepared"
+      ],
+      "wikiQuery": "Chopped Lady's Finger (Bhindi)",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": ""
+    },
+    {
+      "sku": "RTC-ONN-01",
+      "name": "Peeled Small Onions (Shallots)",
+      "kannadaName": "ಸಿಪ್ಪೆ ತೆಗೆದ ಸಣ್ಣ ಈರುಳ್ಳಿ",
+      "slug": "rtc-onn-01",
+      "categorySlug": "ready-to-cook",
+      "subcategory": "Prepared Vegetables",
+      "description": "Peeled, Cleaned — 250 g pack. Store cool & dry in perforated pack.",
+      "unit": "pack",
+      "unitStep": 1,
+      "variants": [
+        {
+          "label": "250 g",
+          "multiplier": 1
+        }
+      ],
+      "purchasePrice": 30,
+      "mrp": 58,
+      "sellingPrice": 46,
+      "availableStock": 26,
+      "lowStockThreshold": 8,
+      "originFarm": "FarmFresh Prep Kitchen (Cold Chain)",
+      "isOrganic": false,
+      "isSeasonal": false,
+      "isReadyToCook": true,
+      "prepFlags": [
+        "Peeled",
+        "Cleaned"
+      ],
+      "packageWeight": "250 g",
+      "storageInstructions": "Store cool & dry in perforated pack.",
+      "prepDate": "2026-12-21",
+      "useByDate": "2026-12-25",
+      "isFeatured": true,
+      "isBestSeller": false,
+      "shelfLifeDays": 4,
+      "tags": [
+        "ready-to-cook",
+        "prepared"
+      ],
+      "wikiQuery": "Peeled Small Onions (Shallots)",
+      "imageUrl": "",
+      "imageStatus": "needs_review",
+      "imageAttribution": ""
+    }
+  ]
+}
