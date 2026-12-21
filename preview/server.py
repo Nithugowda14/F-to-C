@@ -26,9 +26,11 @@ from typing import Any
 
 BASE_DIR = Path(__file__).resolve().parent
 PUBLIC_DIR = BASE_DIR / "public"
-DB_PATH = BASE_DIR / "farmfresh_preview.db"
+DB_PATH = Path(os.environ.get("DB_PATH", str(BASE_DIR / "farmfresh_preview.db")))
 SEED_JSON = BASE_DIR.parent / "backend" / "src" / "data" / "catalog-seed.json"
+HOST = os.environ.get("HOST", "0.0.0.0")
 PORT = int(os.environ.get("PORT", "8080"))
+WEBHOOK_SECRET = os.environ.get("PAYPAL_WEBHOOK_SECRET") or secrets.token_hex(24)
 
 DB_LOCK = threading.Lock()
 
@@ -95,6 +97,7 @@ def rows_to_dicts(rows: list[sqlite3.Row]) -> list[dict[str, Any]]:
 
 
 def init_db() -> None:
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     with DB_LOCK:
         conn = get_conn()
         conn.executescript(
@@ -401,11 +404,14 @@ def init_db() -> None:
         seed_data = json.loads(SEED_JSON.read_text(encoding="utf-8"))
         now = utc_now()
 
-        # Provision requested Super Admin account (hashed with PBKDF2, zero duplicates, never in frontend)
-        admin_username = os.environ.get("SEED_ADMIN_EMAIL", "nithyasubupranav@14").strip().lower()
-        admin_password = os.environ.get("SEED_ADMIN_PASSWORD", "140927")
+        # Provision Super Admin account from environment variables (never hardcoded in source)
+        admin_username = os.environ.get("SEED_ADMIN_EMAIL", "admin@farmfresh.local").strip().lower()
+        admin_password = os.environ.get("SEED_ADMIN_PASSWORD", "").strip()
         existing_admin = conn.execute("SELECT id FROM users WHERE LOWER(email)=?", (admin_username,)).fetchone()
         if not existing_admin:
+            if not admin_password:
+                admin_password = secrets.token_urlsafe(12)
+                print(f"[INIT] Created Super Admin '{admin_username}' with generated password (set SEED_ADMIN_PASSWORD to override).")
             conn.execute(
                 "INSERT INTO users VALUES (?,?,?,?,?,?,?,?,?,?)",
                 ("u-superadmin", "Super Admin", admin_username, "+916376500280", hash_password(admin_password), "super_admin", 1, "online", None, now),
@@ -1482,9 +1488,8 @@ class Handler(BaseHTTPRequestHandler):
 
         # PayPal Sandbox Checkout API (create / capture / cancel / webhook / refund)
         if route == "/payments/paypal/webhook" and method == "POST":
-            secret = os.environ.get("PAYPAL_WEBHOOK_SECRET", "farmfresh-local-pp-webhook-secret")
             sig = self.headers.get("X-PayPal-Sandbox-Hmac", "")
-            expected = hmac.new(secret.encode(), json.dumps(body, sort_keys=True).encode(), hashlib.sha256).hexdigest()
+            expected = hmac.new(WEBHOOK_SECRET.encode(), json.dumps(body, sort_keys=True).encode(), hashlib.sha256).hexdigest()
             if not sig or not hmac.compare_digest(expected, sig):
                 raise PermissionError("Invalid PayPal webhook signature")
             etype = body.get("event_type", "UNKNOWN")
@@ -1837,8 +1842,8 @@ class Handler(BaseHTTPRequestHandler):
 
 def main() -> None:
     init_db()
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
-    print(f"FarmFresh Direct v2 running at http://localhost:{PORT}")
+    server = ThreadingHTTPServer((HOST, PORT), Handler)
+    print(f"FarmFresh Direct v2 running at http://{HOST}:{PORT} (health: /health)")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
