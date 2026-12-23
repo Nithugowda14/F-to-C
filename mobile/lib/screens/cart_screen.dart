@@ -78,15 +78,15 @@ class _CartScreenState extends State<CartScreen> {
     final p = shop.pricing;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Cart & Checkout')),
+      appBar: AppBar(title: const Text('Cart & Checkout', style: TextStyle(fontWeight: FontWeight.w800))),
       body: shop.cartItems.isEmpty
-          ? const Center(child: Text('Your farm basket is empty. Add fresh vegetables!'))
+          ? const Center(child: Text('Your farm basket is empty. Add fresh produce!'))
           : ListView(
               padding: const EdgeInsets.all(14),
               children: [
                 ...shop.cartItems.map(
                   (line) => Card(
-                    color: Colors.white,
+                    margin: const EdgeInsets.only(bottom: 10),
                     child: ListTile(
                       title: Text(line.name, style: const TextStyle(fontWeight: FontWeight.w600)),
                       subtitle: Text('₹${line.unitPrice.toStringAsFixed(0)} / ${line.unit}'),
@@ -169,7 +169,6 @@ class _CartScreenState extends State<CartScreen> {
                   ],
                 ),
                 Card(
-                  color: Colors.white,
                   child: Padding(
                     padding: const EdgeInsets.all(14),
                     child: Column(

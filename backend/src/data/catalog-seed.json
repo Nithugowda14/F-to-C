@@ -183,9 +183,9 @@
         "featured"
       ],
       "wikiQuery": "ripe red tomatoes",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Red_tomatoes.jpg/960px-Red_tomatoes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikimedia Commons: File:Red tomatoes.jpg",
       "localImageUrl": ""
     },
     {
@@ -228,9 +228,9 @@
         "featured"
       ],
       "wikiQuery": "red onions bulb",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Mixed_onions.jpg/960px-Mixed_onions.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Onion' (CC/PD via Wikimedia Commons)",
       "localImageUrl": ""
     },
     {
@@ -273,9 +273,9 @@
         "featured"
       ],
       "wikiQuery": "fresh potatoes",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Patates.jpg/960px-Patates.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Potato' (CC/PD via Wikimedia Commons)",
       "localImageUrl": ""
     },
     {
@@ -319,9 +319,9 @@
         "featured"
       ],
       "wikiQuery": "fresh orange carrots",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Carrots.JPG/960px-Carrots.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikimedia Commons: File:Carrots.JPG",
       "localImageUrl": ""
     },
     {
@@ -363,9 +363,9 @@
         "organic"
       ],
       "wikiQuery": "fresh beetroot vegetable",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Detroitdarkredbeets.png/960px-Detroitdarkredbeets.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Beetroot' (CC/PD via Wikimedia Commons)",
       "localImageUrl": ""
     },
     {
@@ -407,9 +407,9 @@
         "seasonal"
       ],
       "wikiQuery": "white radish daikon",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Radish_3371103037_4ab07db0bf_o.jpg/960px-Radish_3371103037_4ab07db0bf_o.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Radish'",
       "localImageUrl": ""
     },
     {
@@ -451,9 +451,9 @@
         "best-seller"
       ],
       "wikiQuery": "eggplant brinjal purple",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Solanum_melongena_24_08_2012_%281%29.JPG/960px-Solanum_melongena_24_08_2012_%281%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Eggplant' (CC/PD via Wikimedia Commons)",
       "localImageUrl": ""
     },
     {
@@ -496,9 +496,9 @@
         "featured"
       ],
       "wikiQuery": "fresh okra vegetable",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Hong_Kong_Okra_Aug_25_2012.JPG/960px-Hong_Kong_Okra_Aug_25_2012.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Okra' (CC/PD via Wikimedia Commons)",
       "localImageUrl": ""
     },
     {
@@ -584,9 +584,9 @@
         "featured"
       ],
       "wikiQuery": "green bell pepper capsicum",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Green_capsicum.jpg/960px-Green_capsicum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikimedia Commons: File:Green capsicum.jpg",
       "localImageUrl": ""
     },
     {
@@ -630,9 +630,9 @@
         "featured"
       ],
       "wikiQuery": "fresh green cucumber",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/ARS_cucumber.jpg/960px-ARS_cucumber.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Cucumber' (CC/PD via Wikimedia Commons)",
       "localImageUrl": ""
     },
     {
@@ -669,9 +669,9 @@
         "daily-vegetables"
       ],
       "wikiQuery": "green raw plantain banana",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Mega_racimos_de_guineos.jpg/960px-Mega_racimos_de_guineos.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Cooking banana'",
       "localImageUrl": ""
     },
     {
@@ -792,9 +792,9 @@
         "seasonal"
       ],
       "wikiQuery": "orange pumpkin squash",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/FrenchMarketPumpkinsB.jpg/960px-FrenchMarketPumpkinsB.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Pumpkin'",
       "localImageUrl": ""
     },
     {
@@ -874,9 +874,9 @@
         "organic"
       ],
       "wikiQuery": "amaranth leafy vegetable",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Amaranthus_tricolor0.jpg/960px-Amaranthus_tricolor0.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Amaranth'",
       "localImageUrl": ""
     },
     {
@@ -916,9 +916,9 @@
         "best-seller"
       ],
       "wikiQuery": "fenugreek leaves methi",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Methi_leaves.jpg/960px-Methi_leaves.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikimedia Commons: File:Methi leaves.jpg",
       "localImageUrl": ""
     },
     {
@@ -999,9 +999,9 @@
         "best-seller"
       ],
       "wikiQuery": "fresh mint leaves bunch",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Mint_leaves.jpg/960px-Mint_leaves.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikimedia Commons: File:Mint leaves.jpg",
       "localImageUrl": ""
     },
     {
@@ -1040,9 +1040,9 @@
         "best-seller"
       ],
       "wikiQuery": "fresh curry leaves",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Curry_Trees.jpg/960px-Curry_Trees.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Curry tree'",
       "localImageUrl": ""
     },
     {
@@ -1121,9 +1121,9 @@
         "seasonal"
       ],
       "wikiQuery": "roselle sorrel leaves",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Roselle%2C_Hibiscus_sabdariffa%2C_2014_01.JPG/960px-Roselle%2C_Hibiscus_sabdariffa%2C_2014_01.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Roselle (plant)'",
       "localImageUrl": ""
     },
     {
@@ -1161,9 +1161,9 @@
         "organic"
       ],
       "wikiQuery": "fresh green lettuce head",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": ""
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Iceberg_lettuce_in_SB.jpg/960px-Iceberg_lettuce_in_SB.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Lettuce'"
     },
     {
       "sku": "LFY-KAL-01",
@@ -1201,9 +1201,9 @@
         "seasonal"
       ],
       "wikiQuery": "fresh kale leaves",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Boerenkool.jpg/960px-Boerenkool.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Kale'",
       "localImageUrl": ""
     },
     {
@@ -1280,9 +1280,9 @@
         "leafy-vegetables"
       ],
       "wikiQuery": "fresh spring onion scallions",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/CSA-Red-Spring-Onions.jpg/960px-CSA-Red-Spring-Onions.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Scallion'",
       "localImageUrl": ""
     },
     {
@@ -1363,9 +1363,9 @@
         "gourds"
       ],
       "wikiQuery": "ridge gourd luffa",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Luffa_acutangula_Chinese_okra.jpg/960px-Luffa_acutangula_Chinese_okra.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Luffa acutangula'",
       "localImageUrl": ""
     },
     {
@@ -1450,9 +1450,9 @@
         "seasonal"
       ],
       "wikiQuery": "snake gourd trichosanthes",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Trichosanthes_cucumerina_var._anguina_compose.jpg/960px-Trichosanthes_cucumerina_var._anguina_compose.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Snake gourd'",
       "localImageUrl": ""
     },
     {
@@ -1493,9 +1493,9 @@
         "gourds"
       ],
       "wikiQuery": "ash gourd winter melon",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Benincasa_hispida_compose.jpg/960px-Benincasa_hispida_compose.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Winter melon'",
       "localImageUrl": ""
     },
     {
@@ -1581,9 +1581,9 @@
         "seasonal"
       ],
       "wikiQuery": "pointed gourd parwal",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Pointed_gourd.jpg/960px-Pointed_gourd.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Trichosanthes dioica'",
       "localImageUrl": ""
     },
     {
@@ -1711,9 +1711,9 @@
         "gourds"
       ],
       "wikiQuery": "chayote squash vegetable",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Chayote_BNC.jpg/960px-Chayote_BNC.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Chayote'",
       "localImageUrl": ""
     },
     {
@@ -1976,9 +1976,9 @@
         "featured"
       ],
       "wikiQuery": "fresh green peas pods",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Doperwt_rijserwt_peulen_Pisum_sativum.jpg/960px-Doperwt_rijserwt_peulen_Pisum_sativum.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Pea'",
       "localImageUrl": ""
     },
     {
@@ -2192,9 +2192,9 @@
         "seasonal"
       ],
       "wikiQuery": "fresh sweet potato",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Ipomoea_batatas_006.JPG/960px-Ipomoea_batatas_006.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Sweet potato'",
       "localImageUrl": ""
     },
     {
@@ -2235,9 +2235,9 @@
         "root-vegetables"
       ],
       "wikiQuery": "yam tuber vegetable",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Yam_at_monday_market_kaduna_state_01.jpg/960px-Yam_at_monday_market_kaduna_state_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Yam (vegetable)'",
       "localImageUrl": ""
     },
     {
@@ -2408,9 +2408,9 @@
         "seasonal"
       ],
       "wikiQuery": "fresh turnip vegetable",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Turnip_2622027.jpg/960px-Turnip_2622027.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Turnip'",
       "localImageUrl": ""
     },
     {
@@ -2454,9 +2454,9 @@
         "featured"
       ],
       "wikiQuery": "fresh ginger root",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Ginger_root.jpg/960px-Ginger_root.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikimedia Commons: File:Ginger root.jpg",
       "localImageUrl": ""
     },
     {
@@ -2498,9 +2498,9 @@
         "best-seller"
       ],
       "wikiQuery": "fresh garlic bulbs",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Garlic_bulbs_and_cloves.jpg/960px-Garlic_bulbs_and_cloves.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikimedia Commons: File:Garlic bulbs and cloves.jpg",
       "localImageUrl": ""
     },
     {
@@ -2543,9 +2543,9 @@
         "seasonal"
       ],
       "wikiQuery": "fresh turmeric root",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Curcuma_longa_roots.jpg/960px-Curcuma_longa_roots.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikimedia Commons: File:Curcuma longa roots.jpg",
       "localImageUrl": ""
     },
     {
@@ -2628,9 +2628,9 @@
         "featured"
       ],
       "wikiQuery": "fresh green cabbage",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Cabbage_and_cross_section_on_white.jpg/960px-Cabbage_and_cross_section_on_white.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Cabbage' (CC/PD via Wikimedia Commons)",
       "localImageUrl": ""
     },
     {
@@ -2668,9 +2668,9 @@
         "organic"
       ],
       "wikiQuery": "fresh red cabbage",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Brassica_oleracea_var_capitata_Rubyball.jpg/960px-Brassica_oleracea_var_capitata_Rubyball.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Red cabbage'",
       "localImageUrl": ""
     },
     {
@@ -2710,9 +2710,9 @@
         "featured"
       ],
       "wikiQuery": "fresh cauliflower head",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Chou-fleur_02.jpg/960px-Chou-fleur_02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Cauliflower' (CC/PD via Wikimedia Commons)",
       "localImageUrl": ""
     },
     {
@@ -2792,9 +2792,9 @@
         "seasonal"
       ],
       "wikiQuery": "brussels sprouts fresh",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Brussels_sprout_closeup.jpg/960px-Brussels_sprout_closeup.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Brussels sprout'",
       "localImageUrl": ""
     },
     {
@@ -2836,9 +2836,9 @@
         "seasonal"
       ],
       "wikiQuery": "kohlrabi knol khol",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Brassica_oleracea_var._gongylodes_%28kohlrabi%29.jpg/960px-Brassica_oleracea_var._gongylodes_%28kohlrabi%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Kohlrabi'",
       "localImageUrl": ""
     },
     {
@@ -2880,9 +2880,9 @@
         "organic"
       ],
       "wikiQuery": "fresh green zucchini",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/CSA-Striped-Zucchini.jpg/960px-CSA-Striped-Zucchini.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Zucchini'",
       "localImageUrl": ""
     },
     {
@@ -2960,9 +2960,9 @@
         "organic"
       ],
       "wikiQuery": "fresh celery stalks",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Celery_1.jpg/960px-Celery_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Celery'",
       "localImageUrl": ""
     },
     {
@@ -3000,9 +3000,9 @@
         "organic"
       ],
       "wikiQuery": "fresh bok choy",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Bok_Choy_%2849553125456%29.jpg/960px-Bok_Choy_%2849553125456%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Bok choy'",
       "localImageUrl": ""
     },
     {
@@ -3079,9 +3079,9 @@
         "exotic-vegetables"
       ],
       "wikiQuery": "fresh leek vegetable",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Leek_on_white_background_-_0947.jpg/960px-Leek_on_white_background_-_0947.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Leek'",
       "localImageUrl": ""
     },
     {
@@ -3119,9 +3119,9 @@
         "seasonal"
       ],
       "wikiQuery": "fresh globe artichoke",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Artichoke_J1.jpg/960px-Artichoke_J1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Artichoke'",
       "localImageUrl": ""
     },
     {
@@ -3247,9 +3247,9 @@
         "featured"
       ],
       "wikiQuery": "fresh cherry tomatoes",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Tomates_cerises_Luc_Viatour.jpg/960px-Tomates_cerises_Luc_Viatour.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Cherry tomato'",
       "localImageUrl": ""
     },
     {
@@ -3328,9 +3328,9 @@
         "organic"
       ],
       "wikiQuery": "fresh oyster mushrooms",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Pleurotus_ostreatus_JPG7.jpg/960px-Pleurotus_ostreatus_JPG7.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Pleurotus ostreatus'",
       "localImageUrl": ""
     },
     {
@@ -3368,9 +3368,9 @@
         "organic"
       ],
       "wikiQuery": "fresh shiitake mushrooms",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Shiitakegrowing.jpg/960px-Shiitakegrowing.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Shiitake'",
       "localImageUrl": ""
     },
     {
@@ -3453,9 +3453,9 @@
         "featured"
       ],
       "wikiQuery": "fresh red apples",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Pink_lady_and_cross_section.jpg/960px-Pink_lady_and_cross_section.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Apple' (CC/PD via Wikimedia Commons)",
       "localImageUrl": ""
     },
     {
@@ -3494,9 +3494,9 @@
         "featured"
       ],
       "wikiQuery": "ripe yellow bananas",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Bananavarieties.jpg/960px-Bananavarieties.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Banana' (CC/PD via Wikimedia Commons)",
       "localImageUrl": ""
     },
     {
@@ -3541,9 +3541,9 @@
         "featured"
       ],
       "wikiQuery": "fresh ripe mango fruit",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Mangos_-_single_and_halved.jpg/960px-Mangos_-_single_and_halved.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Mango' (CC/PD via Wikimedia Commons)",
       "localImageUrl": ""
     },
     {
@@ -3586,9 +3586,9 @@
         "featured"
       ],
       "wikiQuery": "fresh oranges fruit",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Oranges_-_whole-halved-segment.jpg/960px-Oranges_-_whole-halved-segment.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Orange (fruit)' (CC/PD via Wikimedia Commons)",
       "localImageUrl": ""
     },
     {
@@ -3631,9 +3631,9 @@
         "best-seller"
       ],
       "wikiQuery": "fresh green grapes",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Grapes%2C_Rostov-on-Don%2C_Russia.jpg/960px-Grapes%2C_Rostov-on-Don%2C_Russia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Grape' (CC/PD via Wikimedia Commons)",
       "localImageUrl": ""
     },
     {
@@ -3716,9 +3716,9 @@
         "featured"
       ],
       "wikiQuery": "fresh red pomegranate",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Pomegranate_Juice_%282019%29.jpg/960px-Pomegranate_Juice_%282019%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Pomegranate' (CC/PD via Wikimedia Commons)",
       "localImageUrl": ""
     },
     {
@@ -3757,9 +3757,9 @@
         "featured"
       ],
       "wikiQuery": "fresh watermelon fruit",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg/960px-Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Watermelon' (CC/PD via Wikimedia Commons)",
       "localImageUrl": ""
     },
     {
@@ -3802,9 +3802,9 @@
         "seasonal"
       ],
       "wikiQuery": "fresh guava fruit",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Guava_pink_fruit.jpg/960px-Guava_pink_fruit.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Guava'",
       "localImageUrl": ""
     },
     {
@@ -3841,9 +3841,9 @@
         "fresh-fruits"
       ],
       "wikiQuery": "fresh ripe pineapple",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/%E0%B4%95%E0%B5%88%E0%B4%A4%E0%B4%9A%E0%B5%8D%E0%B4%9A%E0%B4%95%E0%B5%8D%E0%B4%95.jpg/960px-%E0%B4%95%E0%B5%88%E0%B4%A4%E0%B4%9A%E0%B5%8D%E0%B4%9A%E0%B4%95%E0%B5%8D%E0%B4%95.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Pineapple'",
       "localImageUrl": ""
     },
     {
@@ -3929,9 +3929,9 @@
         "seasonal"
       ],
       "wikiQuery": "fresh green pear fruit",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Pears.jpg/960px-Pears.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Pear'",
       "localImageUrl": ""
     },
     {
@@ -3971,9 +3971,9 @@
         "featured"
       ],
       "wikiQuery": "fresh red strawberries",
-      "imageUrl": "",
-      "imageStatus": "needs_review",
-      "imageAttribution": "",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg/960px-Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageStatus": "verified",
+      "imageAttribution": "Wikipedia 'Strawberry' (CC/PD via Wikimedia Commons)",
       "localImageUrl": ""
     },
     {

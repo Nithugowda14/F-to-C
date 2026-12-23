@@ -138,6 +138,8 @@ export default function RiderPage() {
     <AdminShell
       title="Rider Delivery Run Sheet"
       subtitle="Call customers directly, verify ordered items &amp; complete drop-offs"
+      requiredRole="rider"
+      loginPath="/rider/login"
       actions={
         <div className="flex items-center gap-2">
           <select

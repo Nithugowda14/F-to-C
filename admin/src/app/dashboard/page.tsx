@@ -164,7 +164,7 @@ export default function DashboardPage() {
       ) : (
         <div className="space-y-6">
           {/* YOUR NEXT BUSINESS DECISION */}
-          <section className="rounded-2xl border border-brand-600/20 bg-slate-900 p-6 text-white shadow-sm">
+          <section className="glass-hero p-6">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400">
                 <Sparkles className="h-4 w-4" /> Your Next Business Decision
@@ -184,7 +184,7 @@ export default function DashboardPage() {
 
           {/* Financial KPIs */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <div className="card p-5">
+            <div className="card p-5 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
               <div className="flex items-center justify-between text-slate-500">
                 <span className="text-xs font-semibold uppercase">Net Revenue</span>
                 <DollarSign className="h-4 w-4 text-brand-600" />
@@ -196,7 +196,7 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <div className="card p-5">
+            <div className="card p-5 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
               <div className="flex items-center justify-between text-slate-500">
                 <span className="text-xs font-semibold uppercase">Gross Profit / Margin</span>
                 <Activity className="h-4 w-4 text-emerald-600" />
@@ -208,7 +208,7 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <div className="card p-5">
+            <div className="card p-5 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
               <div className="flex items-center justify-between text-slate-500">
                 <span className="text-xs font-semibold uppercase">Active Orders / AOV</span>
                 <ShoppingBag className="h-4 w-4 text-blue-600" />
@@ -220,7 +220,7 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <div className="card p-5">
+            <div className="card p-5 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
               <div className="flex items-center justify-between text-slate-500">
                 <span className="text-xs font-semibold uppercase">Customers &amp; Retention</span>
                 <Users className="h-4 w-4 text-indigo-600" />

@@ -395,7 +395,58 @@ authRouter.post(
   }),
 );
 
-// POST /api/v1/auth/admin/login (supports username or email; also used by riders)
+// POST /api/v1/auth/rider/login (delivery riders only)
+authRouter.post(
+  '/rider/login',
+  adminAuthLimiter,
+  validate({
+    body: z.object({
+      email: z.string().email().trim().toLowerCase(),
+      password: z.string().min(6).max(128),
+    }),
+  }),
+  asyncHandler(async (req, res) => {
+    const { email, password } = req.body as { email: string; password: string };
+    const user = await User.findOne({ email, role: 'rider', isDeleted: false }).select('+passwordHash');
+    if (!user || !user.passwordHash) {
+      throw Errors.unauthorized('Invalid rider email or password', 'INVALID_CREDENTIALS');
+    }
+    if (!user.isActive) {
+      throw Errors.forbidden('Rider account is deactivated', 'ACCOUNT_SUSPENDED');
+    }
+    const ok = await bcrypt.compare(password, user.passwordHash);
+    if (!ok) {
+      throw Errors.unauthorized('Invalid rider email or password', 'INVALID_CREDENTIALS');
+    }
+    user.lastLoginAt = new Date();
+    await user.save();
+    const tokens = await createSessionTokens(user, { ip: req.ip, userAgent: req.header('user-agent') });
+    await recordAudit({
+      req,
+      actorId: String(user._id),
+      actorRole: 'rider',
+      action: 'auth.rider_login',
+      resource: 'user',
+      resourceId: String(user._id),
+    });
+    res.json({
+      success: true,
+      data: {
+        ...tokens,
+        user: {
+          id: user._id,
+          name: user.name,
+          email: user.email,
+          phone: user.phone,
+          role: user.role,
+          riderMeta: user.riderMeta,
+        },
+      },
+    });
+  }),
+);
+
+// POST /api/v1/auth/admin/login (staff/admin only)
 authRouter.post(
   '/admin/login',
   adminAuthLimiter,
@@ -412,7 +463,7 @@ authRouter.post(
     if (!user || !user.passwordHash) {
       throw Errors.unauthorized('Invalid email or password', 'INVALID_CREDENTIALS');
     }
-    if (!ADMIN_ROLES.includes(user.role as (typeof ADMIN_ROLES)[number]) && user.role !== 'rider') {
+    if (!ADMIN_ROLES.includes(user.role as (typeof ADMIN_ROLES)[number])) {
       throw Errors.forbidden('Not authorized for admin/staff login');
     }
     if (!user.isActive) {
@@ -441,6 +492,69 @@ authRouter.post(
       actorId: String(user._id),
       actorRole: user.role,
       action: 'auth.admin_login',
+      resource: 'user',
+      resourceId: String(user._id),
+    });
+
+    res.json({
+      success: true,
+      data: {
+        ...tokens,
+        user: {
+          id: user._id,
+          name: user.name,
+          email: user.email,
+          phone: user.phone,
+          role: user.role,
+          permissions: ROLE_PERMISSIONS[user.role] ?? [],
+        },
+      },
+    });
+  }),
+);
+
+// POST /api/v1/auth/rider/login (rider-only)
+authRouter.post(
+  '/rider/login',
+  adminAuthLimiter,
+  validate({
+    body: z.object({
+      email: z.string().trim().email().toLowerCase(),
+      password: z.string().min(6).max(128),
+    }),
+  }),
+  asyncHandler(async (req, res) => {
+    const { email, password } = req.body as { email: string; password: string };
+    const user = await User.findOne({ email, role: 'rider', isDeleted: false }).select('+passwordHash');
+
+    if (!user || !user.passwordHash) {
+      throw Errors.unauthorized('Invalid email or password', 'INVALID_CREDENTIALS');
+    }
+    if (!user.isActive) {
+      throw Errors.forbidden('Account is deactivated', 'ACCOUNT_SUSPENDED');
+    }
+
+    const ok = await bcrypt.compare(password, user.passwordHash);
+    if (!ok) {
+      await recordAudit({
+        req,
+        actorId: String(user._id),
+        actorRole: 'rider',
+        action: 'auth.rider_login_failed',
+        resource: 'user',
+        resourceId: String(user._id),
+      });
+      throw Errors.unauthorized('Invalid email or password', 'INVALID_CREDENTIALS');
+    }
+
+    user.lastLoginAt = new Date();
+    await user.save();
+    const tokens = await createSessionTokens(user, { ip: req.ip, userAgent: req.header('user-agent') });
+    await recordAudit({
+      req,
+      actorId: String(user._id),
+      actorRole: 'rider',
+      action: 'auth.rider_login',
       resource: 'user',
       resourceId: String(user._id),
     });

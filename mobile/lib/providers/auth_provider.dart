@@ -59,6 +59,79 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
+  Future<void> registerWithPassword({
+    required String name,
+    required String email,
+    required String phone,
+    required String password,
+  }) async {
+    loading = true;
+    notifyListeners();
+    try {
+      final data = await api.request('POST', '/auth/customer/register', body: {
+        'name': name,
+        'email': email,
+        'phone': phone,
+        'password': password,
+        'privacyAccepted': true,
+      }) as Map<String, dynamic>;
+      await api.saveTokens(data['accessToken'] as String, data['refreshToken'] as String);
+      authenticated = true;
+      await loadProfile();
+    } finally {
+      loading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> loginWithPassword({
+    required String identifier,
+    required String password,
+  }) async {
+    loading = true;
+    notifyListeners();
+    try {
+      final data = await api.request('POST', '/auth/customer/login', body: {
+        'identifier': identifier,
+        'password': password,
+      }) as Map<String, dynamic>;
+      await api.saveTokens(data['accessToken'] as String, data['refreshToken'] as String);
+      authenticated = true;
+      await loadProfile();
+    } finally {
+      loading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<Map<String, dynamic>> forgotPassword(String identifier) async {
+    return await api.request('POST', '/auth/password/forgot', body: {
+      'identifier': identifier,
+    }) as Map<String, dynamic>;
+  }
+
+  Future<void> resetPassword({
+    required String identifier,
+    required String code,
+    required String newPassword,
+  }) async {
+    await api.request('POST', '/auth/password/reset', body: {
+      'identifier': identifier,
+      'code': code,
+      'newPassword': newPassword,
+    });
+  }
+
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    await api.request('POST', '/auth/change-password', body: {
+      'currentPassword': currentPassword,
+      'newPassword': newPassword,
+    });
+  }
+
   Future<void> loadProfile() async {
     final data = await api.request('GET', '/auth/me') as Map<String, dynamic>;
     userId = data['id'] as String?;

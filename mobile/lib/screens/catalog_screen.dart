@@ -33,12 +33,29 @@ class _CatalogScreenState extends State<CatalogScreen> {
     showModalBottomSheet(
       context: context,
       showDragHandle: true,
+      backgroundColor: const Color(0xF2FFFFFF),
       builder: (_) => Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (p.images.isNotEmpty)
+              ClipRRect(
+                borderRadius: BorderRadius.circular(18),
+                child: AspectRatio(
+                  aspectRatio: 16 / 9,
+                  child: Image.network(
+                    p.images.first,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => const ColoredBox(
+                      color: Color(0xFFE8F5EE),
+                      child: Icon(Icons.eco, size: 54, color: Color(0xFF059669)),
+                    ),
+                  ),
+                ),
+              ),
+            const SizedBox(height: 14),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -82,22 +99,74 @@ class _CatalogScreenState extends State<CatalogScreen> {
   Widget build(BuildContext context) {
     final shop = context.watch<ShopProvider>();
     return Scaffold(
-      appBar: AppBar(title: const Text('FarmFresh Direct')),
+      appBar: AppBar(
+        title: const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.eco, color: Color(0xFF059669)),
+            SizedBox(width: 8),
+            Text('FarmFresh Direct', style: TextStyle(fontWeight: FontWeight.w800)),
+          ],
+        ),
+      ),
       body: RefreshIndicator(
         onRefresh: () async => _refresh(),
         child: ListView(
           padding: const EdgeInsets.all(14),
           children: [
+            Container(
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(26),
+                gradient: const LinearGradient(
+                  colors: [Color(0xFF064E3B), Color(0xFF059669)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                boxShadow: const [
+                  BoxShadow(color: Color(0x33064E3B), blurRadius: 24, offset: Offset(0, 12)),
+                ],
+              ),
+              child: const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Fresh From Farm to Your Home',
+                    style: TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.w800, height: 1.12),
+                  ),
+                  SizedBox(height: 8),
+                  Text(
+                    'Handpicked produce, clear pricing, and dependable doorstep delivery.',
+                    style: TextStyle(color: Color(0xD9FFFFFF), fontSize: 13),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
             TextField(
               controller: _searchCtrl,
               onSubmitted: (_) => _refresh(),
               decoration: InputDecoration(
                 hintText: 'Search fresh tomatoes, spinach, onions...',
                 prefixIcon: const Icon(Icons.search),
-                suffixIcon: IconButton(icon: const Icon(Icons.tune), onPressed: () {
-                  setState(() => _organicOnly = !_organicOnly);
-                  _refresh();
-                }),
+                suffixIcon: PopupMenuButton<String>(
+                  tooltip: 'Filters',
+                  icon: const Icon(Icons.tune),
+                  onSelected: (value) {
+                    if (value == 'organic') {
+                      setState(() => _organicOnly = !_organicOnly);
+                    } else {
+                      setState(() => _selectedCategory = value == 'all' ? null : value);
+                    }
+                    _refresh();
+                  },
+                  itemBuilder: (_) => [
+                    const PopupMenuItem(value: 'organic', child: Text('Organic only')),
+                    const PopupMenuDivider(),
+                    const PopupMenuItem(value: 'all', child: Text('All categories')),
+                    ...shop.categories.map((c) => PopupMenuItem(value: c.id, child: Text(c.name))),
+                  ],
+                ),
                 filled: true,
                 fillColor: Colors.white,
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
@@ -133,40 +202,24 @@ class _CatalogScreenState extends State<CatalogScreen> {
                   },
                 ),
               ),
-            const SizedBox(height: 14),
-            SizedBox(
-              height: 40,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: ChoiceChip(
-                      label: const Text('All'),
-                      selected: _selectedCategory == null,
-                      onSelected: (_) {
-                        setState(() => _selectedCategory = null);
-                        _refresh();
-                      },
-                    ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                const Expanded(
+                  child: Text(
+                    'Fresh today',
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: Color(0xFF064E3B)),
                   ),
-                  ...shop.categories.map(
-                    (c) => Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: ChoiceChip(
-                        label: Text(c.name),
-                        selected: _selectedCategory == c.id,
-                        onSelected: (_) {
-                          setState(() => _selectedCategory = c.id);
-                          _refresh();
-                        },
-                      ),
-                    ),
+                ),
+                if (_organicOnly)
+                  const Chip(
+                    label: Text('Organic'),
+                    visualDensity: VisualDensity.compact,
+                    backgroundColor: Color(0xFFD1FAE5),
                   ),
-                ],
-              ),
+              ],
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 10),
             if (shop.loading)
               const Center(child: Padding(padding: EdgeInsets.all(32), child: CircularProgressIndicator()))
             else if (shop.products.isEmpty)
@@ -185,8 +238,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                 itemBuilder: (_, i) {
                   final p = shop.products[i];
                   return Card(
-                    color: Colors.white,
-                    elevation: 0.5,
+                    clipBehavior: Clip.antiAlias,
                     child: InkWell(
                       onTap: () => _showProductDetail(p),
                       child: Padding(
@@ -201,12 +253,25 @@ class _CatalogScreenState extends State<CatalogScreen> {
                                   color: Colors.green.shade50,
                                   borderRadius: BorderRadius.circular(10),
                                 ),
-                                child: const Icon(Icons.spa, size: 42, color: Color(0xFF15803D)),
+                                child: p.images.isEmpty
+                                    ? const Icon(Icons.eco, size: 44, color: Color(0xFF059669))
+                                    : Image.network(
+                                        p.images.first,
+                                        fit: BoxFit.cover,
+                                        errorBuilder: (_, __, ___) =>
+                                            const Icon(Icons.eco, size: 44, color: Color(0xFF059669)),
+                                      ),
                               ),
                             ),
                             const SizedBox(height: 8),
                             Text(p.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600)),
-                            Text('${p.unitStep} ${p.unit} step', style: const TextStyle(fontSize: 11, color: Colors.black54)),
+                            Text(
+                              p.availableStock > 0 ? 'In stock · ${p.availableStock} ${p.unit}' : 'Out of stock',
+                              style: TextStyle(
+                                fontSize: 11,
+                                color: p.availableStock > 0 ? const Color(0xFF047857) : Colors.red,
+                              ),
+                            ),
                             const SizedBox(height: 4),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,

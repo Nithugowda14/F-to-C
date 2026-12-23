@@ -20,6 +20,8 @@ interface Product {
   isActive: boolean;
   isFeatured: boolean;
   categoryId?: { name: string };
+  images?: string[];
+  description?: string;
 }
 interface Batch {
   _id: string;
@@ -38,6 +40,8 @@ export default function InventoryPage() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [batches, setBatches] = useState<Batch[]>([]);
   const [showProdForm, setShowProdForm] = useState(false);
+  const [editing, setEditing] = useState<Product | null>(null);
+  const [editForm, setEditForm] = useState({ name: '', sellingPrice: 0, availableStock: 0, imageUrl: '' });
   const [msg, setMsg] = useState('');
   const [prodForm, setProdForm] = useState({
     sku: '',
@@ -101,6 +105,37 @@ export default function InventoryPage() {
     await load();
   };
 
+  const openEditor = (product: Product) => {
+    setEditing(product);
+    setEditForm({
+      name: product.name,
+      sellingPrice: product.sellingPrice,
+      availableStock: product.availableStock,
+      imageUrl: product.images?.[0] ?? '',
+    });
+  };
+
+  const saveProduct = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!editing) return;
+    try {
+      await apiRequest(`/inventory/products/${editing._id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({
+          name: editForm.name,
+          sellingPrice: Number(editForm.sellingPrice),
+          availableStock: Number(editForm.availableStock),
+          images: editForm.imageUrl.trim() ? [editForm.imageUrl.trim()] : [],
+        }),
+      });
+      setEditing(null);
+      setMsg('Product information saved.');
+      await load();
+    } catch (err) {
+      setMsg(err instanceof Error ? err.message : 'Failed to save product');
+    }
+  };
+
   return (
     <AdminShell
       title="Catalog, Pricing &amp; Inventory"
@@ -144,12 +179,47 @@ export default function InventoryPage() {
         </form>
       )}
 
+      {editing && (
+        <form onSubmit={saveProduct} className="glass-panel mb-6 grid grid-cols-1 gap-4 p-5 md:grid-cols-[160px_1fr]">
+          <div className="flex aspect-square items-center justify-center overflow-hidden rounded-2xl bg-emerald-50">
+            {editForm.imageUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={editForm.imageUrl} alt={editForm.name} className="h-full w-full object-cover" />
+            ) : (
+              <span className="text-sm text-slate-400">Image preview</span>
+            )}
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="sm:col-span-2">
+              <label className="label">Product name</label>
+              <input required className="input" value={editForm.name} onChange={(e) => setEditForm({ ...editForm, name: e.target.value })} />
+            </div>
+            <div>
+              <label className="label">Selling price</label>
+              <input type="number" step="0.5" className="input" value={editForm.sellingPrice} onChange={(e) => setEditForm({ ...editForm, sellingPrice: Number(e.target.value) })} />
+            </div>
+            <div>
+              <label className="label">Available stock</label>
+              <input type="number" step="0.5" className="input" value={editForm.availableStock} onChange={(e) => setEditForm({ ...editForm, availableStock: Number(e.target.value) })} />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="label">Product image URL</label>
+              <input className="input" value={editForm.imageUrl} onChange={(e) => setEditForm({ ...editForm, imageUrl: e.target.value })} placeholder="https://..." />
+            </div>
+            <div className="flex justify-end gap-2 sm:col-span-2">
+              <button type="button" className="btn-secondary" onClick={() => setEditing(null)}>Cancel</button>
+              <button type="submit" className="btn-primary">Save Changes</button>
+            </div>
+          </div>
+        </form>
+      )}
+
       {tab === 'products' && (
         <div className="card overflow-x-auto">
           <table className="w-full">
             <thead>
               <tr>
-                <th className="th">SKU / Name</th>
+                <th className="th">Product</th>
                 <th className="th">Category</th>
                 <th className="th">Pricing &amp; Margin</th>
                 <th className="th">Available Stock</th>
@@ -164,8 +234,20 @@ export default function InventoryPage() {
                 return (
                   <tr key={p._id}>
                     <td className="td">
-                      <p className="font-medium text-slate-900">{p.name}</p>
-                      <p className="font-mono text-xs text-slate-400">{p.sku}</p>
+                      <div className="flex items-center gap-3">
+                        <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-emerald-50">
+                          {p.images?.[0] ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={p.images[0]} alt={p.name} className="h-full w-full object-cover" />
+                          ) : (
+                            <div className="flex h-full items-center justify-center text-xs text-slate-400">No image</div>
+                          )}
+                        </div>
+                        <div>
+                          <p className="font-medium text-slate-900">{p.name}</p>
+                          <p className="font-mono text-xs text-slate-400">{p.sku}</p>
+                        </div>
+                      </div>
                     </td>
                     <td className="td text-xs">{p.categoryId?.name ?? '—'}</td>
                     <td className="td text-xs">
@@ -179,6 +261,7 @@ export default function InventoryPage() {
                       <StatusBadge status={p.availableStock <= 0 ? 'out_of_stock' : low ? 'low_stock' : 'in_stock'} />
                     </td>
                     <td className="td flex gap-1.5">
+                      <button type="button" className="btn-secondary px-2 py-1 text-xs" onClick={() => openEditor(p)}>Edit</button>
                       <button type="button" className="btn-secondary px-2 py-1 text-xs" onClick={() => void adjustStock(p._id, 'manual_add')}>+ Add</button>
                       <button type="button" className="btn-danger px-2 py-1 text-xs" onClick={() => void adjustStock(p._id, 'wastage')}>Wastage</button>
                     </td>

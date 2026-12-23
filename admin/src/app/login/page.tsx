@@ -35,15 +35,17 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-brand-50 via-white to-emerald-50 p-4">
-      <div className="card w-full max-w-md p-8">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden p-4">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(16,185,129,.24),transparent_32%),radial-gradient(circle_at_82%_80%,rgba(110,231,183,.22),transparent_30%),linear-gradient(135deg,#052e16,#064e3b,#0f766e)]" />
+      <div className="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-emerald-300/20 blur-3xl" />
+      <div className="glass-panel relative w-full max-w-md p-8">
         <div className="mb-6 flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-600 text-white">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white shadow-lg">
             <Leaf className="h-6 w-6" />
           </div>
           <div>
             <h1 className="text-xl font-bold text-slate-900">FarmFresh Direct</h1>
-            <p className="text-xs text-slate-500">Operations, Procurement &amp; Rider Console</p>
+            <p className="text-xs text-slate-500">Operations &amp; Administration Console</p>
           </div>
         </div>
 
@@ -89,6 +91,13 @@ export default function LoginPage() {
             {loading ? 'Signing in...' : 'Sign in to Console'}
           </button>
         </form>
+
+        <p className="mt-5 text-center text-xs text-slate-500">
+          Delivery rider?{' '}
+          <button type="button" className="font-semibold text-brand-700" onClick={() => router.push('/rider/login')}>
+            Use the rider portal
+          </button>
+        </p>
 
         <p className="mt-6 text-center text-xs text-slate-400">
           Secured with JWT rotation &amp; Role-Based Access Control

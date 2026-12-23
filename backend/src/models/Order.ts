@@ -7,6 +7,8 @@ export const ORDER_STATUSES = [
   'packed',
   'ready_for_delivery',
   'assigned',
+  'accepted',
+  'picked_up',
   'out_for_delivery',
   'delivered',
   'failed_delivery',

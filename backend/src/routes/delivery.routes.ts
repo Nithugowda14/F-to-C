@@ -145,7 +145,7 @@ deliveryRouter.get(
   asyncHandler(async (req, res) => {
     const isAdmin = req.auth!.role !== 'rider';
     const filter: Record<string, unknown> = {
-      status: { $in: ['assigned', 'out_for_delivery', 'delivered', 'failed_delivery'] },
+      status: { $in: ['assigned', 'accepted', 'picked_up', 'out_for_delivery', 'delivered', 'failed_delivery'] },
     };
     if (!isAdmin) filter['delivery.riderId'] = req.auth!.userId;
     const orders = await Order.find(filter).sort({ 'deliverySlot.date': 1, updatedAt: -1 }).limit(100).lean();
@@ -164,6 +164,62 @@ deliveryRouter.post(
       { new: true },
     ).lean();
     res.json({ success: true, data: user?.riderMeta });
+  }),
+);
+
+deliveryRouter.post(
+  '/rider/orders/:orderId/accept',
+  requirePermission('rider:operate'),
+  asyncHandler(async (req, res) => {
+    const order = await Order.findById(req.params.orderId);
+    if (!order) throw Errors.notFound('Order not found');
+    if (req.auth!.role === 'rider' && String(order.delivery.riderId) !== req.auth!.userId) {
+      throw Errors.forbidden('Order is assigned to a different rider');
+    }
+    order.status = 'accepted';
+    order.statusHistory.push({
+      status: 'accepted',
+      note: `Accepted by ${order.delivery.riderName ?? 'rider'}`,
+      actorId: new mongoose.Types.ObjectId(req.auth!.userId),
+      at: new Date(),
+    });
+    await order.save();
+    await notifyUser({
+      userId: order.customerId,
+      title: 'Order Accepted by Rider',
+      body: `${order.delivery.riderName ?? 'Your rider'} accepted order ${order.orderNumber}.`,
+      type: 'order',
+      data: { orderId: String(order._id) },
+    });
+    res.json({ success: true, data: order });
+  }),
+);
+
+deliveryRouter.post(
+  '/rider/orders/:orderId/picked-up',
+  requirePermission('rider:operate'),
+  asyncHandler(async (req, res) => {
+    const order = await Order.findById(req.params.orderId);
+    if (!order) throw Errors.notFound('Order not found');
+    if (req.auth!.role === 'rider' && String(order.delivery.riderId) !== req.auth!.userId) {
+      throw Errors.forbidden('Order is assigned to a different rider');
+    }
+    order.status = 'picked_up';
+    order.statusHistory.push({
+      status: 'picked_up',
+      note: `Picked up by ${order.delivery.riderName ?? 'rider'}`,
+      actorId: new mongoose.Types.ObjectId(req.auth!.userId),
+      at: new Date(),
+    });
+    await order.save();
+    await notifyUser({
+      userId: order.customerId,
+      title: 'Order Picked Up',
+      body: `Order ${order.orderNumber} has been picked up from our farm hub.`,
+      type: 'order',
+      data: { orderId: String(order._id) },
+    });
+    res.json({ success: true, data: order });
   }),
 );
 

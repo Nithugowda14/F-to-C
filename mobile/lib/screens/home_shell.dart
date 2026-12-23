@@ -41,6 +41,11 @@ class _HomeShellState extends State<HomeShell> {
     return Scaffold(
       body: IndexedStack(index: _index, children: pages),
       bottomNavigationBar: NavigationBar(
+        height: 76,
+        elevation: 0,
+        backgroundColor: const Color(0xE6FFFFFF),
+        indicatorColor: const Color(0x3310B981),
+        shadowColor: const Color(0x33064E3B),
         selectedIndex: _index,
         onDestinationSelected: (i) => setState(() => _index = i),
         destinations: [

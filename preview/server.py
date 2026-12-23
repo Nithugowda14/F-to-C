@@ -8,14 +8,19 @@ Enterprise BI Analytics, and Rule-Based Business Decision Engine.
 
 from __future__ import annotations
 
+import base64
+import email.parser
+import email.policy
 import hashlib
 import hmac
 import io
 import json
 import mimetypes
 import os
+import re
 import secrets
 import sqlite3
+import sys
 import threading
 import time
 import urllib.parse
@@ -25,12 +30,17 @@ from pathlib import Path
 from typing import Any
 
 BASE_DIR = Path(__file__).resolve().parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+from report_exports import build_csv_bytes, build_pdf_bytes, build_xlsx_bytes
 PUBLIC_DIR = BASE_DIR / "public"
 DB_PATH = Path(os.environ.get("DB_PATH", str(BASE_DIR / "farmfresh_preview.db")))
+UPLOAD_DIR = Path(os.environ.get("UPLOAD_DIR", str(DB_PATH.parent / "uploads")))
 SEED_JSON = BASE_DIR.parent / "backend" / "src" / "data" / "catalog-seed.json"
 HOST = os.environ.get("HOST", "0.0.0.0")
 PORT = int(os.environ.get("PORT", "8080"))
 WEBHOOK_SECRET = os.environ.get("PAYPAL_WEBHOOK_SECRET") or secrets.token_hex(24)
+MAX_IMAGE_BYTES = 5 * 1024 * 1024
 
 DB_LOCK = threading.Lock()
 
@@ -96,8 +106,68 @@ def rows_to_dicts(rows: list[sqlite3.Row]) -> list[dict[str, Any]]:
     return [dict(r) for r in rows]
 
 
+def detect_image_ext(raw: bytes) -> str | None:
+    if raw.startswith(b"\xff\xd8\xff"):
+        return "jpg"
+    if raw.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "png"
+    if len(raw) >= 12 and raw[:4] == b"RIFF" and raw[8:12] == b"WEBP":
+        return "webp"
+    return None
+
+
+def save_raw_image_bytes(raw: bytes, prefix: str = "prod") -> str:
+    if not raw:
+        raise ValueError("Uploaded image file is empty.")
+    if len(raw) > MAX_IMAGE_BYTES:
+        raise ValueError("Image size exceeds 5 MB limit.")
+    ext = detect_image_ext(raw)
+    if not ext:
+        raise ValueError("Invalid image format. Upload a real JPG, JPEG, PNG, or WebP file.")
+    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+    fname = f"{prefix}-{secrets.token_hex(8)}.{ext}"
+    (UPLOAD_DIR / fname).write_bytes(raw)
+    return f"/uploads/{fname}"
+
+
+def save_uploaded_image(data_url: str, prefix: str = "img") -> str:
+    m = re.match(r"^data:image/(jpeg|jpg|png|webp);base64,([A-Za-z0-9+/=\s]+)$", data_url.strip(), re.I)
+    if not m:
+        raise ValueError("Unsupported image format. Upload JPG, JPEG, PNG, or WebP.")
+    raw = base64.b64decode(m.group(2))
+    return save_raw_image_bytes(raw, prefix=prefix)
+
+
+def parse_multipart_upload(content_type: str, body_bytes: bytes) -> tuple[bytes | None, str]:
+    """Parse multipart/form-data cleanly using stdlib email parser (Python 3.12+ safe, no deprecated cgi)."""
+    raw_msg = f"Content-Type: {content_type}\r\nMIME-Version: 1.0\r\n\r\n".encode("latin-1") + body_bytes
+    msg = email.parser.BytesParser(policy=email.policy.default).parsebytes(raw_msg)
+    file_bytes: bytes | None = None
+    prefix = "prod"
+    if msg.is_multipart():
+        for part in msg.iter_parts():
+            disp = part.get_content_disposition()
+            name = part.get_param("name", header="content-disposition")
+            if disp == "form-data" and name in ("file", "image"):
+                payload = part.get_payload(decode=True)
+                if payload:
+                    file_bytes = payload
+            elif disp == "form-data" and name == "prefix":
+                payload = part.get_payload(decode=True) or b"prod"
+                prefix = re.sub(r"[^a-z0-9_-]", "", payload.decode("utf-8", errors="ignore").lower())[:20] or "prod"
+    return file_bytes, prefix
+
+
+def record_product_history(conn: sqlite3.Connection, pid: str, field: str, old_val: Any, new_val: Any, actor: str) -> None:
+    conn.execute(
+        "INSERT INTO product_change_history VALUES (?,?,?,?,?,?,?)",
+        (f"pch-{secrets.token_hex(4)}", pid, field, "" if old_val is None else str(old_val), "" if new_val is None else str(new_val), actor, utc_now()),
+    )
+
+
 def init_db() -> None:
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
     with DB_LOCK:
         conn = get_conn()
         conn.executescript(
@@ -398,16 +468,43 @@ def init_db() -> None:
                 webhook_events_json TEXT NOT NULL DEFAULT '[]',
                 created_at TEXT NOT NULL
             );
+
+            CREATE TABLE IF NOT EXISTS product_reviews (
+                id TEXT PRIMARY KEY,
+                product_id TEXT NOT NULL,
+                customer_id TEXT NOT NULL,
+                customer_name TEXT NOT NULL,
+                rating INTEGER NOT NULL CHECK(rating >= 1 AND rating <= 5),
+                comment TEXT,
+                created_at TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS product_change_history (
+                id TEXT PRIMARY KEY,
+                product_id TEXT NOT NULL,
+                field_name TEXT NOT NULL,
+                old_value TEXT,
+                new_value TEXT,
+                actor TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            );
             """
         )
+
+        # Safe non-destructive schema migration for existing DBs
+        prod_cols = {r[1] for r in conn.execute("PRAGMA table_info(products)").fetchall()}
+        if "updated_at" not in prod_cols:
+            conn.execute("ALTER TABLE products ADD COLUMN updated_at TEXT")
+        if "updated_by" not in prod_cols:
+            conn.execute("ALTER TABLE products ADD COLUMN updated_by TEXT")
 
         seed_data = json.loads(SEED_JSON.read_text(encoding="utf-8"))
         now = utc_now()
 
-        # Provision Super Admin account from environment variables (never hardcoded in source)
+        # Preserve any existing Super Admin account in the DB; only seed when none exists yet
         admin_username = os.environ.get("SEED_ADMIN_EMAIL", "admin@farmfresh.local").strip().lower()
         admin_password = os.environ.get("SEED_ADMIN_PASSWORD", "").strip()
-        existing_admin = conn.execute("SELECT id FROM users WHERE LOWER(email)=?", (admin_username,)).fetchone()
+        existing_admin = conn.execute("SELECT id FROM users WHERE role='super_admin' OR LOWER(email)=? LIMIT 1", (admin_username,)).fetchone()
         if not existing_admin:
             if not admin_password:
                 admin_password = secrets.token_urlsafe(12)
@@ -453,22 +550,15 @@ def init_db() -> None:
                 ],
             )
 
-        # Upsert all 13 categories & 105 products from verified catalog-seed.json
+        # Seed categories & products ONCE (INSERT OR IGNORE) so ALL admin edits persist permanently across restarts!
         cat_slug_to_id: dict[str, str] = {}
         for idx, c in enumerate(seed_data["categories"], 1):
             cid = f"cat-{c['slug']}"
             cat_slug_to_id[c["slug"]] = cid
             conn.execute(
                 """
-                INSERT INTO categories (id, name, slug, description, parent_id, image_url, image_status, image_attribution, sort_order, is_active)
+                INSERT OR IGNORE INTO categories (id, name, slug, description, parent_id, image_url, image_status, image_attribution, sort_order, is_active)
                 VALUES (?,?,?,?,NULL,?,?,?,?,1)
-                ON CONFLICT(id) DO UPDATE SET
-                    name=excluded.name,
-                    description=excluded.description,
-                    image_url=excluded.image_url,
-                    image_status=excluded.image_status,
-                    image_attribution=excluded.image_attribution,
-                    sort_order=excluded.sort_order
                 """,
                 (cid, c["name"], c["slug"], c["description"], c.get("imageUrl", ""), c.get("imageStatus", "needs_review"), c.get("imageAttribution", ""), idx),
             )
@@ -479,31 +569,11 @@ def init_db() -> None:
             cid = cat_slug_to_id[p["categorySlug"]]
             conn.execute(
                 """
-                INSERT INTO products (id, sku, name, kannada_name, category_id, subcategory, description, unit, unit_step, variants_json,
+                INSERT OR IGNORE INTO products (id, sku, name, kannada_name, category_id, subcategory, description, unit, unit_step, variants_json,
                     purchase_price, mrp, selling_price, available_stock, low_stock_threshold, origin_farm, image_url,
                     image_status, image_attribution, is_organic, is_seasonal, is_ready_to_cook, prep_flags_json,
                     package_weight, storage_instructions, prep_date, use_by_date, is_best_seller, is_featured, shelf_life_days, is_active)
                 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1)
-                ON CONFLICT(id) DO UPDATE SET
-                    name=excluded.name,
-                    kannada_name=excluded.kannada_name,
-                    category_id=excluded.category_id,
-                    subcategory=excluded.subcategory,
-                    description=excluded.description,
-                    variants_json=excluded.variants_json,
-                    image_url=excluded.image_url,
-                    image_status=excluded.image_status,
-                    image_attribution=excluded.image_attribution,
-                    is_organic=excluded.is_organic,
-                    is_seasonal=excluded.is_seasonal,
-                    is_ready_to_cook=excluded.is_ready_to_cook,
-                    prep_flags_json=excluded.prep_flags_json,
-                    package_weight=excluded.package_weight,
-                    storage_instructions=excluded.storage_instructions,
-                    prep_date=excluded.prep_date,
-                    use_by_date=excluded.use_by_date,
-                    is_best_seller=excluded.is_best_seller,
-                    is_featured=excluded.is_featured
                 """,
                 (
                     pid, p["sku"], p["name"], p.get("kannadaName", ""), cid, p.get("subcategory", ""), p["description"],
@@ -982,6 +1052,9 @@ class Handler(BaseHTTPRequestHandler):
         return
 
     def send_json(self, code: int, payload: Any) -> None:
+        if getattr(self, "_defer_response", False):
+            self._deferred_resp = ("json", code, payload)
+            return
         raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         self.send_response(code)
         self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -1034,10 +1107,16 @@ class Handler(BaseHTTPRequestHandler):
             raise PermissionError("Please log in with your customer account.")
         return u
 
+    def require_rider(self, conn: sqlite3.Connection) -> dict[str, Any]:
+        u = self.get_session_user(conn)
+        if not u or u["role"] != "rider":
+            raise PermissionError("Rider authentication required. Please sign in with your rider account.")
+        return u
+
     def require_admin(self, conn: sqlite3.Connection) -> dict[str, Any]:
         u = self.get_session_user(conn)
-        if not u or u["role"] in ("customer",):
-            raise PermissionError("Admin authentication required. Please sign in.")
+        if not u or u["role"] in ("customer", "rider"):
+            raise PermissionError("Admin authentication required. Please sign in with an authorized admin account.")
         return u
 
     def do_GET(self) -> None:
@@ -1049,6 +1128,22 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/favicon.ico":
             self.send_response(204)
             self.end_headers()
+            return
+        if path.startswith("/uploads/"):
+            fname = Path(path[len("/uploads/"):]).name
+            fpath = UPLOAD_DIR / fname
+            if not fpath.is_file() or UPLOAD_DIR.resolve() not in fpath.resolve().parents:
+                self.send_json(404, {"success": False, "error": {"message": "Image not found"}})
+                return
+            raw = fpath.read_bytes()
+            ctype = mimetypes.guess_type(str(fpath))[0] or "application/octet-stream"
+            self.send_response(200)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(raw)))
+            self.send_header("Cache-Control", "public, max-age=31536000, immutable")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.end_headers()
+            self.wfile.write(raw)
             return
         if not path.startswith("/api/v1"):
             file_path = PUBLIC_DIR / ("index.html" if path in ("/", "") else path.lstrip("/"))
@@ -1087,24 +1182,47 @@ class Handler(BaseHTTPRequestHandler):
         if not parsed.path.startswith("/api/v1"):
             self.send_json(404, {"success": False, "error": {"message": "Not found"}})
             return
+        route = parsed.path[len("/api/v1"):]
+        ctype = self.headers.get("Content-Type", "")
+        raw_body = b""
+        body: dict[str, Any] = {}
         try:
-            body = self.read_json()
+            length = int(self.headers.get("Content-Length", "0") or "0")
+            if length > 8 * 1024 * 1024:
+                raise ValueError("Request payload exceeds 8 MB limit")
+            raw_body = self.rfile.read(length) if length else b""
+            if "multipart/form-data" in ctype:
+                body = {"_multipart_raw": raw_body, "_multipart_ctype": ctype}
+            elif raw_body:
+                body = json.loads(raw_body.decode("utf-8"))
         except ValueError as ve:
             self.send_json(400, {"success": False, "error": {"message": str(ve)}})
             return
+        except Exception as exc:
+            self.send_json(400, {"success": False, "error": {"message": f"Invalid request body: {exc}"}})
+            return
         with DB_LOCK:
             conn = get_conn()
+            self._defer_response = True
+            self._deferred_resp = None
             try:
-                self._handle_write(conn, method, parsed.path[len("/api/v1"):], body)
+                self._handle_write(conn, method, route, body)
                 conn.commit()
+                self._defer_response = False
+                if self._deferred_resp is not None:
+                    _, rcode, rpayload = self._deferred_resp
+                    self.send_json(rcode, rpayload)
             except PermissionError as pe:
                 conn.rollback()
+                self._defer_response = False
                 self.send_json(401, {"success": False, "error": {"code": "UNAUTHORIZED", "message": str(pe)}})
             except ValueError as ve:
                 conn.rollback()
+                self._defer_response = False
                 self.send_json(400, {"success": False, "error": {"message": str(ve)}})
             except Exception as exc:
                 conn.rollback()
+                self._defer_response = False
                 self.send_json(500, {"success": False, "error": {"message": str(exc)}})
             finally:
                 conn.close()
@@ -1113,9 +1231,17 @@ class Handler(BaseHTTPRequestHandler):
         if route == "/bootstrap":
             categories = rows_to_dicts(conn.execute("SELECT c.*, (SELECT COUNT(*) FROM products p WHERE p.category_id=c.id AND p.is_active=1) AS product_count FROM categories c WHERE c.is_active=1 ORDER BY c.sort_order").fetchall())
             products = rows_to_dicts(conn.execute("SELECT * FROM products WHERE is_active=1 ORDER BY is_best_seller DESC, is_featured DESC, name").fetchall())
+            review_rows = rows_to_dicts(conn.execute("SELECT * FROM product_reviews ORDER BY created_at DESC").fetchall())
+            rev_by_prod: dict[str, list[dict[str, Any]]] = {}
+            for rv in review_rows:
+                rev_by_prod.setdefault(rv["product_id"], []).append(rv)
             for p in products:
                 p["variants"] = json.loads(p.get("variants_json") or "[]")
                 p["prep_flags"] = json.loads(p.get("prep_flags_json") or "[]")
+                prvs = rev_by_prod.get(p["id"], [])
+                p["reviews"] = prvs[:10]
+                p["review_count"] = len(prvs)
+                p["avg_rating"] = round(sum(r["rating"] for r in prvs) / len(prvs), 1) if prvs else 0.0
             banners = rows_to_dicts(conn.execute("SELECT * FROM banners WHERE is_active=1").fetchall())
             slots = rows_to_dicts(conn.execute("SELECT * FROM delivery_slots WHERE is_active=1").fetchall())
             coupons = rows_to_dicts(conn.execute("SELECT * FROM coupons WHERE is_active=1").fetchall())
@@ -1161,11 +1287,18 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         if route == "/rider/orders":
-            rows = rows_to_dicts(conn.execute("SELECT * FROM orders WHERE status IN ('assigned','out_for_delivery','delivered','failed_delivery') ORDER BY created_at DESC").fetchall())
+            ruser = self.require_rider(conn)
+            rows = rows_to_dicts(conn.execute("SELECT * FROM orders WHERE rider_id=? AND status IN ('assigned','accepted','picked_up','out_for_delivery','delivered','failed_delivery') ORDER BY created_at DESC", (ruser["id"],)).fetchall())
             for r in rows:
                 r["items"] = json.loads(r["items_json"])
                 r["address"] = json.loads(r["address_json"])
             self.send_json(200, {"success": True, "data": rows})
+            return
+
+        if route == "/sync-version":
+            last_aud = conn.execute("SELECT created_at FROM audit_logs ORDER BY created_at DESC LIMIT 1").fetchone()
+            cnt_ord = conn.execute("SELECT COUNT(*) FROM orders").fetchone()[0]
+            self.send_json(200, {"success": True, "data": {"lastAuditAt": last_aud[0] if last_aud else "", "orders": cnt_ord, "ts": utc_now()}})
             return
 
         if route == "/orders":
@@ -1219,7 +1352,7 @@ class Handler(BaseHTTPRequestHandler):
                 u = (item.get("image_url") or "").strip()
                 if not u:
                     continue
-                if not (u.startswith("https://") or u.startswith("data:image/")):
+                if not (u.startswith("https://") or u.startswith("data:image/") or u.startswith("/uploads/")):
                     bad_urls.append(item["name"])
                 key = u[:200] if u.startswith("data:image/") else u
                 seen.setdefault(key, []).append(item["name"])
@@ -1250,43 +1383,189 @@ class Handler(BaseHTTPRequestHandler):
             for o in all_orders:
                 o["items"] = json.loads(o["items_json"])
                 o["address"] = json.loads(o["address_json"])
+            all_users = rows_to_dicts(conn.execute("SELECT id, name, email, phone, role, is_active, availability, vehicle_number, created_at FROM users ORDER BY role, name").fetchall())
+            all_prods_admin = rows_to_dicts(conn.execute("SELECT * FROM products ORDER BY is_active DESC, is_featured DESC, name").fetchall())
+            for p in all_prods_admin:
+                p["variants"] = json.loads(p.get("variants_json") or "[]")
+                p["prep_flags"] = json.loads(p.get("prep_flags_json") or "[]")
+            counts = {
+                "totalCustomers": len([x for x in all_users if x["role"] == "customer"]),
+                "totalFarmers": conn.execute("SELECT COUNT(*) FROM farmers WHERE status='active'").fetchone()[0],
+                "totalRiders": len([x for x in all_users if x["role"] == "rider"]),
+                "totalProducts": len([x for x in all_prods_admin if x["is_active"] == 1]),
+                "totalOrders": len(all_orders),
+                "pendingOrders": len([o for o in all_orders if o["status"] in ("pending_payment", "confirmed", "picking", "packed", "ready_for_delivery", "assigned", "accepted", "picked_up", "out_for_delivery")]),
+                "completedOrders": len([o for o in all_orders if o["status"] == "delivered"]),
+                "cancelledOrders": len([o for o in all_orders if o["status"] in ("cancelled", "refunded")]),
+                "totalSales": round2(sum(o["grand_total"] for o in all_orders if o["status"] not in ("cancelled", "refunded"))),
+            }
             self.send_json(200, {"success": True, "data": {
+                "counts": counts,
                 "orders": all_orders,
+                "products": all_prods_admin,
                 "farmers": rows_to_dicts(conn.execute("SELECT * FROM farmers ORDER BY created_at DESC").fetchall()),
                 "procurements": rows_to_dicts(conn.execute("SELECT pr.*, f.name AS farmer_name, f.farm_name FROM procurements pr JOIN farmers f ON f.id=pr.farmer_id ORDER BY pr.procurement_date DESC").fetchall()),
                 "batches": rows_to_dicts(conn.execute("SELECT b.*, p.name AS product_name, p.unit FROM inventory_batches b JOIN products p ON p.id=b.product_id ORDER BY b.expires_at").fetchall()),
                 "adjustments": rows_to_dicts(conn.execute("SELECT a.*, p.name AS product_name FROM stock_adjustments a JOIN products p ON p.id=a.product_id ORDER BY a.created_at DESC LIMIT 80").fetchall()),
-                "riders": rows_to_dicts(conn.execute("SELECT id, name, email, phone, availability, vehicle_number FROM users WHERE role='rider'").fetchall()),
-                "users": rows_to_dicts(conn.execute("SELECT id, name, email, phone, role, is_active, created_at FROM users ORDER BY role, name").fetchall()),
+                "riders": rows_to_dicts(conn.execute("SELECT id, name, email, phone, availability, vehicle_number, is_active FROM users WHERE role='rider' ORDER BY name").fetchall()),
+                "users": all_users,
                 "tickets": [{**dict(t), "messages": json.loads(t["messages_json"])} for t in conn.execute("SELECT * FROM support_tickets ORDER BY created_at DESC").fetchall()],
                 "audits": rows_to_dicts(conn.execute("SELECT * FROM audit_logs ORDER BY created_at DESC LIMIT 100").fetchall()),
                 "categories": rows_to_dicts(conn.execute("SELECT c.*, (SELECT COUNT(*) FROM products p WHERE p.category_id=c.id AND p.is_active=1) AS product_count FROM categories c ORDER BY c.sort_order").fetchall()),
-                "flaggedImages": rows_to_dicts(conn.execute("SELECT id, sku, name, image_status FROM products WHERE image_status != 'verified' OR image_url = ''").fetchall()),
+                "flaggedImages": rows_to_dicts(conn.execute("SELECT id, sku, name, image_status FROM products WHERE is_active=1 AND (image_status != 'verified' OR image_url = '')").fetchall()),
             }})
+            return
+
+        if route.startswith("/admin/products/") and route.endswith("/history"):
+            self.require_admin(conn)
+            pid = route.split("/")[3]
+            hist = rows_to_dicts(conn.execute("SELECT * FROM product_change_history WHERE product_id=? ORDER BY created_at DESC LIMIT 50", (pid,)).fetchall())
+            self.send_json(200, {"success": True, "data": hist})
             return
 
         if route.startswith("/admin/reports/"):
             self.require_admin(conn)
             rtype = route.split("/")[-1]
-            fmt = qs.get("format", ["json"])[0]
+            fmt = qs.get("format", ["json"])[0].lower()
+            rng = qs.get("range", ["30d"])[0]
+            cf = qs.get("from", [""])[0]
+            ct = qs.get("to", [""])[0]
+            rng_map = {"today": "today", "7d": "7d", "30d": "30d", "monthly": "this_month", "yearly": "this_year", "custom": "custom"}
+            frm, to, _, _ = resolve_range(rng_map.get(rng, "30d"), cf, ct)
+            f_iso, t_iso = frm.isoformat(), to.isoformat()
+            date_label = f"{f_iso[:10]} to {t_iso[:10]}"
+
+            def in_rng(ts: str) -> bool:
+                s = str(ts or "")[:10]
+                return f_iso[:10] <= s <= t_iso[:10]
+
+            all_orders = rows_to_dicts(conn.execute("SELECT * FROM orders ORDER BY created_at DESC").fetchall())
+            rng_orders = [o for o in all_orders if in_rng(o["created_at"])]
+            settings = dict(conn.execute("SELECT * FROM business_settings WHERE key='global'").fetchone())
+            summary: dict[str, Any] = {}
+
             if rtype == "sales":
-                headers = ["order_number", "created_at", "customer_name", "status", "payment_method", "payment_status", "subtotal", "discount", "delivery_fee", "grand_total"]
-                rows = rows_to_dicts(conn.execute(f"SELECT {','.join(headers)} FROM orders ORDER BY created_at DESC").fetchall())
+                title = "Sales Report"
+                headers = ["order_number", "order_date", "customer_name", "status", "payment_method", "subtotal", "discount", "delivery_fee", "grand_total"]
+                rows = [{**o, "order_date": o["created_at"][:10]} for o in rng_orders]
+                act = [o for o in rng_orders if o["status"] not in ("cancelled", "refunded")]
+                summary = {"Total Orders": len(rng_orders), "Valid Sales Orders": len(act), "Total Sales": f"Rs.{round2(sum(o['grand_total'] for o in act)):,.2f}"}
+            elif rtype == "orders":
+                title = "Orders Report"
+                headers = ["order_number", "order_date", "customer_name", "status", "payment_method", "payment_status", "rider_name", "grand_total"]
+                rows = [{**o, "order_date": o["created_at"][:10], "rider_name": o["rider_name"] or "Unassigned"} for o in rng_orders]
+                summary = {
+                    "Total": len(rng_orders),
+                    "Pending": len([o for o in rng_orders if o["status"] not in ("delivered", "cancelled", "refunded", "failed_delivery")]),
+                    "Completed": len([o for o in rng_orders if o["status"] == "delivered"]),
+                    "Cancelled/Refunded": len([o for o in rng_orders if o["status"] in ("cancelled", "refunded")]),
+                }
+            elif rtype == "products":
+                title = "Products Report"
+                headers = ["sku", "name", "unit", "purchase_price", "mrp", "selling_price", "available_stock", "availability", "image_status", "updated_at"]
+                prods = rows_to_dicts(conn.execute("SELECT * FROM products ORDER BY name").fetchall())
+                rows = [{**p, "availability": "Active" if p["is_active"] else "Inactive", "updated_at": str(p.get("updated_at") or "")[:10]} for p in prods]
+                summary = {"Total SKUs": len(prods), "Active": len([p for p in prods if p["is_active"]]), "Verified Photos": len([p for p in prods if p["image_status"] == "verified"])}
+            elif rtype == "customers":
+                title = "Customer Report"
+                headers = ["name", "email", "phone", "joined_date", "status", "total_orders", "total_spent"]
+                custs = rows_to_dicts(conn.execute("SELECT id, name, email, phone, is_active, created_at FROM users WHERE role='customer' ORDER BY name").fetchall())
+                rows = []
+                for cu in custs:
+                    co = [o for o in rng_orders if o["customer_id"] == cu["id"] and o["status"] not in ("cancelled", "refunded")]
+                    rows.append({"name": cu["name"], "email": cu["email"], "phone": cu["phone"] or "", "joined_date": cu["created_at"][:10], "status": "Active" if cu["is_active"] else "Inactive", "total_orders": len(co), "total_spent": round2(sum(o["grand_total"] for o in co))})
+                summary = {"Registered Customers": len(custs), "Active Buyers in Range": len([r for r in rows if r["total_orders"] > 0])}
+            elif rtype == "delivery":
+                title = "Delivery Report"
+                headers = ["rider_name", "total_assigned", "pending", "active", "completed", "failed", "cod_collected"]
+                riders = rows_to_dicts(conn.execute("SELECT id, name FROM users WHERE role='rider' ORDER BY name").fetchall())
+                rows = []
+                for rd in riders:
+                    ro = [o for o in rng_orders if o["rider_id"] == rd["id"]]
+                    rows.append({
+                        "rider_name": rd["name"],
+                        "total_assigned": len(ro),
+                        "pending": len([o for o in ro if o["status"] == "assigned"]),
+                        "active": len([o for o in ro if o["status"] in ("accepted", "picked_up", "out_for_delivery")]),
+                        "completed": len([o for o in ro if o["status"] == "delivered"]),
+                        "failed": len([o for o in ro if o["status"] == "failed_delivery"]),
+                        "cod_collected": round2(sum(o["grand_total"] for o in ro if o["payment_method"] == "cod" and o["status"] == "delivered")),
+                    })
+                summary = {"Total Deliveries": sum(r["total_assigned"] for r in rows), "Completed": sum(r["completed"] for r in rows), "Failed": sum(r["failed"] for r in rows)}
+            elif rtype == "inventory":
+                title = "Inventory & Stock Report"
+                headers = ["sku", "name", "unit", "available_stock", "low_stock_threshold", "stock_status", "purchase_price", "selling_price", "stock_value"]
+                prods = rows_to_dicts(conn.execute("SELECT * FROM products WHERE is_active=1 ORDER BY available_stock ASC").fetchall())
+                rows = [{
+                    **p,
+                    "stock_status": "Out of Stock" if p["available_stock"] <= 0 else ("Low Stock" if p["available_stock"] <= p["low_stock_threshold"] else "In Stock"),
+                    "stock_value": round2(p["available_stock"] * p["purchase_price"]),
+                } for p in prods]
+                summary = {
+                    "Active SKUs": len(prods),
+                    "Low Stock": len([r for r in rows if r["stock_status"] == "Low Stock"]),
+                    "Out of Stock": len([r for r in rows if r["stock_status"] == "Out of Stock"]),
+                    "Total Value": f"Rs.{round2(sum(r['stock_value'] for r in rows)):,.2f}",
+                }
+            elif rtype == "revenue":
+                title = "Revenue & Profit Report"
+                bi_rep = compute_bi(conn, rng_map.get(rng, "30d"), cf, ct)
+                fin = bi_rep["financials"]
+                headers = ["metric", "amount_inr"]
+                rows = [
+                    {"metric": "Gross Sales", "amount_inr": fin["grossSales"]},
+                    {"metric": "Discounts Given", "amount_inr": fin["discounts"]},
+                    {"metric": "Delivery Fee Collected", "amount_inr": fin["deliveryRevenue"]},
+                    {"metric": "Refunds Issued", "amount_inr": fin["refunds"]},
+                    {"metric": "Net Revenue", "amount_inr": fin["netRevenue"]},
+                    {"metric": "Procurement Cost (COGS)", "amount_inr": fin["cogs"]},
+                    {"metric": "Delivery Expenses", "amount_inr": fin["deliveryExpenses"]},
+                    {"metric": "Gross Profit", "amount_inr": fin["grossProfit"]},
+                    {"metric": "Net Profit", "amount_inr": fin["netProfit"]},
+                    {"metric": "Profit Margin (%)", "amount_inr": fin["profitMargin"]},
+                ]
+                summary = {"Net Revenue": f"Rs.{fin['netRevenue']:,.2f}", "Gross Profit": f"Rs.{fin['grossProfit']:,.2f}", "Net Profit": f"Rs.{fin['netProfit']:,.2f}", "Margin": f"{fin['profitMargin']}%"}
             elif rtype in ("procurement", "farmer-purchases"):
+                title = "Procurement Report"
                 headers = ["po_number", "farmer_name", "product_name", "ordered_qty", "accepted_qty", "rejected_qty", "estimated_cost", "payable_cost", "paid_amount", "payment_status", "status"]
                 rows = rows_to_dicts(conn.execute("SELECT pr.po_number, f.name AS farmer_name, pr.product_name, pr.ordered_qty, pr.accepted_qty, pr.rejected_qty, pr.estimated_cost, pr.payable_cost, pr.paid_amount, pr.payment_status, pr.status FROM procurements pr JOIN farmers f ON f.id=pr.farmer_id").fetchall())
-            elif rtype == "inventory":
-                headers = ["sku", "name", "kannada_name", "unit", "available_stock", "low_stock_threshold", "purchase_price", "selling_price", "image_status", "stock_value"]
-                rows = rows_to_dicts(conn.execute("SELECT sku, name, kannada_name, unit, available_stock, low_stock_threshold, purchase_price, selling_price, image_status, ROUND(available_stock*purchase_price,2) AS stock_value FROM products ORDER BY name").fetchall())
+                summary = {"Purchase Orders": len(rows)}
             elif rtype == "wastage":
+                title = "Wastage Report"
                 headers = ["created_at", "product_name", "type", "quantity_delta", "cost_impact", "reason"]
                 rows = rows_to_dicts(conn.execute("SELECT a.created_at, p.name AS product_name, a.type, a.quantity_delta, a.cost_impact, a.reason FROM stock_adjustments a JOIN products p ON p.id=a.product_id ORDER BY a.created_at DESC").fetchall())
+                summary = {"Events": len(rows), "Cost Impact": f"Rs.{round2(sum(r['cost_impact'] for r in rows)):,.2f}"}
             else:
                 raise ValueError("Unknown report type")
+
             if fmt == "csv":
-                self.send_csv(f"farmfresh-{rtype}.csv", headers, rows)
+                data = build_csv_bytes(title, date_label, headers, rows)
+                self.send_response(200)
+                self.send_header("Content-Type", "text/csv; charset=utf-8")
+                self.send_header("Content-Disposition", f'attachment; filename="farmfresh-{rtype}-{f_iso[:10]}.csv"')
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
                 return
-            self.send_json(200, {"success": True, "data": {"headers": headers, "rows": rows}})
+            if fmt == "xlsx":
+                data = build_xlsx_bytes(title, date_label, headers, rows, summary)
+                self.send_response(200)
+                self.send_header("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+                self.send_header("Content-Disposition", f'attachment; filename="farmfresh-{rtype}-{f_iso[:10]}.xlsx"')
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+                return
+            if fmt == "pdf":
+                data = build_pdf_bytes(title, date_label, headers, rows, summary)
+                self.send_response(200)
+                self.send_header("Content-Type", "application/pdf")
+                self.send_header("Content-Disposition", f'attachment; filename="farmfresh-{rtype}-{f_iso[:10]}.pdf"')
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+                return
+            self.send_json(200, {"success": True, "data": {"title": title, "dateLabel": date_label, "summary": summary, "headers": headers, "rows": rows}})
             return
 
         self.send_json(404, {"success": False, "error": {"message": f"Unknown route {route}"}})
@@ -1308,6 +1587,8 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError("Please enter a valid email address")
             if len(pw) < 6:
                 raise ValueError("Password must be at least 6 characters")
+            if "confirmPassword" in body and body.get("confirmPassword") != pw:
+                raise ValueError("Passwords do not match")
             norm_phone = phone if phone.startswith("+") else "+91" + phone.lstrip("0")
             dup = conn.execute("SELECT id FROM users WHERE LOWER(email)=? OR phone=?", (email, norm_phone)).fetchone()
             if dup:
@@ -1392,15 +1673,28 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(200, {"success": True, "data": {"reset": True}})
             return
 
-        # Secure Admin/Rider Login (separate from customer)
+        # Dedicated Delivery Rider Login (strict role='rider')
+        if route == "/auth/rider/login" and method == "POST":
+            ident = str(body.get("email") or body.get("identifier") or "").strip().lower()
+            pw = str(body.get("password", ""))
+            user = conn.execute("SELECT * FROM users WHERE role='rider' AND is_active=1 AND (LOWER(email)=? OR phone=?)", (ident, ident)).fetchone()
+            if not user or not user["password_hash"] or not verify_password(pw, user["password_hash"]):
+                raise PermissionError("Invalid rider email or password")
+            tok = secrets.token_urlsafe(32)
+            conn.execute("INSERT INTO sessions VALUES (?,?,?,?)", (tok, user["id"], "rider", time.time() + 86400 * 7))
+            audit(conn, "rider", "auth.rider_login", "user", user["email"])
+            self.send_json(200, {"success": True, "data": {"accessToken": tok, "user": {"id": user["id"], "name": user["name"], "email": user["email"], "phone": user["phone"], "vehicle_number": user["vehicle_number"], "role": "rider"}}})
+            return
+
+        # Dedicated Admin/Staff Login (rejects both customers and riders!)
         if route == "/auth/admin/login" and method == "POST":
             ident = str(body.get("email", "")).strip().lower()
             pw = str(body.get("password", ""))
             user = conn.execute("SELECT * FROM users WHERE LOWER(email)=? AND is_active=1", (ident,)).fetchone()
             if not user or not user["password_hash"] or not verify_password(pw, user["password_hash"]):
-                raise PermissionError("Invalid username/email or password")
-            if user["role"] == "customer":
-                raise PermissionError("Not authorized for admin console")
+                raise PermissionError("Invalid admin username/email or password")
+            if user["role"] in ("customer", "rider"):
+                raise PermissionError("Not authorized for the Admin console")
             tok = secrets.token_urlsafe(32)
             conn.execute("INSERT INTO sessions VALUES (?,?,?,?)", (tok, user["id"], user["role"], time.time() + 86400 * 7))
             audit(conn, user["role"], "auth.admin_login", "user", user["email"])
@@ -1429,11 +1723,38 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(200, {"success": True, "data": {"changed": True}})
             return
 
-        if route == "/auth/me" and method == "PATCH":
+        if route == "/auth/me" and method in ("PATCH", "PUT"):
             c = self.require_customer(conn)
             name = str(body.get("name", c["name"])).strip()
-            conn.execute("UPDATE users SET name=? WHERE id=?", (name, c["id"]))
-            self.send_json(200, {"success": True, "data": {"name": name}})
+            phone = str(body.get("phone", c["phone"] or "")).strip()
+            if len(name) < 2:
+                raise ValueError("Name must be at least 2 characters")
+            if phone:
+                norm_phone = phone if phone.startswith("+") else "+91" + phone.lstrip("0")
+                dup = conn.execute("SELECT id FROM users WHERE phone=? AND id!=?", (norm_phone, c["id"])).fetchone()
+                if dup:
+                    raise ValueError("Phone number is already used by another account")
+            else:
+                norm_phone = c["phone"]
+            conn.execute("UPDATE users SET name=?, phone=? WHERE id=?", (name, norm_phone, c["id"]))
+            audit(conn, "customer", "profile.updated", "user", c["email"])
+            self.send_json(200, {"success": True, "data": {"name": name, "phone": norm_phone}})
+            return
+
+        if route.startswith("/products/") and route.endswith("/reviews") and method == "POST":
+            c = self.require_customer(conn)
+            pid = route.split("/")[2]
+            prod = conn.execute("SELECT id, name FROM products WHERE id=? AND is_active=1", (pid,)).fetchone()
+            if not prod:
+                raise ValueError("Product not found")
+            rating = int(body.get("rating", 0))
+            if rating < 1 or rating > 5:
+                raise ValueError("Rating must be between 1 and 5")
+            comment = str(body.get("comment", "")).strip()[:500]
+            rid = f"rev-{secrets.token_hex(4)}"
+            conn.execute("INSERT INTO product_reviews VALUES (?,?,?,?,?,?,?)", (rid, pid, c["id"], c["name"], rating, comment, utc_now()))
+            audit(conn, "customer", "review.submitted", "product", prod["name"])
+            self.send_json(201, {"success": True, "data": {"id": rid, "rating": rating}})
             return
 
         # Customer Cart, Checkout, Addresses & Support (Strictly scoped to logged-in customer!)
@@ -1633,31 +1954,120 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         if route.startswith("/orders/") and route.endswith("/rider-action") and method == "POST":
-            oid, act = route.split("/")[2], body["action"]
-            if act == "pickup":
-                conn.execute("UPDATE orders SET status='out_for_delivery' WHERE id=?", (oid,))
-            elif act == "deliver":
-                conn.execute("UPDATE orders SET status='delivered', payment_status='paid', proof_note='Delivered to customer' WHERE id=?", (oid,))
+            ruser = self.require_rider(conn)
+            oid, act = route.split("/")[2], str(body.get("action", "")).strip()
+            order = conn.execute("SELECT * FROM orders WHERE id=?", (oid,)).fetchone()
+            if not order:
+                raise ValueError("Order not found")
+            if order["rider_id"] != ruser["id"]:
+                raise PermissionError("This order is not assigned to you.")
+            status_map = {
+                "accept": ("accepted", "Order accepted by delivery rider."),
+                "pickup": ("picked_up", "Order picked up from farm hub."),
+                "out_for_delivery": ("out_for_delivery", "Order is out for delivery."),
+                "deliver": ("delivered", "Delivered fresh to your doorstep."),
+                "fail": ("failed_delivery", str(body.get("reason", "Customer unavailable"))),
+            }
+            if act not in status_map:
+                raise ValueError(f"Unsupported rider action: {act}")
+            new_st, note = status_map[act]
+            if act == "deliver":
+                conn.execute("UPDATE orders SET status='delivered', payment_status='paid', proof_note=? WHERE id=?", (note, oid))
             elif act == "fail":
-                conn.execute("UPDATE orders SET status='failed_delivery', failure_reason=? WHERE id=?", (body.get("reason", "Customer unavailable"), oid))
+                conn.execute("UPDATE orders SET status='failed_delivery', failure_reason=? WHERE id=?", (note, oid))
+            else:
+                conn.execute("UPDATE orders SET status=? WHERE id=?", (new_st, oid))
+            conn.execute("INSERT INTO notifications VALUES (?,?,?,?,?,?,?)", (f"n-{secrets.token_hex(3)}", order["customer_id"], f"Order {new_st.replace('_',' ').title()}", f"{order['order_number']}: {note}", "order", 0, utc_now()))
             audit(conn, "rider", f"delivery.{act}", "order", oid)
-            self.send_json(200, {"success": True, "data": {"id": oid}})
+            self.send_json(200, {"success": True, "data": {"id": oid, "status": new_st}})
+            return
+
+        # Image upload endpoint (multipart/form-data OR JSON dataUrl) — Admin & authorized Farmer
+        if route == "/admin/uploads/image" and method == "POST":
+            uploader = self.get_session_user(conn)
+            if not uploader or uploader["role"] in ("customer", "rider"):
+                raise PermissionError("Only authorized admins or farmers can upload product images.")
+            if "_multipart_raw" in body:
+                raw_file, prefix = parse_multipart_upload(body["_multipart_ctype"], body["_multipart_raw"])
+                if not raw_file:
+                    raise ValueError("No image file found in multipart upload (expected field 'file').")
+                saved_url = save_raw_image_bytes(raw_file, prefix=prefix)
+            else:
+                data_url = str(body.get("dataUrl", "")).strip()
+                prefix = re.sub(r"[^a-z0-9_-]", "", str(body.get("prefix", "prod")).lower())[:20] or "prod"
+                saved_url = save_uploaded_image(data_url, prefix=prefix)
+            audit(conn, uploader["role"], "media.uploaded", "image", saved_url)
+            self.send_json(201, {"success": True, "data": {"url": saved_url, "storage": "persistent_disk"}})
             return
 
         # All remaining mutations require authenticated Admin/Staff
         u = self.require_admin(conn)
 
+        if route == "/admin/users/riders" and method == "POST":
+            name = str(body.get("name", "")).strip()
+            email = str(body.get("email", "")).strip().lower()
+            phone = str(body.get("phone", "")).strip()
+            vehicle = str(body.get("vehicleNumber", "")).strip()
+            pw = str(body.get("password", ""))
+            if len(name) < 2 or "@" not in email or len(pw) < 6:
+                raise ValueError("Provide valid name, email, and password (min 6 chars)")
+            norm_phone = (phone if phone.startswith("+") else "+91" + phone.lstrip("0")) if phone else None
+            if conn.execute("SELECT id FROM users WHERE LOWER(email)=?", (email,)).fetchone():
+                raise ValueError("An account with this email already exists")
+            if norm_phone and conn.execute("SELECT id FROM users WHERE phone=?", (norm_phone,)).fetchone():
+                raise ValueError("An account with this phone number already exists")
+            rid = f"u-r-{secrets.token_hex(4)}"
+            conn.execute("INSERT INTO users VALUES (?,?,?,?,?,?,?,?,?,?)", (rid, name, email, norm_phone, hash_password(pw), "rider", 1, "online", vehicle or None, utc_now()))
+            audit(conn, u["role"], "user.rider_created", "user", email)
+            self.send_json(201, {"success": True, "data": {"id": rid, "name": name, "email": email, "role": "rider"}})
+            return
+
+        if route.startswith("/admin/users/") and method == "PATCH":
+            uid = route.split("/")[3]
+            target = conn.execute("SELECT * FROM users WHERE id=?", (uid,)).fetchone()
+            if not target:
+                raise ValueError("User not found")
+            fields, vals = [], []
+            for k, col in [("name", "name"), ("phone", "phone"), ("vehicleNumber", "vehicle_number"), ("availability", "availability")]:
+                if k in body and body[k] is not None:
+                    fields.append(f"{col}=?"); vals.append(str(body[k]).strip() or None)
+            if "role" in body and body["role"] in ("customer", "rider", "ops_manager", "super_admin"):
+                fields.append("role=?"); vals.append(body["role"])
+            if "isActive" in body:
+                fields.append("is_active=?"); vals.append(1 if body["isActive"] else 0)
+                if not body["isActive"]:
+                    conn.execute("DELETE FROM sessions WHERE user_id=?", (uid,))
+            if body.get("newPassword"):
+                npw = str(body["newPassword"])
+                if len(npw) < 6:
+                    raise ValueError("Password must be at least 6 characters")
+                fields.append("password_hash=?"); vals.append(hash_password(npw))
+            if fields:
+                vals.append(uid)
+                conn.execute(f"UPDATE users SET {', '.join(fields)} WHERE id=?", vals)
+            audit(conn, u["role"], "user.updated", "user", uid)
+            self.send_json(200, {"success": True, "data": {"id": uid}})
+            return
+
         if route.startswith("/orders/") and route.endswith("/status") and method == "PATCH":
             oid = route.split("/")[2]
+            order = conn.execute("SELECT customer_id, order_number FROM orders WHERE id=?", (oid,)).fetchone()
             conn.execute("UPDATE orders SET status=? WHERE id=?", (body["status"], oid))
+            if order:
+                conn.execute("INSERT INTO notifications VALUES (?,?,?,?,?,?,?)", (f"n-{secrets.token_hex(3)}", order["customer_id"], "Order Status Updated", f"{order['order_number']} is now {str(body['status']).replace('_',' ')}.", "order", 0, utc_now()))
             audit(conn, u["role"], f"order.{body['status']}", "order", oid)
             self.send_json(200, {"success": True, "data": {"id": oid}})
             return
 
         if route.startswith("/orders/") and route.endswith("/assign-rider") and method == "POST":
             oid = route.split("/")[2]
-            rider = conn.execute("SELECT id, name FROM users WHERE id=? AND role='rider'", (body["riderId"],)).fetchone()
+            rider = conn.execute("SELECT id, name FROM users WHERE id=? AND role='rider' AND is_active=1", (body["riderId"],)).fetchone()
+            if not rider:
+                raise ValueError("Active delivery rider not found")
+            order = conn.execute("SELECT customer_id, order_number FROM orders WHERE id=?", (oid,)).fetchone()
             conn.execute("UPDATE orders SET rider_id=?, rider_name=?, status='assigned' WHERE id=?", (rider["id"], rider["name"], oid))
+            if order:
+                conn.execute("INSERT INTO notifications VALUES (?,?,?,?,?,?,?)", (f"n-{secrets.token_hex(3)}", order["customer_id"], "Rider Assigned", f"{rider['name']} has been assigned to deliver {order['order_number']}.", "order", 0, utc_now()))
             audit(conn, u["role"], "delivery.rider_assigned", "order", oid)
             self.send_json(200, {"success": True, "data": {"riderName": rider["name"]}})
             return
@@ -1676,43 +2086,79 @@ class Handler(BaseHTTPRequestHandler):
         if route == "/admin/products" and method == "POST":
             pid = f"p-{body['sku'].lower()}"
             img = body.get("imageUrl", "").strip()
+            if img.startswith("data:image/"):
+                img = save_uploaded_image(img, prefix="prod")
+            cat_id = body.get("categoryId") or conn.execute("SELECT id FROM categories ORDER BY sort_order LIMIT 1").fetchone()[0]
             img_status = "verified" if (img and body.get("approveImage")) else "needs_review"
+            ts_now = utc_now()
             conn.execute(
                 """INSERT INTO products (id, sku, name, kannada_name, category_id, description, unit, unit_step, variants_json,
                    purchase_price, mrp, selling_price, available_stock, low_stock_threshold, origin_farm, image_url, image_status,
-                   image_attribution, is_organic, is_seasonal, is_best_seller, is_featured, shelf_life_days, is_active)
-                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1)""",
-                (pid, body["sku"].upper(), body["name"], body.get("kannadaName", ""), body["categoryId"], body.get("description", ""), body.get("unit", "kg"), 0.5, json.dumps([{"label": "250 g", "multiplier": 0.25}, {"label": "500 g", "multiplier": 0.5}, {"label": "1 kg", "multiplier": 1}]), float(body["purchasePrice"]), float(body["mrp"]), float(body["sellingPrice"]), float(body.get("availableStock", 0)), float(body.get("lowStockThreshold", 15)), body.get("originFarm", "Partner Farm"), img, img_status, "Admin uploaded", 1 if body.get("isOrganic") else 0, 1 if body.get("isSeasonal") else 0, 0, 0, 4),
+                   image_attribution, is_organic, is_seasonal, is_ready_to_cook, is_best_seller, is_featured, shelf_life_days, is_active, updated_at, updated_by)
+                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,?,?)""",
+                (pid, body["sku"].upper(), body["name"], body.get("kannadaName", ""), cat_id, body.get("description", ""), body.get("unit", "kg"), 0.5, json.dumps([{"label": "250 g", "multiplier": 0.25}, {"label": "500 g", "multiplier": 0.5}, {"label": "1 kg", "multiplier": 1}]), float(body["purchasePrice"]), float(body["mrp"]), float(body["sellingPrice"]), float(body.get("availableStock", 0)), float(body.get("lowStockThreshold", 15)), body.get("originFarm", "Partner Farm"), img, img_status, "Admin uploaded", 1 if body.get("isOrganic") else 0, 1 if body.get("isSeasonal") else 0, 1 if body.get("isReadyToCook") else 0, 0, 1 if body.get("isFeatured") else 0, 4, ts_now, u["email"] or u["role"]),
             )
+            record_product_history(conn, pid, "created", "", f"{body['name']} @ Rs.{body['sellingPrice']}", u["email"] or u["role"])
             audit(conn, u["role"], "product.created", "product", body["sku"].upper())
-            self.send_json(201, {"success": True, "data": {"id": pid}})
+            self.send_json(201, {"success": True, "data": {"id": pid, "imageUrl": img, "updatedAt": ts_now}})
             return
 
         if route.startswith("/admin/products/") and method == "PATCH":
             pid = route.split("/")[3]
-            fields, vals = [], []
-            for k, col in [("name", "name"), ("kannadaName", "kannada_name"), ("categoryId", "category_id"), ("subcategory", "subcategory"), ("sellingPrice", "selling_price"), ("purchasePrice", "purchase_price"), ("mrp", "mrp"), ("availableStock", "available_stock"), ("description", "description")]:
+            old_row = conn.execute("SELECT * FROM products WHERE id=?", (pid,)).fetchone()
+            if not old_row:
+                raise ValueError("Product not found")
+            old = dict(old_row)
+            actor = u["email"] or u["role"]
+            fields, vals, changes = [], [], []
+            for k, col in [("name", "name"), ("kannadaName", "kannada_name"), ("categoryId", "category_id"), ("subcategory", "subcategory"), ("sellingPrice", "selling_price"), ("purchasePrice", "purchase_price"), ("mrp", "mrp"), ("availableStock", "available_stock"), ("description", "description"), ("unit", "unit")]:
                 if k in body and body[k] != "":
-                    fields.append(f"{col}=?")
-                    vals.append(float(body[k]) if k in ("sellingPrice", "purchasePrice", "mrp", "availableStock") else body[k])
+                    new_v = float(body[k]) if k in ("sellingPrice", "purchasePrice", "mrp", "availableStock") else body[k]
+                    if str(old.get(col)) != str(new_v):
+                        changes.append((col, old.get(col), new_v))
+                    fields.append(f"{col}=?"); vals.append(new_v)
             if "isActive" in body:
-                fields.append("is_active=?"); vals.append(1 if body["isActive"] else 0)
+                nv = 1 if body["isActive"] else 0
+                if old.get("is_active") != nv:
+                    changes.append(("is_active", old.get("is_active"), nv))
+                fields.append("is_active=?"); vals.append(nv)
+            if "isFeatured" in body:
+                nv = 1 if body["isFeatured"] else 0
+                if old.get("is_featured") != nv:
+                    changes.append(("is_featured", old.get("is_featured"), nv))
+                fields.append("is_featured=?"); vals.append(nv)
             if "isReadyToCook" in body:
-                fields.append("is_ready_to_cook=?"); vals.append(1 if body["isReadyToCook"] else 0)
+                nv = 1 if body["isReadyToCook"] else 0
+                fields.append("is_ready_to_cook=?"); vals.append(nv)
             if "clearImage" in body and body["clearImage"]:
+                changes.append(("image_url", old.get("image_url"), ""))
                 fields.append("image_url=?"); vals.append("")
                 fields.append("image_status=?"); vals.append("needs_review")
-            elif "imageUrl" in body and body["imageUrl"]:
+            elif "imageUrl" in body and str(body["imageUrl"]).strip():
+                new_img = str(body["imageUrl"]).strip()
+                if new_img.startswith("data:image/"):
+                    new_img = save_uploaded_image(new_img, prefix="prod")
+                if old.get("image_url") != new_img:
+                    changes.append(("image_url", old.get("image_url"), new_img))
                 img_status = "verified" if body.get("approveImage") else "needs_review"
-                fields.append("image_url=?"); vals.append(str(body["imageUrl"]).strip())
+                fields.append("image_url=?"); vals.append(new_img)
                 fields.append("image_status=?"); vals.append(img_status)
             elif "approveImage" in body:
-                fields.append("image_status=?"); vals.append("verified" if body["approveImage"] else "needs_review")
+                ns = "verified" if body["approveImage"] else "needs_review"
+                if old.get("image_status") != ns:
+                    changes.append(("image_status", old.get("image_status"), ns))
+                fields.append("image_status=?"); vals.append(ns)
+            ts_now = utc_now()
             if fields:
+                fields.append("updated_at=?"); vals.append(ts_now)
+                fields.append("updated_by=?"); vals.append(actor)
                 vals.append(pid)
                 conn.execute(f"UPDATE products SET {', '.join(fields)} WHERE id=?", vals)
+                for col, ov, nv in changes:
+                    record_product_history(conn, pid, col, ov, nv, actor)
             audit(conn, u["role"], "product.updated", "product", pid)
-            self.send_json(200, {"success": True, "data": {"id": pid}})
+            updated = dict(conn.execute("SELECT id, name, selling_price, image_url, image_status, updated_at, updated_by FROM products WHERE id=?", (pid,)).fetchone())
+            self.send_json(200, {"success": True, "data": updated})
             return
 
         if route.startswith("/admin/products/") and method == "DELETE":
@@ -1726,6 +2172,8 @@ class Handler(BaseHTTPRequestHandler):
             slug = body["name"].lower().strip().replace(" ", "-")
             cid = f"cat-{slug}"
             img = body.get("imageUrl", "").strip()
+            if img.startswith("data:image/"):
+                img = save_uploaded_image(img, prefix="cat")
             img_status = "verified" if (img and body.get("approveImage")) else "needs_review"
             conn.execute("INSERT INTO categories VALUES (?,?,?,?,NULL,?,?,?,?,1)", (cid, body["name"], slug, body.get("description", ""), img, img_status, "Admin", 99))
             audit(conn, u["role"], "category.created", "category", cid)
@@ -1744,8 +2192,11 @@ class Handler(BaseHTTPRequestHandler):
                 fields.append("image_url=?"); vals.append("")
                 fields.append("image_status=?"); vals.append("needs_review")
             elif "imageUrl" in body and body["imageUrl"]:
+                new_img = str(body["imageUrl"]).strip()
+                if new_img.startswith("data:image/"):
+                    new_img = save_uploaded_image(new_img, prefix="cat")
                 img_status = "verified" if body.get("approveImage") else "needs_review"
-                fields.append("image_url=?"); vals.append(str(body["imageUrl"]).strip())
+                fields.append("image_url=?"); vals.append(new_img)
                 fields.append("image_status=?"); vals.append(img_status)
             elif "approveImage" in body:
                 fields.append("image_status=?"); vals.append("verified" if body["approveImage"] else "needs_review")
