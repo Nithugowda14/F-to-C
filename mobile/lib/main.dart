@@ -44,7 +44,7 @@ class FarmFreshApp extends StatelessWidget {
           elevation: 0,
           centerTitle: false,
         ),
-        cardTheme: const CardThemeData(
+        cardTheme: const CardTheme(
           color: Color(0xB3FFFFFF),
           elevation: 0,
           shape: RoundedRectangleBorder(
